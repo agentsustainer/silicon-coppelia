@@ -21,6 +21,7 @@ target/
 .metadata
 .settings/
 .loadpath
+.recommenders/
 
 # Eclipse Core
 .project
