@@ -7,9 +7,9 @@ Silicon Coppélia is a software for modeling affective decision making.
 
 From the command line, the software can be started by invoking
 
-`gradle run`
+`gradle -p sico run`
 
-from the root of the project.
+from the root of the repository.
 
 ## Building
 
