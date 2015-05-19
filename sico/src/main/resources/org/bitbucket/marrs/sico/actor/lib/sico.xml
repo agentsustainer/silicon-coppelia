@@ -7,11 +7,9 @@
     <?moml
         <group>
             <doc>Silicon Coppélia Actors</doc>
-            <entity name="Test" class="org.bitbucket.marrs.sico.actor.lib.rest.TrueGate"></entity>
+            <entity name="DummyDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder"></entity>
             <input source="org/bitbucket/marrs/sico/actor/lib/rest/rest.xml"/>
         </group>
     ?>
     </configure>
 </entity>
-
-
