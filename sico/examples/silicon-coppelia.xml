@@ -18,7 +18,7 @@
     </property>
     <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{381.5, 322.5}">
     </property>
-    <entity name="MonitorValue" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Dummy Ethics monitor" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
         <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
         </property>
@@ -32,7 +32,7 @@
         </property>
     </entity>
     <entity name="Feature Assembler" class="ptolemy.actor.lib.RecordAssembler">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[230.0, 320.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[216.40497589111328, 325.0928192138672]">
         </property>
         <port name="feature 1" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -53,7 +53,7 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[83.86482238769531, 305.0942840576172]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[85.0, 305.0]">
         </property>
     </entity>
     <entity name="Two" class="ptolemy.actor.lib.Const">
@@ -66,14 +66,25 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[83.86482238769531, 375.0942840576172]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[85.0, 375.0]">
         </property>
     </entity>
     <entity name="Dummy Aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[410.0, 420.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[350.4619140625, 409.87890625]">
         </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+        </port>
+        <port name="output" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+        </port>
     </entity>
-    <entity name="MonitorValue2" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Dummy Aesthetics monitor" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
         <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
         </property>
@@ -83,18 +94,39 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[385.0, 525.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[385.0, 540.0]">
         </property>
     </entity>
     <entity name="Dummy Ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[400.0, 235.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[350.4619140625, 234.87890625]">
         </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+        </port>
+        <port name="output" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+        </port>
     </entity>
-    <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[560.3648223876953, 315.0942840576172]">
+    <entity name="Dummy Appraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 355.0]">
         </property>
+        <port name="Dummy" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+        </port>
+        <port name="Dummy total" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+        </port>
     </entity>
-    <entity name="MonitorValue3" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Dummy Appraisal monitor" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
         <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
         </property>
@@ -107,7 +139,7 @@
         <property name="_location" class="ptolemy.kernel.util.Location" value="[360.0, 25.0]">
         </property>
     </entity>
-    <entity name="MonitorValue4" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Dummy Appraisal total monitor" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
         <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="50">
         </property>
@@ -117,7 +149,7 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 640.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 620.0]">
         </property>
     </entity>
     <relation name="relation3" class="ptolemy.actor.TypedIORelation">
@@ -125,26 +157,26 @@
     <relation name="relation4" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation5" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[360.0, 340.0]">
+        <vertex name="vertex1" value="[350.0, 345.0]">
         </vertex>
     </relation>
     <relation name="relation6" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[493.8648223876953, 455.0942840576172]">
+        <vertex name="vertex1" value="[350.4619140625, 459.87890625]">
         </vertex>
     </relation>
     <relation name="relation" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[493.8648223876953, 170.0942840576172]">
+        <vertex name="vertex1" value="[350.4619140625, 179.87890625]">
         </vertex>
     </relation>
     <relation name="relation2" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation7" class="ptolemy.actor.TypedIORelation">
     </relation>
-    <link port="MonitorValue.input" relation="relation"/>
+    <link port="Dummy Ethics monitor.input" relation="relation"/>
     <link port="Feature Assembler.output" relation="relation5"/>
     <link port="Feature Assembler.feature 1" relation="relation3"/>
     <link port="Feature Assembler.feature 2" relation="relation4"/>
@@ -152,14 +184,14 @@
     <link port="Two.output" relation="relation4"/>
     <link port="Dummy Aesthetics.input" relation="relation5"/>
     <link port="Dummy Aesthetics.output" relation="relation6"/>
-    <link port="MonitorValue2.input" relation="relation6"/>
+    <link port="Dummy Aesthetics monitor.input" relation="relation6"/>
     <link port="Dummy Ethics.input" relation="relation5"/>
     <link port="Dummy Ethics.output" relation="relation"/>
-    <link port="DummyAppraisal.features" relation="relation5"/>
-    <link port="DummyAppraisal.ethics" relation="relation"/>
-    <link port="DummyAppraisal.affordances" relation="relation6"/>
-    <link port="DummyAppraisal.Dummy" relation="relation2"/>
-    <link port="DummyAppraisal.Dummy total" relation="relation7"/>
-    <link port="MonitorValue3.input" relation="relation2"/>
-    <link port="MonitorValue4.input" relation="relation7"/>
+    <link port="Dummy Appraisal.features" relation="relation5"/>
+    <link port="Dummy Appraisal.ethics" relation="relation"/>
+    <link port="Dummy Appraisal.affordances" relation="relation6"/>
+    <link port="Dummy Appraisal.Dummy" relation="relation2"/>
+    <link port="Dummy Appraisal.Dummy total" relation="relation7"/>
+    <link port="Dummy Appraisal monitor.input" relation="relation2"/>
+    <link port="Dummy Appraisal total monitor.input" relation="relation7"/>
 </entity>

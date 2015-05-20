@@ -2,6 +2,9 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static java.util.stream.Collectors.averagingDouble;
 
+import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
+
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
@@ -27,17 +30,22 @@ public class DummyAppraisal extends Appraisal {
         RecordToken affordances = readAffordancesInput();
 
         RecordToken result = (RecordToken) ethics.multiply(affordances);
-
         sendAppraisal(result);
 
-        double positiveAverage = result.labelSet().stream()
-                .map(label -> (RecordToken) result.get(label))
-                .collect(averagingDouble(x -> ((DoubleToken) x.get(FuzzyWeightType.POSITIVE)).doubleValue()));
-
-        double negativeAverage = result.labelSet().stream()
-                .map(label -> (RecordToken) result.get(label))
-                .collect(averagingDouble(x -> ((DoubleToken) x.get(FuzzyWeightType.NEGATIVE)).doubleValue()));
-
+        double positiveAverage = calulateAverage(result, FuzzyWeightType.POSITIVE);
+        double negativeAverage = calulateAverage(result, FuzzyWeightType.NEGATIVE);
         sendTotal(new FuzzyWeightToken(positiveAverage, negativeAverage));
+    }
+
+    private double calulateAverage(RecordToken fuzzyWeightsRecord, String field) {
+        Function<String, RecordToken> getValue =
+                label -> (RecordToken) fuzzyWeightsRecord.get(label);
+
+        ToDoubleFunction<RecordToken> getFuzzyWeight =
+                x -> ((DoubleToken) x.get(field)).doubleValue();
+
+        return fuzzyWeightsRecord.labelSet().stream()
+                .map(getValue)
+                .collect(averagingDouble(getFuzzyWeight));
     }
 }
