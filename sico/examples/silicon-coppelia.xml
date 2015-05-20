@@ -1,13 +1,13 @@
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
     "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
-<entity name="model" class="ptolemy.actor.TypedCompositeActor">
+<entity name="silicon-coppelia" class="ptolemy.actor.TypedCompositeActor">
     <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="10.0.1_20141217">
     </property>
     <property name="SDF Director" class="ptolemy.domains.sdf.kernel.SDFDirector">
         <property name="iterations" class="ptolemy.data.expr.Parameter" value="AUTO">
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[80.0, 165.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[93.86482238769531, 225.0942840576172]">
         </property>
     </property>
     <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
@@ -28,11 +28,11 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 40.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[380.0, 105.0]">
         </property>
     </entity>
     <entity name="Feature Assembler" class="ptolemy.actor.lib.RecordAssembler">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[215.0, 255.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[230.0, 320.0]">
         </property>
         <port name="feature 1" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -53,7 +53,7 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[70.0, 245.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[83.86482238769531, 305.0942840576172]">
         </property>
     </entity>
     <entity name="Two" class="ptolemy.actor.lib.Const">
@@ -66,11 +66,11 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[70.0, 315.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[83.86482238769531, 375.0942840576172]">
         </property>
     </entity>
     <entity name="Dummy Aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[395.0, 355.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[410.0, 420.0]">
         </property>
     </entity>
     <entity name="MonitorValue2" class="ptolemy.actor.lib.gui.MonitorValue">
@@ -83,11 +83,41 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[370.0, 460.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[385.0, 525.0]">
         </property>
     </entity>
     <entity name="Dummy Ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="{385.0, 170.0}">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[400.0, 235.0]">
+        </property>
+    </entity>
+    <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[560.3648223876953, 315.0942840576172]">
+        </property>
+    </entity>
+    <entity name="MonitorValue3" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[360.0, 25.0]">
+        </property>
+    </entity>
+    <entity name="MonitorValue4" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="50">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 640.0]">
         </property>
     </entity>
     <relation name="relation3" class="ptolemy.actor.TypedIORelation">
@@ -95,22 +125,41 @@
     <relation name="relation4" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation5" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[345.0, 275.0]">
+        <vertex name="vertex1" value="[360.0, 340.0]">
+        </vertex>
+    </relation>
+    <relation name="relation6" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[493.8648223876953, 455.0942840576172]">
         </vertex>
     </relation>
     <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[493.8648223876953, 170.0942840576172]">
+        </vertex>
     </relation>
     <relation name="relation2" class="ptolemy.actor.TypedIORelation">
     </relation>
-    <link port="MonitorValue.input" relation="relation2"/>
+    <relation name="relation7" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <link port="MonitorValue.input" relation="relation"/>
     <link port="Feature Assembler.output" relation="relation5"/>
     <link port="Feature Assembler.feature 1" relation="relation3"/>
     <link port="Feature Assembler.feature 2" relation="relation4"/>
     <link port="One.output" relation="relation3"/>
     <link port="Two.output" relation="relation4"/>
     <link port="Dummy Aesthetics.input" relation="relation5"/>
-    <link port="Dummy Aesthetics.output" relation="relation"/>
-    <link port="MonitorValue2.input" relation="relation"/>
+    <link port="Dummy Aesthetics.output" relation="relation6"/>
+    <link port="MonitorValue2.input" relation="relation6"/>
     <link port="Dummy Ethics.input" relation="relation5"/>
-    <link port="Dummy Ethics.output" relation="relation2"/>
+    <link port="Dummy Ethics.output" relation="relation"/>
+    <link port="DummyAppraisal.features" relation="relation5"/>
+    <link port="DummyAppraisal.ethics" relation="relation"/>
+    <link port="DummyAppraisal.affordances" relation="relation6"/>
+    <link port="DummyAppraisal.Dummy" relation="relation2"/>
+    <link port="DummyAppraisal.Dummy total" relation="relation7"/>
+    <link port="MonitorValue3.input" relation="relation2"/>
+    <link port="MonitorValue4.input" relation="relation7"/>
 </entity>

@@ -12,6 +12,8 @@ abstract class DomainEncoder extends Transformer {
         super(container, name);
 
         input.setTypeAtMost(BaseType.RECORD);
+
         output.setTypeEquals(BaseType.RECORD);
+        output.setMultiport(true);
     }
 }

@@ -21,7 +21,7 @@ public class DummyDomainEncoder extends DomainEncoder {
     @Override
     public void fire() throws IllegalActionException {
         RecordToken outputToken = readInputValues();
-        send(outputToken);
+        output.send(0, outputToken);
     }
 
     private RecordToken readInputValues() throws IllegalActionException {
@@ -31,12 +31,7 @@ public class DummyDomainEncoder extends DomainEncoder {
             DoubleToken value = DoubleToken.convert(record.get(label));
             outputTokens.put(label, new FuzzyWeightToken(value, value));
         }
-        return new RecordToken(outputTokens);
-    }
 
-    private void send(RecordToken outputToken) throws IllegalActionException {
-        for (int channel = 0; channel < output.getWidth(); channel++) {
-            output.send(channel, outputToken);
-        }
+        return new RecordToken(outputTokens);
     }
 }

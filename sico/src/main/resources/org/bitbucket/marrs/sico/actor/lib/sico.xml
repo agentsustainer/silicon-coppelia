@@ -8,6 +8,7 @@
         <group>
             <doc>Silicon Coppélia Actors</doc>
             <entity name="DummyDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder"></entity>
+            <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal"></entity>
             <input source="org/bitbucket/marrs/sico/actor/lib/rest/rest.xml"/>
         </group>
     ?>

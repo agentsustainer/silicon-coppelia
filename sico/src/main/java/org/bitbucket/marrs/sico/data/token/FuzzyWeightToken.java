@@ -25,6 +25,14 @@ public class FuzzyWeightToken extends RecordToken {
         return FUZZY_WEIGHT;
     }
 
+    public double getPositiveValue() {
+        return ((DoubleToken) get(FuzzyWeightType.POSITIVE)).doubleValue();
+    }
+
+    public double getNegativeValue() {
+        return ((DoubleToken) get(FuzzyWeightType.NEGATIVE)).doubleValue();
+    }
+
     private static DoubleToken checkRange(DoubleToken token, String name) throws IllegalActionException {
         double value = token.doubleValue();
         if (value < 0.0 || 1.0 < value) {
