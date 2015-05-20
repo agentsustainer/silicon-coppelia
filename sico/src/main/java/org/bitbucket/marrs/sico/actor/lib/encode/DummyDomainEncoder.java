@@ -13,6 +13,7 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 public class DummyDomainEncoder extends DomainEncoder {
+
     public DummyDomainEncoder(CompositeEntity container, String name)
                     throws NameDuplicationException, IllegalActionException {
         super(container, name);

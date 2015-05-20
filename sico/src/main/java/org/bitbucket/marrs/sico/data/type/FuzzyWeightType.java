@@ -5,6 +5,7 @@ import ptolemy.data.type.RecordType;
 import ptolemy.data.type.Type;
 
 public class FuzzyWeightType extends RecordType {
+
     public static final String POSITIVE = "positive";
     public static final String NEGATIVE = "negative";
 

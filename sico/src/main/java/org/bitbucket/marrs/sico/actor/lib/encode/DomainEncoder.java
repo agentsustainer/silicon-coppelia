@@ -7,6 +7,7 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 abstract class DomainEncoder extends Transformer {
+
     DomainEncoder(CompositeEntity container, String name)
                     throws NameDuplicationException, IllegalActionException {
         super(container, name);

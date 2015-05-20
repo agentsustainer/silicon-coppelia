@@ -15,6 +15,7 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 public class DummyAppraisal extends Appraisal {
+
     public DummyAppraisal(CompositeEntity container, String name)
                     throws NameDuplicationException, IllegalActionException {
         super(container, name);
