@@ -14,13 +14,15 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-public class DummyAppraisal extends Appraisal {
+public final class DummyAppraisal extends Appraisal {
 
-    public DummyAppraisal(CompositeEntity container, String name)
-                    throws NameDuplicationException, IllegalActionException {
+    private static final String OUT = "Dummy";
+    private static final String OUT_TOTAL = "Dummy total";
+
+    public DummyAppraisal(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
-        setPortNameAppraisal("Dummy");
-        setPortNameTotal("Dummy total");
+        setPortNameAppraisal(OUT);
+        setPortNameTotal(OUT_TOTAL);
     }
 
     @Override

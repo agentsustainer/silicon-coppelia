@@ -17,49 +17,68 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 abstract class Appraisal extends TypedAtomicActor {
 
-    private static final String AFFORDANCES_INPUT = "affordances";
-    private static final String FEATURES_INPUT = "features";
-    private static final String ETHICS_INPUT = "ethics";
+    private static final String FEATURES_INPUT = "Features";
+    private static final String ETHICS_INPUT = "Ethics";
+    private static final String AFFORDANCES_INPUT = "Affordances";
+    private static final String OUT_TOTAL = "Output total";
+    private static final String OUT = "Output";
 
-    private final TypedIOPort features;
-    private final TypedIOPort ethics;
-    private final TypedIOPort affordances;
+    private final TypedIOPort featuresInput;
+    private final TypedIOPort ethicsInput;
+    private final TypedIOPort affordancesInput;
 
     private final TypedIOPort output;
     private final TypedIOPort outputTotal;
 
-    Appraisal(CompositeEntity container, String name)
-                    throws NameDuplicationException, IllegalActionException {
+    Appraisal(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
 
-        features = createRecordInputPort(this, FEATURES_INPUT);
-        ethics = createRecordInputPort(this, ETHICS_INPUT);
-        affordances = createRecordInputPort(this, AFFORDANCES_INPUT);
+        featuresInput = createRecordInputPort(this, FEATURES_INPUT);
+        ethicsInput = createRecordInputPort(this, ETHICS_INPUT);
+        affordancesInput = createRecordInputPort(this, AFFORDANCES_INPUT);
 
-        output = createRecordOutputPort(this, "output");
-        outputTotal = createTypedOutputPort(this, "outputTotal", FUZZY_WEIGHT);
+        output = createRecordOutputPort(this, OUT);
+        outputTotal = createTypedOutputPort(this, OUT_TOTAL, FUZZY_WEIGHT);
     }
 
-    protected final void setPortNameAppraisal(String name)
-                    throws IllegalActionException, NameDuplicationException {
+    public TypedIOPort getFeaturesInput() {
+        return featuresInput;
+    }
+
+    public TypedIOPort getEthicsInput() {
+        return ethicsInput;
+    }
+
+    public TypedIOPort getAffordancesInput() {
+        return affordancesInput;
+    }
+
+    public TypedIOPort getOutput() {
+        return output;
+    }
+
+    public TypedIOPort getOutputTotal() {
+        return outputTotal;
+    }
+
+    protected final void setPortNameAppraisal(String name) throws IllegalActionException, NameDuplicationException {
         output.setName(name);
     }
 
-    protected final void setPortNameTotal(String name)
-                    throws IllegalActionException, NameDuplicationException {
+    protected final void setPortNameTotal(String name) throws IllegalActionException, NameDuplicationException {
         outputTotal.setName(name);
     }
 
     protected final RecordToken readFeaturesInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) features.get(0);
+        return (RecordToken) featuresInput.get(0);
     }
 
     protected final RecordToken readEthicsInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) ethics.get(0);
+        return (RecordToken) ethicsInput.get(0);
     }
 
     protected final RecordToken readAffordancesInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) affordances.get(0);
+        return (RecordToken) affordancesInput.get(0);
     }
 
     protected final void sendAppraisal(RecordToken outputToken) throws IllegalActionException {

@@ -10,7 +10,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 public class PortUtil {
 
     public static TypedIOPort createRecordInputPort(ComponentEntity<?> container, String name)
-                    throws IllegalActionException, NameDuplicationException {
+            throws IllegalActionException, NameDuplicationException {
         TypedIOPort port = new TypedIOPort(container, name, true, false);
         port.setMultiport(false);
         port.setTypeAtMost(BaseType.RECORD);
@@ -19,12 +19,12 @@ public class PortUtil {
     }
 
     public static TypedIOPort createRecordOutputPort(ComponentEntity<?> container, String name)
-                    throws IllegalActionException, NameDuplicationException {
+            throws IllegalActionException, NameDuplicationException {
         return createTypedOutputPort(container, name, BaseType.RECORD);
     }
 
     public static TypedIOPort createTypedOutputPort(ComponentEntity<?> container, String name, Type type)
-                    throws IllegalActionException, NameDuplicationException {
+            throws IllegalActionException, NameDuplicationException {
         TypedIOPort port = new TypedIOPort(container, name, false, true);
         port.setTypeEquals(type);
 
