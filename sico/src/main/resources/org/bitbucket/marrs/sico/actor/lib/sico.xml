@@ -8,7 +8,10 @@
         <group>
             <doc>Silicon Coppélia Actors</doc>
             <entity name="DummyDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder"></entity>
+            <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer"></entity>
             <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal"></entity>
+            <entity name="Similarity" class="org.bitbucket.marrs.sico.actor.lib.compare.Similarity"></entity>
+            <entity name="SimilarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.SimilarityDistance"></entity>
             <input source="org/bitbucket/marrs/sico/actor/lib/rest/rest.xml"/>
         </group>
     ?>
