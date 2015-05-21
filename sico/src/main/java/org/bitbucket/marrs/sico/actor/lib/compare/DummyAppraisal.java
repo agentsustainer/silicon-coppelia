@@ -45,7 +45,7 @@ public final class DummyAppraisal extends Appraisal {
                 label -> (RecordToken) fuzzyWeightsRecord.get(label);
 
         ToDoubleFunction<RecordToken> getFuzzyWeight =
-                x -> ((DoubleToken) x.get(field)).doubleValue();
+                weights -> ((DoubleToken) weights.get(field)).doubleValue();
 
         return fuzzyWeightsRecord.labelSet().stream()
                 .map(getValue)
