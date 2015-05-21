@@ -36,7 +36,7 @@ public class FuzzyWeightToken extends RecordToken {
     private static DoubleToken checkRange(DoubleToken token, String name) throws IllegalActionException {
         double value = token.doubleValue();
         if (value < 0.0 || 1.0 < value) {
-            throw new IllegalActionException(name + "weight out of range: " + value);
+            throw new IllegalActionException(name + " weight out of range: " + value);
         }
 
         return token;
