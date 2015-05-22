@@ -28,7 +28,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 public final class DummyUseIntentions extends TypedAtomicActor {
 
     private enum Action {
-        POSITIVE, NEGATIVE, CHANGE, AVOID;
+        POSITIVE, NEGATIVE;//, CHANGE, AVOID;
     }
 
     private static final String FEATURES_IN = "Features";
@@ -77,10 +77,8 @@ public final class DummyUseIntentions extends TypedAtomicActor {
         double avgIrrelevance = calulateAverage(relevance, NEGATIVE);
 
         Map<String, Token> useIntentions = new HashMap<>();
-        useIntentions.put(Action.POSITIVE.name(), new FuzzyWeightToken(avgRelevance, avgIrrelevance));
-        useIntentions.put(Action.NEGATIVE.name(), new FuzzyWeightToken(avgIrrelevance, avgRelevance));
-        useIntentions.put(Action.CHANGE.name(), new FuzzyWeightToken(0.0, 0.0));
-        useIntentions.put(Action.AVOID.name(), new FuzzyWeightToken(0.0, 0.0));
+        useIntentions.put(Action.POSITIVE.name(), new FuzzyWeightToken(avgRelevance, 0.0));
+        useIntentions.put(Action.NEGATIVE.name(), new FuzzyWeightToken(avgIrrelevance, 0.0));
 
         RecordToken useIntentionsRecord = new RecordToken(useIntentions);
         useIntentionsOutput.send(0, useIntentionsRecord);

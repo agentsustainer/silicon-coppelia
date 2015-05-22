@@ -1,25 +1,69 @@
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
     "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
-<entity name="silicon-coppelia" class="ptolemy.actor.TypedCompositeActor">
-    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="10.0.1_20141217">
+<entity name="silicon-coppelia_monitored" class="ptolemy.actor.TypedCompositeActor">
+    <property name="Encode" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
+        <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 250.0]">
+        </property>
+        <property name="width" class="ptolemy.data.expr.Parameter" value="170.0">
+        </property>
+        <property name="height" class="ptolemy.data.expr.Parameter" value="484.85294117647055">
+        </property>
+        <property name="centered" class="ptolemy.data.expr.Parameter" value="true">
+        </property>
+        <property name="_renderFirst" class="ptolemy.kernel.util.SingletonAttribute">
+        </property>
     </property>
-    <property name="SDF Director" class="ptolemy.domains.sdf.kernel.SDFDirector">
-        <property name="iterations" class="ptolemy.data.expr.Parameter" value="AUTO">
+    <property name="Respond" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
+        <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[50.0, 290.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="722.5, 250.0">
         </property>
+        <property name="width" class="ptolemy.data.expr.Parameter" value="375.0">
+        </property>
+        <property name="height" class="ptolemy.data.expr.Parameter" value="490.0">
+        </property>
+        <property name="centered" class="ptolemy.data.expr.Parameter" value="true">
+        </property>
+        <property name="_renderFirst" class="ptolemy.kernel.util.SingletonAttribute">
+        </property>
+    </property>
+    <property name="Compare" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
+        <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="412.5, 250.0">
+        </property>
+        <property name="width" class="ptolemy.data.expr.Parameter" value="235.0">
+        </property>
+        <property name="height" class="ptolemy.data.expr.Parameter" value="490.0">
+        </property>
+        <property name="centered" class="ptolemy.data.expr.Parameter" value="true">
+        </property>
+        <property name="_renderFirst" class="ptolemy.kernel.util.SingletonAttribute">
+        </property>
+    </property>
+    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="10.0.1_20141217">
     </property>
     <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
     </property>
     <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
     </property>
-    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0000000000000002">
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.44837587006960555">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{437.4093909058824, 469.14487992475244}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{849.0, 504.7889715394566}">
+    </property>
+    <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
+    </property>
+    <property name="SDF Director" class="ptolemy.domains.sdf.kernel.SDFDirector">
+        <property name="iterations" class="ptolemy.data.expr.Parameter" value="AUTO">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[40.0, 25.0]">
+        </property>
     </property>
     <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[290.0, 240.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[370.0, 140.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 919, 607}, maximized=false}">
         </property>
@@ -33,7 +77,7 @@
             <property name="input"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[10.0, 120.0]">
             </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -44,12 +88,16 @@
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
         </port>
         <port name="Affordances" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[10.0, 235.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
         </port>
         <port name="Valence" class="ptolemy.actor.TypedIOPort">
@@ -110,7 +158,7 @@
         </relation>
     </entity>
     <entity name="Similarity" class="org.bitbucket.marrs.sico.actor.lib.compare.Similarity">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[290.0, 135.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[440.0, 55.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 919, 607}, maximized=false}">
         </property>
@@ -142,7 +190,7 @@
             </property>
         </port>
         <entity name="Features self" class="ptolemy.actor.lib.Expression">
-            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;feature 1&quot; = 0.5, &quot;feature 2&quot; = 0.5}">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;1110_Weakness&quot; = 0.5, &quot;0100_Money&quot; = 0.5}">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 170.0]">
             </property>
@@ -163,31 +211,8 @@
             </property>
         </entity>
     </entity>
-    <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[685.0, 410.0]">
-        </property>
-    </entity>
-    <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[575.0, 410.0]">
-        </property>
-        <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Engagement" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Statisfaction" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
-            </property>
-        </port>
-    </entity>
     <entity name="DummyEngagement" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyEngagement">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 490.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[640.0, 360.0]">
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -205,7 +230,7 @@
         </port>
         <port name="Epistemics" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -243,11 +268,11 @@
         </port>
     </entity>
     <entity name="DummyUseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[490.0, 340.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[745.0, 255.0]">
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -289,75 +314,8 @@
             </property>
         </port>
     </entity>
-    <entity name="Feature Source" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 405.0]">
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={52, 80, 919, 607}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.4562303557989695">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{15.54623794555664, 123.59714723669964}">
-        </property>
-        <port name="Features" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[200.0, 105.0]">
-            </property>
-        </port>
-        <entity name="Feature Assembler" class="ptolemy.actor.lib.RecordAssembler">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 85.0]">
-            </property>
-            <port name="feature 1" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-            </port>
-            <port name="feature 2" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-            </port>
-        </entity>
-        <entity name="One" class="ptolemy.actor.lib.Const">
-            <doc>Create a constant sequence.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-110.0, 40.0]">
-            </property>
-        </entity>
-        <entity name="Two" class="ptolemy.actor.lib.Const">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="0.2">
-            </property>
-            <doc>Create a constant sequence.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-105.0, 170.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="Features" relation="relation3"/>
-        <link port="Feature Assembler.output" relation="relation3"/>
-        <link port="Feature Assembler.feature 1" relation="relation"/>
-        <link port="Feature Assembler.feature 2" relation="relation2"/>
-        <link port="One.output" relation="relation"/>
-        <link port="Two.output" relation="relation2"/>
-    </entity>
     <entity name="Encode" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[195.0, 405.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[195.0, 255.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={52, 80, 919, 607}, maximized=false}">
         </property>
@@ -366,6 +324,8 @@
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
         <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0, 250.0}">
+        </property>
+        <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -378,7 +338,7 @@
             <property name="output"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 55.0]">
             </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -395,6 +355,8 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 265.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
         </port>
         <port name="Epistemics" class="ptolemy.actor.TypedIOPort">
@@ -458,37 +420,249 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[670.0, 570.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[845.0, 575.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
         </port>
     </entity>
-    <entity name="Total Similarity" class="ptolemy.actor.lib.gui.MonitorValue">
-        <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="20">
+    <entity name="Feature Source" class="ptolemy.actor.TypedCompositeActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 255.0]">
         </property>
-        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
-            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={52, 80, 919, 607}, maximized=false}">
+        </property>
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
+        </property>
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.4562303557989695">
+        </property>
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{15.54623794555664, 123.59714723669964}">
+        </property>
+        <port name="Features" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[200.0, 105.0]">
             </property>
-            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
+        </port>
+        <entity name="Feature Assembler" class="ptolemy.actor.lib.RecordAssembler">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 85.0]">
+            </property>
+            <port name="1110_Weakness" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="0100_Money" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+        </entity>
+        <entity name="One" class="ptolemy.actor.lib.Const">
+            <doc>Create a constant sequence.</doc>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-110.0, 40.0]">
+            </property>
+        </entity>
+        <entity name="Two" class="ptolemy.actor.lib.Const">
+            <property name="value" class="ptolemy.data.expr.Parameter" value="0.2">
+            </property>
+            <doc>Create a constant sequence.</doc>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-105.0, 170.0]">
+            </property>
+        </entity>
+        <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <link port="Features" relation="relation3"/>
+        <link port="Feature Assembler.output" relation="relation3"/>
+        <link port="Feature Assembler.1110_Weakness" relation="relation"/>
+        <link port="Feature Assembler.0100_Money" relation="relation2"/>
+        <link port="One.output" relation="relation"/>
+        <link port="Two.output" relation="relation2"/>
+    </entity>
+    <entity name="ADM" class="ptolemy.actor.TypedCompositeActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[845.0, 350.0]">
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[85.0, 55.0]">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={-1, 0, 1002, 772}, maximized=true}">
         </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
+        </property>
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
+        </property>
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{361.6984924623116, 124.23076319095478}">
+        </property>
+        <property name="_rotatePorts" class="ptolemy.data.expr.Parameter" value="0">
+        </property>
+        <property name="_flipPortsHorizontal" class="ptolemy.data.expr.Parameter" value="false">
+        </property>
+        <property name="_flipPortsVertical" class="ptolemy.data.expr.Parameter" value="false">
+        </property>
+        <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="multiport"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 65.0]">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+        </port>
+        <port name="Engagement" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 155.0]">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+        </port>
+        <port name="Action" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{565.0, 110.0}">
+            </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
         </port>
+        <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{440.0, 110.0}">
+            </property>
+            <port name="Statisfaction" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+            </port>
+            <port name="Action" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+        </entity>
+        <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{295.0, 110.0}">
+            </property>
+            <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Engagement" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Statisfaction" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
+                </property>
+            </port>
+        </entity>
+        <entity name="Use Intentions2" class="ptolemy.actor.lib.gui.MonitorValue">
+            <doc>Monitor and display values</doc>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="180">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[770.0, 375.0]">
+            </property>
+            <port name="input" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="multiport"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+            </port>
+        </entity>
+        <entity name="Satisfaction monitor" class="ptolemy.actor.lib.gui.MonitorValue">
+            <doc>Monitor and display values</doc>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="70">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[400.0, 240.0]">
+            </property>
+            <port name="input" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="multiport"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+        </entity>
+        <entity name="Engagement2" class="ptolemy.actor.lib.gui.MonitorValue">
+            <doc>Monitor and display values</doc>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[435.0, 310.0]">
+            </property>
+            <port name="input" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="multiport"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+            </port>
+        </entity>
+        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+            <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+            </property>
+            <vertex name="vertex1" value="[120.0, 65.0]">
+            </vertex>
+        </relation>
+        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+            <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+            </property>
+            <vertex name="vertex1" value="[125.0, 155.0]">
+            </vertex>
+        </relation>
+        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
+            <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+            </property>
+            <vertex name="vertex1" value="[370.0, 110.0]">
+            </vertex>
+        </relation>
+        <link port="Use Intentions" relation="relation5"/>
+        <link port="Engagement" relation="relation3"/>
+        <link port="Action" relation="relation2"/>
+        <link port="AffectiveDecision.Statisfaction" relation="relation4"/>
+        <link port="AffectiveDecision.Action" relation="relation2"/>
+        <link port="Satisfaction.Use Intentions" relation="relation5"/>
+        <link port="Satisfaction.Engagement" relation="relation3"/>
+        <link port="Satisfaction.Statisfaction" relation="relation4"/>
+        <link port="Use Intentions2.input" relation="relation5"/>
+        <link port="Satisfaction monitor.input" relation="relation4"/>
+        <link port="Engagement2.input" relation="relation3"/>
     </entity>
-    <entity name="Total Relevance" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Features" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="35">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="45">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -496,7 +670,159 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[335.0, 55.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[180.0, 575.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+        </port>
+    </entity>
+    <entity name="Ethics" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 730.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Affordances" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 780.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Aesthetics" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 835.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Epistemics" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 895.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Valence" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1040.0, -55.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Relevance" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1040.0, -125.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Similarity monitor" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1040.0, -190.0]">
+        </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+        </port>
+    </entity>
+    <entity name="Valence total" class="ptolemy.actor.lib.gui.MonitorValue">
+        <doc>Monitor and display values</doc>
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="45">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, -75.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -505,9 +831,9 @@
             </property>
         </port>
     </entity>
-    <entity name="Total Valence" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Relevance total" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="35">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="45">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -515,7 +841,7 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[625.0, 55.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, -135.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -524,9 +850,9 @@
             </property>
         </port>
     </entity>
-    <entity name="Total Use Intentions" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Similarity total" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="35">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="45">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -534,18 +860,18 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[630.0, 250.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, -195.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
         </port>
     </entity>
-    <entity name="Total Engagement" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Use Intentions" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="35">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="90">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -553,18 +879,18 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[140.0, 645.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1405.0, 245.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
         </port>
     </entity>
-    <entity name="Satisfaction monitor" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Use Intentions total" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="65">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="50">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -572,18 +898,18 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[525.0, 645.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1270.0, 300.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
         </port>
     </entity>
-    <entity name="Feature monitor" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Engagement" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -591,18 +917,18 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 580.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1310.0, 420.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
         </port>
     </entity>
-    <entity name="Satisfaction monitor2" class="ptolemy.actor.lib.gui.MonitorValue">
+    <entity name="Engagement total" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
-        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="65">
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="50">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -610,161 +936,202 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[295.0, 815.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1275.0, 480.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="multiport"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
         </port>
     </entity>
-    <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
-        </property>
-        <vertex name="vertex1" value="{115.0, 405.0}">
-        </vertex>
-    </relation>
     <relation name="relation8" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[195.0, 340.0]">
-        </vertex>
-    </relation>
-    <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
-        </property>
-        <vertex name="vertex1" value="[235.0, 395.0]">
-        </vertex>
-    </relation>
-    <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[115.0, 330.0]">
-        </vertex>
-    </relation>
-    <relation name="relation7" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="{115.0, 540.0}">
-        </vertex>
-    </relation>
-    <relation name="relation10" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation11" class="ptolemy.actor.TypedIORelation">
-        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
-        </property>
-        <vertex name="vertex1" value="[390.0, 275.0]">
+        <vertex name="vertex1" value="[360.0, 245.0]">
         </vertex>
     </relation>
     <relation name="relation6" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[380.0, 290.0]">
-        </vertex>
-    </relation>
-    <relation name="relation5" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation12" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation14" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[290.0, 330.0]">
-        </vertex>
-    </relation>
-    <relation name="relation15" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[235.0, 350.0]">
+        <vertex name="vertex1" value="[630.0, 150.0]">
         </vertex>
     </relation>
     <relation name="relation17" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[435.0, 135.0]">
+        <vertex name="vertex1" value="[650.0, 55.0]">
+        </vertex>
+    </relation>
+    <relation name="relation11" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[640.0, 130.0]">
         </vertex>
     </relation>
     <relation name="relation20" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[500.0, 135.0]">
+        <vertex name="vertex1" value="[755.0, 55.0]">
         </vertex>
     </relation>
-    <relation name="relation" class="ptolemy.actor.TypedIORelation">
+    <relation name="relation12" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[105.0, 255.0]">
+        </vertex>
+    </relation>
+    <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[380.0, 265.0]">
+        </vertex>
+    </relation>
+    <relation name="relation9" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation13" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[495.0, 265.0]">
+        </vertex>
+    </relation>
+    <relation name="relation4" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[105.0, 100.0]">
+        </vertex>
+    </relation>
+    <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[105.0, 440.0]">
+        </vertex>
+    </relation>
+    <relation name="relation15" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[405.0, 350.0]">
+        </vertex>
+    </relation>
+    <relation name="relation10" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="{425.0, 360.0}">
+        </vertex>
+    </relation>
+    <relation name="relation7" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation16" class="ptolemy.actor.TypedIORelation">
     </relation>
+    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation14" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[845.0, 245.0]">
+        </vertex>
+    </relation>
+    <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+    </relation>
     <relation name="relation19" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[475.0, 175.0]">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="{710.0, 350.0}">
+        </vertex>
+    </relation>
+    <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[815.0, 420.0]">
+        </vertex>
+    </relation>
+    <relation name="relation22" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[835.0, 480.0]">
+        </vertex>
+    </relation>
+    <relation name="relation21" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[360.0, 630.0]">
         </vertex>
     </relation>
     <relation name="relation23" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[755.0, 170.0]">
-        </vertex>
-    </relation>
-    <relation name="relation21" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
-        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
-        </property>
-        <vertex name="vertex1" value="{630.0, 410.0}">
+        <vertex name="vertex1" value="{380.0, 650.0}">
         </vertex>
     </relation>
     <relation name="relation24" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[480.0, 610.0]">
+        <vertex name="vertex1" value="[405.0, 665.0]">
         </vertex>
     </relation>
-    <relation name="relation13" class="ptolemy.actor.TypedIORelation">
+    <relation name="relation25" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[295.0, 525.0]">
+        <vertex name="vertex1" value="[425.0, 685.0]">
         </vertex>
     </relation>
-    <link port="AppraisalContainer.Features" relation="relation14"/>
+    <link port="AppraisalContainer.Features" relation="relation4"/>
     <link port="AppraisalContainer.Ethics" relation="relation8"/>
-    <link port="AppraisalContainer.Affordances" relation="relation15"/>
+    <link port="AppraisalContainer.Affordances" relation="relation3"/>
     <link port="AppraisalContainer.Valence" relation="relation11"/>
-    <link port="AppraisalContainer.Valence total" relation="relation23"/>
+    <link port="AppraisalContainer.Valence total" relation="relation18"/>
     <link port="AppraisalContainer.Relevance" relation="relation6"/>
-    <link port="AppraisalContainer.Relevance total" relation="relation19"/>
-    <link port="Similarity.Features" relation="relation3"/>
+    <link port="AppraisalContainer.Relevance total" relation="relation16"/>
+    <link port="Similarity.Features" relation="relation4"/>
     <link port="Similarity.Similarity" relation="relation17"/>
-    <link port="Similarity.Similarity total" relation="relation16"/>
-    <link port="AffectiveDecision.Statisfaction" relation="relation18"/>
-    <link port="AffectiveDecision.Action" relation="relation"/>
-    <link port="Satisfaction.Use Intentions" relation="relation12"/>
-    <link port="Satisfaction.Engagement" relation="relation5"/>
-    <link port="Satisfaction.Statisfaction" relation="relation18"/>
-    <link port="DummyEngagement.Features" relation="relation7"/>
-    <link port="DummyEngagement.Aesthetics" relation="relation10"/>
-    <link port="DummyEngagement.Epistemics" relation="relation13"/>
-    <link port="DummyEngagement.Affordances" relation="relation4"/>
+    <link port="Similarity.Similarity total" relation="relation7"/>
+    <link port="DummyEngagement.Features" relation="relation2"/>
+    <link port="DummyEngagement.Aesthetics" relation="relation15"/>
+    <link port="DummyEngagement.Epistemics" relation="relation10"/>
+    <link port="DummyEngagement.Affordances" relation="relation13"/>
     <link port="DummyEngagement.Relevance" relation="relation6"/>
     <link port="DummyEngagement.Valence" relation="relation11"/>
     <link port="DummyEngagement.Similarity" relation="relation17"/>
-    <link port="DummyEngagement.Engagement" relation="relation5"/>
-    <link port="DummyEngagement.Engagement total" relation="relation24"/>
-    <link port="DummyUseIntentions.Features" relation="relation14"/>
+    <link port="DummyEngagement.Engagement" relation="relation19"/>
+    <link port="DummyEngagement.Engagement total" relation="relation22"/>
+    <link port="DummyUseIntentions.Features" relation="relation2"/>
     <link port="DummyUseIntentions.Ethics" relation="relation8"/>
-    <link port="DummyUseIntentions.Affordances" relation="relation15"/>
+    <link port="DummyUseIntentions.Affordances" relation="relation13"/>
     <link port="DummyUseIntentions.Relevance" relation="relation6"/>
     <link port="DummyUseIntentions.Valence" relation="relation11"/>
     <link port="DummyUseIntentions.Similarity" relation="relation20"/>
-    <link port="DummyUseIntentions.Use Intentions" relation="relation12"/>
-    <link port="DummyUseIntentions.Use Intentions total" relation="relation21"/>
-    <link port="Feature Source.Features" relation="relation2"/>
-    <link port="Encode.Features" relation="relation2"/>
+    <link port="DummyUseIntentions.Use Intentions" relation="relation14"/>
+    <link port="DummyUseIntentions.Use Intentions total" relation="relation5"/>
+    <link port="Encode.Features" relation="relation12"/>
     <link port="Encode.Ethics" relation="relation8"/>
-    <link port="Encode.Affordances" relation="relation4"/>
-    <link port="Encode.Aesthetics" relation="relation10"/>
-    <link port="Encode.Epistemics" relation="relation13"/>
-    <link port="Action.input" relation="relation"/>
-    <link port="Total Similarity.input" relation="relation16"/>
-    <link port="Total Relevance.input" relation="relation19"/>
-    <link port="Total Valence.input" relation="relation23"/>
-    <link port="Total Use Intentions.input" relation="relation21"/>
-    <link port="Total Engagement.input" relation="relation24"/>
-    <link port="Satisfaction monitor.input" relation="relation18"/>
-    <link port="Feature monitor.input" relation="relation7"/>
-    <link port="Satisfaction monitor2.input" relation="relation13"/>
-    <link relation1="relation2" relation2="relation3"/>
-    <link relation1="relation2" relation2="relation7"/>
-    <link relation1="relation4" relation2="relation15"/>
-    <link relation1="relation3" relation2="relation14"/>
+    <link port="Encode.Affordances" relation="relation3"/>
+    <link port="Encode.Aesthetics" relation="relation15"/>
+    <link port="Encode.Epistemics" relation="relation10"/>
+    <link port="Action.input" relation="relation9"/>
+    <link port="Feature Source.Features" relation="relation12"/>
+    <link port="ADM.Use Intentions" relation="relation14"/>
+    <link port="ADM.Engagement" relation="relation19"/>
+    <link port="ADM.Action" relation="relation9"/>
+    <link port="Features.input" relation="relation2"/>
+    <link port="Ethics.input" relation="relation21"/>
+    <link port="Affordances.input" relation="relation23"/>
+    <link port="Aesthetics.input" relation="relation24"/>
+    <link port="Epistemics.input" relation="relation25"/>
+    <link port="Valence.input" relation="relation11"/>
+    <link port="Relevance.input" relation="relation6"/>
+    <link port="Similarity monitor.input" relation="relation17"/>
+    <link port="Valence total.input" relation="relation18"/>
+    <link port="Relevance total.input" relation="relation16"/>
+    <link port="Similarity total.input" relation="relation7"/>
+    <link port="Use Intentions.input" relation="relation14"/>
+    <link port="Use Intentions total.input" relation="relation5"/>
+    <link port="Engagement.input" relation="relation"/>
+    <link port="Engagement total.input" relation="relation22"/>
+    <link relation1="relation8" relation2="relation21"/>
     <link relation1="relation17" relation2="relation20"/>
+    <link relation1="relation12" relation2="relation4"/>
+    <link relation1="relation12" relation2="relation2"/>
+    <link relation1="relation3" relation2="relation13"/>
+    <link relation1="relation3" relation2="relation23"/>
+    <link relation1="relation15" relation2="relation24"/>
+    <link relation1="relation10" relation2="relation25"/>
+    <link relation1="relation19" relation2="relation"/>
 </entity>

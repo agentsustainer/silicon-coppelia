@@ -26,13 +26,13 @@ public final class DummyAppraisal extends Appraisal {
     }
 
     @Override
+    @SuppressWarnings("unused")
     public void fire() throws IllegalActionException {
-        @SuppressWarnings("unused")
         RecordToken features = readFeaturesInput();
         RecordToken ethics = readEthicsInput();
         RecordToken affordances = readAffordancesInput();
 
-        RecordToken result = (RecordToken) ethics.multiply(affordances);
+        RecordToken result = affordances;
         sendAppraisal(result);
 
         double positiveAverage = calulateAverage(result, FuzzyWeightType.POSITIVE);
