@@ -52,7 +52,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.44837587006960555">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{849.0, 504.7889715394566}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{849.0000000000001, 504.7889715394566}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -60,6 +60,12 @@
         <property name="iterations" class="ptolemy.data.expr.Parameter" value="AUTO">
         </property>
         <property name="_location" class="ptolemy.kernel.util.Location" value="[40.0, 25.0]">
+        </property>
+    </property>
+    <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Composite actors contain a description of their own.&#10;&#10;Use Intentions:&#10;&#10;    The dummy implementation uses the total positive relevance as use intention for the&#10;    positive approach and the total negative relevance as use intention for the negative&#10;    approach.&#10;&#10;Engagement:&#10;&#10;    The dummy implementation uses the aesthetics weights as values for involvement and&#10;    distance.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[875.0, 710.0]">
         </property>
     </property>
     <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer">
@@ -167,6 +173,12 @@
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
         <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{300.0, 206.703125}">
+        </property>
+        <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Evaluate the similarity of the other features agains the own features.&#10;&#10;The dummy implementation calculates the square distance between&#10;the features and the specified features of self.">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[30.0, 290.0]">
+            </property>
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -327,6 +339,20 @@
         </property>
         <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
         </property>
+        <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="bold" class="ptolemy.data.expr.Parameter" value="false">
+            </property>
+            <property name="italic" class="ptolemy.data.expr.Parameter" value="false">
+            </property>
+            <property name="anchor" class="ptolemy.data.expr.StringParameter" value="northwest">
+            </property>
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Encodes the features into fuzzy positive and negative weights.&#10;&#10;The dummy implementation checks the feature name if the feature&#10;should be ignored in the current domain, and otherwise encodes the&#10;value as the positive and (1 - value) as the negative weight.">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[80.0, 420.0]">
+            </property>
+            <property name="_expertMode" class="ptolemy.kernel.util.SingletonAttribute">
+            </property>
+        </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 205.0]">
@@ -384,10 +410,6 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[290.0, 360.0]">
             </property>
         </entity>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-            <vertex name="vertex1" value="[85.0, 205.0]">
-            </vertex>
-        </relation>
         <relation name="relation" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation3" class="ptolemy.actor.TypedIORelation">
@@ -395,6 +417,10 @@
         <relation name="relation4" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+            <vertex name="vertex1" value="[85.0, 205.0]">
+            </vertex>
         </relation>
         <link port="Features" relation="relation2"/>
         <link port="Ethics" relation="relation5"/>
@@ -432,13 +458,19 @@
     <entity name="Feature Source" class="ptolemy.actor.TypedCompositeActor">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 255.0]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={52, 80, 919, 607}, maximized=false}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={-1, 0, 1002, 772}, maximized=true}">
         </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.4562303557989695">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{15.54623794555664, 123.59714723669964}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{44.04447645208111, 180.2502719785856}">
+        </property>
+        <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Features are collected into a map-like data structure as key-value pairs.&#10;The names are the port names of the RecordAssembler.&#10;&#10;The dummy implementation expects values between 0 and 1. The name&#10;can be prefixed with a 4-digit code to specify for which domain the value&#10;is encoded, e.g. 0101. The order for the domains is:&#10;&#10;Ethics, Affordances, Aesthetics, Epistemics">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-210.0, 210.0]">
+            </property>
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
@@ -482,7 +514,7 @@
                 <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
                 </property>
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-105.0, 170.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-110.0, 170.0]">
             </property>
         </entity>
         <relation name="relation" class="ptolemy.actor.TypedIORelation">
@@ -501,19 +533,25 @@
     <entity name="ADM" class="ptolemy.actor.TypedCompositeActor">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[845.0, 350.0]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={-1, 0, 1002, 772}, maximized=true}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{361.6984924623116, 124.23076319095478}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{391.5, 332.5}">
         </property>
         <property name="_rotatePorts" class="ptolemy.data.expr.Parameter" value="0">
         </property>
         <property name="_flipPortsHorizontal" class="ptolemy.data.expr.Parameter" value="false">
         </property>
         <property name="_flipPortsVertical" class="ptolemy.data.expr.Parameter" value="false">
+        </property>
+        <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Chooses an action.&#10;&#10;The dummy implementation uses the positive weights of the actions' use intentions&#10;as satisfaction values. Affective decision chooses the action maximizing satisfaction.">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[120.0, 445.0]">
+            </property>
         </property>
         <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -573,7 +611,7 @@
         </entity>
         <entity name="Use Intentions2" class="ptolemy.actor.lib.gui.MonitorValue">
             <doc>Monitor and display values</doc>
-            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="180">
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
             </property>
             <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
                 <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -581,7 +619,7 @@
                 <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
                 </property>
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[770.0, 375.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[500.0, 375.0]">
             </property>
             <port name="input" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
