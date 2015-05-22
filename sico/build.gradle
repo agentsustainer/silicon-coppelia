@@ -13,6 +13,11 @@ tasks.withType(JavaCompile) {
     targetCompatibility = '1.8'
 }
 
+jar {
+     from sourceSets.main.allSource
+     from javadoc.destinationDir
+}
+
 mainClassName = 'ptolemy.vergil.VergilApplication'
 
 dependencies {
