@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>jna</groupId>
+  <artifactId>jna</artifactId>
+  <versioning>
+    <release>4.0.0-variadic</release>
+    <versions>
+      <version>4.0.0-variadic</version>
+    </versions>
+    <lastUpdated>20150522090433</lastUpdated>
+  </versioning>
+</metadata>

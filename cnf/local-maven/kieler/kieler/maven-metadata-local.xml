@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>kieler</groupId>
+  <artifactId>kieler</artifactId>
+  <versioning>
+    <release>ptII</release>
+    <versions>
+      <version>ptII</version>
+    </versions>
+    <lastUpdated>20150522090437</lastUpdated>
+  </versioning>
+</metadata>
