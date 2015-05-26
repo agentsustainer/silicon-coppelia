@@ -26,7 +26,7 @@ dependencies {
 
 repositories {
     maven {
-        url '$projectDir/../cnf/local-maven'
+        url file('../cnf/local-maven')
     }
     mavenLocal()
     mavenCentral()
