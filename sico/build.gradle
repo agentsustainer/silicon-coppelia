@@ -28,7 +28,6 @@ repositories {
     maven {
         url file('../cnf/local-maven')
     }
-    mavenLocal()
     mavenCentral()
     maven {
         url 'http://chess.eecs.berkeley.edu/ptexternal/src/maven'
