@@ -1,5 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.encode;
 
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -36,12 +38,13 @@ public class DummyDomainEncoder extends DomainEncoder {
     public void fire() throws IllegalActionException {
         Domain domain = Domain.valueOf(getDisplayName().toUpperCase());
 
-        RecordToken outputToken = readInputValues(domain);
-        output.send(0, outputToken);
+        RecordToken outputToken = readDomainInput(domain);
+        sendOutput(outputToken);
+        sendOutputTotal(calulateAverage(outputToken));
     }
 
-    private RecordToken readInputValues(Domain domain) throws IllegalActionException {
-        RecordToken record = (RecordToken) input.get(0);
+    private RecordToken readDomainInput(Domain domain) throws IllegalActionException {
+        RecordToken record = readInput();
         Map<String, Token> outputTokens = new HashMap<>();
         for (String label : record.labelSet()) {
             if (!domain.active(label)) {
