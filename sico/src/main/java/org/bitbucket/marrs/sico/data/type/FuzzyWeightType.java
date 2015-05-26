@@ -6,8 +6,8 @@ import ptolemy.data.type.Type;
 
 public class FuzzyWeightType extends RecordType {
 
-    public static final String POSITIVE = "positive";
-    public static final String NEGATIVE = "negative";
+    public static final String POSITIVE = "indicative";
+    public static final String NEGATIVE = "counter-indicative";
 
     public static final String[] LABELS = new String[] { POSITIVE, NEGATIVE };
     public static final Type[] TYPES = { BaseType.DOUBLE, BaseType.DOUBLE };
