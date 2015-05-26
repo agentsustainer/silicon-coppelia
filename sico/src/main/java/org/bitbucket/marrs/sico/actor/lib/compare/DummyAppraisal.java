@@ -1,14 +1,10 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.stream.Collectors.averagingDouble;
-
-import java.util.function.Function;
-import java.util.function.ToDoubleFunction;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
 
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
-import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
@@ -38,17 +34,5 @@ public final class DummyAppraisal extends Appraisal {
         double positiveAverage = calulateAverage(result, FuzzyWeightType.POSITIVE);
         double negativeAverage = calulateAverage(result, FuzzyWeightType.NEGATIVE);
         sendTotal(new FuzzyWeightToken(positiveAverage, negativeAverage));
-    }
-
-    private double calulateAverage(RecordToken fuzzyWeightsRecord, String field) {
-        Function<String, RecordToken> getValue =
-                label -> (RecordToken) fuzzyWeightsRecord.get(label);
-
-        ToDoubleFunction<RecordToken> getFuzzyWeight =
-                weights -> ((DoubleToken) weights.get(field)).doubleValue();
-
-        return fuzzyWeightsRecord.labelSet().stream()
-                .map(getValue)
-                .collect(averagingDouble(getFuzzyWeight));
     }
 }

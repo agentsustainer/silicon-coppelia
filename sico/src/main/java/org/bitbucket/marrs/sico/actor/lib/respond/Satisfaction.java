@@ -1,13 +1,13 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.NEGATIVE;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.POSITIVE;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import org.bitbucket.marrs.sico.actor.lib.util.PortUtil;
-import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
@@ -21,36 +21,41 @@ import ptolemy.kernel.util.NameDuplicationException;
 @SuppressWarnings("unused")
 public final class Satisfaction extends TypedAtomicActor {
 
-        private static final String USE_INTENTIONS_IN = "Use Intentions";
-        private static final String ENGAGEMENT_IN = "Engagement";
+    private enum Action {
+        POSITIVE, AVOID;// NEGATIVE, CHANGE;
+    }
 
-        private static final String STATISFACTION_OUT = "Statisfaction";
+    private static final String USE_INTENTIONS_IN = "Use Intentions";
+    private static final String ENGAGEMENT_IN = "Engagement";
 
-        private final TypedIOPort useIntentionsInput;
-        private final TypedIOPort engagementInput;
-        private final TypedIOPort satisfactionOutput;
+    private static final String STATISFACTION_OUT = "Statisfaction";
 
-        public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-            super(container, name);
+    private final TypedIOPort useIntentionsInput;
+    private final TypedIOPort engagementInput;
+    private final TypedIOPort satisfactionOutput;
 
-            useIntentionsInput = createRecordInputPort(this, USE_INTENTIONS_IN);
-            engagementInput = createRecordInputPort(this, ENGAGEMENT_IN);
+    public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        super(container, name);
 
-            satisfactionOutput = createRecordOutputPort(this, STATISFACTION_OUT);
-        }
+        useIntentionsInput = createRecordInputPort(this, USE_INTENTIONS_IN);
+        engagementInput = createRecordInputPort(this, ENGAGEMENT_IN);
 
-        @Override
-        public void fire() throws IllegalActionException {
-            super.fire();
+        satisfactionOutput = createRecordOutputPort(this, STATISFACTION_OUT);
+    }
 
-            RecordToken useIntentions = (RecordToken) useIntentionsInput.get(0);
+    @Override
+    public void fire() throws IllegalActionException {
+        super.fire();
 
-            Map<String, Token> satisfactions = new HashMap<>();
-            for (String label : useIntentions.labelSet()) {
-                DoubleToken satisfaction = new DoubleToken(((FuzzyWeightToken) useIntentions.get(label)).getPositiveValue());
-                satisfactions.put(label, satisfaction);
-            }
+        RecordToken useIntentions = (RecordToken) useIntentionsInput.get(0);
 
-            satisfactionOutput.send(0, new RecordToken(satisfactions));
-        }
+        double avgRelevance = calulateAverage(useIntentions, POSITIVE);
+        double avgIrrelevance = calulateAverage(useIntentions, NEGATIVE);
+
+        Map<String, Token> satisfaction = new HashMap<>();
+        satisfaction.put(Action.POSITIVE.name(), new DoubleToken(avgRelevance));
+        satisfaction.put(Action.AVOID.name(), new DoubleToken(avgIrrelevance));
+
+        satisfactionOutput.send(0, new RecordToken(satisfaction));
+    }
 }

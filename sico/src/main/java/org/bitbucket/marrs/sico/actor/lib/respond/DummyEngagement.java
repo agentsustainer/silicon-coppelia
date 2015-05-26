@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static java.util.stream.Collectors.averagingDouble;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
@@ -11,6 +12,7 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.POSITIVE;
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 
+import org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.TypedAtomicActor;
@@ -71,24 +73,5 @@ public final class DummyEngagement extends TypedAtomicActor {
 
         engagementOutput.send(0, aesthetics);
         engagementOutputTotal.send(0, calulateAverage(aesthetics));
-    }
-
-    private FuzzyWeightToken calulateAverage(RecordToken fuzzyWeightsRecord) throws IllegalActionException {
-        double positiveAvg = calulateAverage(fuzzyWeightsRecord, POSITIVE);
-        double negativeAvg = calulateAverage(fuzzyWeightsRecord, NEGATIVE);
-
-        return new FuzzyWeightToken(positiveAvg, negativeAvg);
-    }
-
-    private double calulateAverage(RecordToken fuzzyWeightsRecord, String field) {
-        Function<String, RecordToken> getValue =
-                label -> (RecordToken) fuzzyWeightsRecord.get(label);
-
-        ToDoubleFunction<RecordToken> getFuzzyWeight =
-                weights -> ((DoubleToken) weights.get(field)).doubleValue();
-
-        return fuzzyWeightsRecord.labelSet().stream()
-                .map(getValue)
-                .collect(averagingDouble(getFuzzyWeight));
     }
 }
