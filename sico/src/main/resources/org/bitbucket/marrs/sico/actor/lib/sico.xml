@@ -16,7 +16,6 @@
             <entity name="DummyEngagement" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyEngagement"></entity>
             <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction"></entity>
             <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision"></entity>
-            <input source="org/bitbucket/marrs/sico/actor/lib/rest/rest.xml"/>
         </group>
     ?>
     </configure>

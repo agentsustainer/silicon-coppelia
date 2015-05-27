@@ -14,3 +14,15 @@ jar {
 dependencies {
     compile 'org.ptolemy:ptII:10.0.1.sico'
 }
+
+run {
+    args(["-configuration", "$projectDir/configs/configuration.xml"])
+}
+
+applicationDistribution.from("configs/") {
+    into "configs"
+}
+
+applicationDistribution.from("examples/") {
+    into "examples"
+}

@@ -9,7 +9,7 @@ From the command line, the software can be started by invoking
 
 `./gradlew run`
 
-from the `sico/` directory in the repository.
+from the repository root.
 
 ## Building
 
