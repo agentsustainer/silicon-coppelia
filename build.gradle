@@ -1,0 +1,25 @@
+allprojects {
+    group = 'org.bitbucket.marrs.sico'
+    version = '0.1-SNAPSHOT'
+}
+
+def localMavenRepo = file('cnf/local-maven')
+def ptolemyExternalGPLRepo = 'http://chess.eecs.berkeley.edu/ptexternal/src/maven'
+
+subprojects {
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+        sourceCompatibility = '1.8'
+        targetCompatibility = '1.8'
+    }
+
+    repositories {
+        maven {
+            url localMavenRepo
+        }
+        mavenCentral()
+        maven {
+            url ptolemyExternalGPLRepo
+        }
+    }
+}

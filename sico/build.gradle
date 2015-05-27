@@ -1,35 +1,16 @@
-apply plugin: 'eclipse'
-
 apply plugin: 'java'
 apply plugin: 'application'
+apply plugin: 'eclipse'
 
-group = 'org.bitbucket.marrs.sico'
 archivesBaseName = 'sico'
-version = '0.1-SNAPSHOT'
 
-tasks.withType(JavaCompile) {
-    options.encoding = 'UTF-8'
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
-}
+mainClassName = 'ptolemy.vergil.VergilApplication'
 
 jar {
      from sourceSets.main.allSource
      from javadoc.destinationDir
 }
 
-mainClassName = 'ptolemy.vergil.VergilApplication'
-
 dependencies {
-    compile group: 'org.ptolemy', name: 'ptII', version: '10.0.1.sico'
-}
-
-repositories {
-    maven {
-        url file('../cnf/local-maven')
-    }
-    mavenCentral()
-    maven {
-        url 'http://chess.eecs.berkeley.edu/ptexternal/src/maven'
-    }
+    compile 'org.ptolemy:ptII:10.0.1.sico'
 }
