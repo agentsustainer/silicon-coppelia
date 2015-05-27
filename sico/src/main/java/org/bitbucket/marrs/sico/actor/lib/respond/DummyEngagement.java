@@ -74,4 +74,40 @@ public final class DummyEngagement extends TypedAtomicActor {
         engagementOutput.send(0, aesthetics);
         engagementOutputTotal.send(0, calulateAverage(aesthetics));
     }
+
+    public TypedIOPort getFeaturesInput() {
+        return featuresInput;
+    }
+
+    public TypedIOPort getAestheticsInput() {
+        return aestheticsInput;
+    }
+
+    public TypedIOPort getEpistemicsInput() {
+        return epistemicsInput;
+    }
+
+    public TypedIOPort getAffordancesInput() {
+        return affordancesInput;
+    }
+
+    public TypedIOPort getRelevanceInput() {
+        return relevanceInput;
+    }
+
+    public TypedIOPort getValenceInput() {
+        return valenceInput;
+    }
+
+    public TypedIOPort getSimilarityInput() {
+        return similarityInput;
+    }
+
+    public TypedIOPort getEngagementOutput() {
+        return engagementOutput;
+    }
+
+    public TypedIOPort getEngagementOutputTotal() {
+        return engagementOutputTotal;
+    }
 }

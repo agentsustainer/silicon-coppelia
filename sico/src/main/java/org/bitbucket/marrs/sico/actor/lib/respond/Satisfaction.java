@@ -26,19 +26,19 @@ public final class Satisfaction extends TypedAtomicActor {
     }
 
     private static final String USE_INTENTIONS_IN = "Use Intentions";
-    private static final String ENGAGEMENT_IN = "Engagement";
+    private static final String TRADEOFF_IN = "Tradeoff";
 
     private static final String STATISFACTION_OUT = "Statisfaction";
 
     private final TypedIOPort useIntentionsInput;
-    private final TypedIOPort engagementInput;
+    private final TypedIOPort tradeoffInput;
     private final TypedIOPort satisfactionOutput;
 
     public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
         useIntentionsInput = createRecordInputPort(this, USE_INTENTIONS_IN);
-        engagementInput = createRecordInputPort(this, ENGAGEMENT_IN);
+        tradeoffInput = createRecordInputPort(this, TRADEOFF_IN);
 
         satisfactionOutput = createRecordOutputPort(this, STATISFACTION_OUT);
     }
