@@ -696,9 +696,9 @@
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
         </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.8633576988376257">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{391.5, 332.5}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{442.1707632541657, 422.03604858535385}">
         </property>
         <property name="_rotatePorts" class="ptolemy.data.expr.Parameter" value="0">
         </property>
@@ -707,7 +707,7 @@
         <property name="_flipPortsVertical" class="ptolemy.data.expr.Parameter" value="false">
         </property>
         <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
-            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Chooses an action.&#10;&#10;The dummy implementation uses the indicativce weights of the use intentions&#10;as satisfaction values for the 'POSITIVE' action and the counter-indicative weights&#10;for the 'AVOID' action. Affective decision chooses the action maximizing satisfaction.">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Chooses an action.&#10;&#10;The dummy implementation uses the average indicative weights of the use intentions&#10;as satisfaction values for the 'POSITIVE' action and the average counter-indicative weights&#10;for the 'AVOID' action. Affective decision chooses the action maximizing satisfaction.">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[120.0, 440.0]">
             </property>
@@ -770,7 +770,7 @@
         </entity>
         <entity name="Use Intentions monitor" class="ptolemy.actor.lib.gui.MonitorValue">
             <doc>Monitor and display values</doc>
-            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="130">
             </property>
             <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
                 <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -778,7 +778,7 @@
                 <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
                 </property>
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[500.0, 375.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 370.0]">
             </property>
             <port name="input" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
