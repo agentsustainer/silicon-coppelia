@@ -9,9 +9,7 @@
 
 This documents briefly summarizes the calculation steps for the decision making process. It follows mainly \cite{1} with some modifications. For instance, only the interaction with a single agent is considered.
 
-\section{Features and encoding}
-\label{sec:features}
-
+\section{Features and encoding} \label{sec:features}
 We consider a set $F$ of features, and a set $D$ of appraisal variables, where
 \begin{equation} \label{eq:domains}
 D = \{\rm eth_+, eth_-, aff_+, aff_-, aest_+, aest_-, ep_+, ep_-\}.
@@ -30,23 +28,21 @@ of appraised values for every feature $k \in F$. Together with the biases of the
 \begin{equation}\label{eq:perceived}
 \vec{p}^k = (p_i)^k_{i \in D} = (b_i^k \cdot d_i^k)_{i \in D}
 \end{equation}
-for each feature $k \in F$.
+for each feature $k \in F$. If $\vec{p}^k$ contains values larger than one, these are replaced by ones.
 
 \subsection{Questions}
-
 \begin{itemize}
 \item Should the bias be uniform for all features, i.e. $\vec{b}$ instead of $\vec{b}^k$ in (\ref{eq:bias})?
 \item \cite{1} uses biases values in $[0,2]$. That means we can infinitely attenuate the values of a feature, but only amplify it by a factor of 2. An alternative would be biase values in $\mathbb{R}^+_0$ and transforming the right hand side in (\ref{eq:perceived}) with e.g. the logistic function to obtain the perceived values in $[0,1]$.
 \end{itemize}
 
 \section{Utilities}
-
-The agent has a given set $G$ of goals it wants to achieve. Each goal $i \in G$ has a relevance $r_i \in [0,1]$ to the agent, and he has a valence $v_i \in [-1,1]$ towards this goal. This quantities determine the ambition $a_i \in [-1,1]$ of the agent towards the goal:
+The agent has a given set $G$ of goals it wants to achieve. Each goal $i \in G$ has a relevance $r_i \in [0,1]$ to the agent, and he has a valence $v_i \in [-1,1]$ towards this goal. This quantities determine the ambition of the agent towards the goal:
 \begin{equation}
-a_i = r_i \cdot v_i \qquad i \in G.
+a_i = r_i \cdot v_i, \qquad i \in G, \qquad a_i \in [-1,1].
 \end{equation}
 
-The agent is aware of a set $A^k$ of actions related to each feature $k \in F$, where each action has belongs to a category (type) $t \in T$ where\footnote{\cite{2} uses the four discrete values mentioned here, \cite{1} uses a positive and negative value $\in [0,1]$ instead}
+The agent is aware of a set $A^k$ of actions related to each feature $k \in F$, where each action belongs to a category (type) $t \in T$ where
 \begin{equation}
 T = \{\rm positive, negative, change, avoid \}.
 \end{equation} 
@@ -56,38 +52,46 @@ Further, the agent has beliefs
 \end{equation}
 that action $i$ for feature $k$ achieves goal $j$. 
 
-Given these quantities we can define expected utility values with respect to the goals of the agent for each action:
+Given these quantities we can define the expected utility values with respect to the goals of the agent for each action:
 \begin{equation}
-u_{ij}^k = {ag}_{ij}^k \cdot a_i \qquad i \in A^k, j \in G, k \in F.
+u_{ij}^k = {ag}_{ij}^k \cdot a_i, \qquad i \in A^k, j \in G, k \in F, \qquad u_{ij}^k \in [-1,1].
 \end{equation}
 
-The general utilities for each action can be obtained by combining the utility values of the goals affected by the action. Combination can be done by taking an average with respect to a (generated\footnote{\cite{1} uses the algorithm described in section 6.2, which corresponds roughly to a geometric distribution on the indexes of the indicative/counter-indicative values. \cite{2} actually sums up the utility values instead of taking an average.}) weight distribution $\beta_{g\!u}$ over the values:
-\begin{equation}
+The general expected utilities for each action can be obtained by combining the utility values of all goals affected by the action. Combination is done by taking the average with respect to a (generated\footnote{\label{foot:algoA}\cite{1} uses the algorithm described in section 6.2 to calculate this average}) weight distribution $\beta_{g\!u}$ over the values:
+\begin{equation} \label{eq:geu}
 \bar{u}_i^k = {}_{\beta_{g\!u}}\!\!\langle u_{ij}^k \rangle_{j \in G} \qquad i \in A^k, k \in F.
 \end{equation}
-Now, for each feature the general utilities can be further reduced to action tendencies for the action categories in $T$ and to a use intention for the feature. As usually a single action is performed, use intentions are calculated as the maximum general utility of the actions:
+Now, for each feature the general utilities can be further reduced to action tendencies for the categories in $T$ and to a use intention for the feature. As usually a single action is performed, use intentions are calculated as the maximum general utility of the actions:
 \begin{equation}
 ui^k = \max_{i \in A^k}(\bar{u}_i^k), \qquad k \in F.
 \end{equation}
-Action tendencies are calculated as the average\footnote{Shouldn't this also be the maximum? Again, only a single action is performed.} over the general utilities per category with respect to a (generated) weight distribution $\beta_{a\!t}$:
-\begin{equation}
+Action tendencies are calculated as the average over the general utilities per category with respect to a (generated\footnotemark[\ref{foot:algoA}]) weight distribution $\beta_{a\!t}$:
+\begin{equation} \label{eq:at}
 at_t^k = {}_{\beta_{a\!t}}\!\langle \bar{u}_{i}^k \rangle_{\{i :\, i \in A^k, t_i = t\}}, \qquad t \in T.
 \end{equation}
 
-\section{Similarity}
+\subsection{Questions \& remarks}
+\begin{itemize}
+\item (**) Are the generalized expected utilities the output of the encoding process for affordances? If not, what is the difference? In this summary it is assumed that they are not.
+\item (*) Should the set $A^k$ be distinct? I would expect that several features can be related to the same action. I'm also not sure if I understand the role of features/actions/action categories already correctly, see also the question in section \ref{sec:satisfaction}.
+\item For the action tendencies an average is taken for the category. Shouldn't this also be the maximum? After all also here a single action can be chosen by the agent.
+\item For the categories $T$ in \cite{2} the four discrete values mentioned here are used. In \cite{1} the only {\em positive} and {\em negative} are used, in combination with values $\in [0,1]$ that are taken as additional weights in (\ref{eq:at}).
+\item In \cite{2} the general expected utilities are calculated by summing up the utility values instead of taking an average in \ref{eq:geu}. In this case the values can fall out of the interval $[-1,1]$ though.
+\item In \cite{1} the algorithm described in section 6.2 is used to average over values. It corresponds to assigning weights $\sim \frac{2^{k-1}}{2^{N_{i/c}}}$ to the ordered indicative/counter-indicative values (where $k$ is the index in the sorted indicative/counter-indicative list of values, $N_{i/c}$ the respectively largest index).
+\end{itemize}
 
+\section{Similarity}
 The agent evaluates its similarity/dissimilarity with an other agent as the average distance between the perceived appraisal values of each feature with respect to two different weight distributions, $\beta_{\rm sim}$ and $\beta_{\rm dis}$, which are part of the agents belief system:
 \begin{equation}
 sim^k = 1 - {}_{\beta_{\rm sim}}\!\!\left\langle |p^k_{i, \rm self} - p^k_{i, \rm other} | \right \rangle_{i \in D}  \qquad k \in F
 \end{equation}
 and
 \begin{equation}
-diss^k = 1 - {}_{\beta_{\rm diss}}\!\!\left\langle | p^k_{i, \rm self} - p^k_{i, \rm other} | \right \rangle_{i \in D}  \qquad k \in F.
+diss^k = {}_{\beta_{\rm diss}}\!\!\left\langle | p^k_{i, \rm self} - p^k_{i, \rm other} | \right \rangle_{i \in D}  \qquad k \in F.
 \end{equation}
 The perceived features of the agent itself are obtained by the same process as the other agents features (see section (\ref{sec:features})), with bias values for self perception. 
 
 \section{Relevance and Valence}
-
 Relevance and valence are calculated as linear combinations of the perceived values of the ethics domain and the action tendencies calculated for feature $k \in F$:
 \begin{equation}
 \vec{x}^k = (p_{\rm good}^k, p_{\rm bad}^k, at_{\rm pos}^k, at_{\rm neg}^k, at_{\rm change}^k, at_{\rm avoid}^k),
@@ -98,8 +102,10 @@ with a regression weight matrix ${\rm\bf B}_{rv}$ that is part of the agents bel
 \end{equation}
 where the dimensions of the regression weight matrix ${\rm\bf B}_{rv}$ is $4 \times (|T|+2)$ and the result $\vec{y}^k = (y_{\rm rel}^k, y_{\rm irr}^k, y_{\rm attr}^k, y_{\rm repuls}^k)$ contains the relevance and valence results. 
 
-\section{Involvement and Distance}
+\subsection{Questions \& remarks}
+(**) In this calculations use intentions are not calculated from relevance and valence. Both are based on the expected utilities, so there is some relation between them. Do we need to adapt the outputs of our actors to reflect this?
 
+\section{Involvement and Distance}
 Involvement and distance are calculated in a similar manner to relevance and valence from the appraisal domains affordances, aesthetics and epistemics, the calculated action tendencies and similarity values as well as interaction (non-linear) terms of the above (for the components of $\vec{x}^k$ see \cite{1}, section 6.5, Table 1).
 \begin{equation}
 \vec{y}^k  =  \vec{x}^k \cdot {\rm\bf B}_{id} \qquad k \in F
@@ -112,17 +118,17 @@ idt^k = \beta_{\rm idt} \cdot \max(i^k,d^k) + (1 - \beta_{\rm idt}) \frac{i^k + 
 \end{equation}
 with a weight $\beta_{\rm idt}$ from the agents belief system.
 
-\section{Satisfaction}
-
+\section{Satisfaction} \label{sec:satisfaction}
 Finally in the decision making process, the satisfaction is calculated in order to choose an action that provides maximal satisfaction. Satisfaction is calculated as the weighted sum of IDT and use intentions for every feature, with weights $\beta_{s, idt}$ and $\beta_{s, ui}$.
 \begin{equation}
 s^k = \beta_{s, idt} \cdot idt^k +  \beta_{s, ui} \cdot ui^k \qquad k \in F
 \end{equation}
 As the use intentions are given by the maximum general utility value of the actions associated with feature $k$, and IDT is constant is a value associated with the feature, the action that maximizes satisfaction is the action that belongs the maximum general utility value for the feature that has the highest satisfaction value.
 
+\subsection{Questions \& remarks}
+(**) Here the articles and our approach don't really match yet. The articles use this satisfaction value to choose the agent to interact with, and after that they calculate a different satisfaction value per action category, see \cite{1}, section 6.5, and \cite{2}, section 2.3. In the articles there is, however, no distinction into several features $k$. I'm not sure if I understood the separation into features $k$ here correctly, after all our goal should be to find the action category for the agent that provides the highest satisfaction.
 
 \section{Values from the agents belief system}
-
 For the calculations we need to retrieve the following values from the agents belief system (epistemics of the virtual):
 \begin{itemize}
 
@@ -141,6 +147,12 @@ For the calculations we need to retrieve the following values from the agents be
 \item $\beta_{\rm s, *}$ weights for satisfaction
 \end{itemize}
 
+\subsection{Questions \& remarks}
+\begin{itemize}
+\item (*) Can we retrieve all this values from the epistemics engine?
+\item (*) How are this values adapted over time, is this done by the epistemics engine? Or is the next step to extend the model to do this?
+\end{itemize}
+
 \section{Notations}
 \begin{itemize}
 
@@ -151,8 +163,6 @@ For the calculations we need to retrieve the following values from the agents be
 \item $\vec{x} = (x_i)_{i \in I}$ a vector.
 
 \item $m_j = {}_{\beta}\langle x_{ij} \rangle_{i \in I} = \sum_{i \in I} \beta_i  \cdot x_{ij}$ the average with respect to the weights $\beta_i$, where $\sum_{i \in I} \beta_i = 1$.
-
-\item $|x|$ absolut value of $x$.
 
 \end{itemize}
 
