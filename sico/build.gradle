@@ -1,19 +1,61 @@
-apply plugin: 'java'
-apply plugin: 'application'
-apply plugin: 'eclipse'
+apply plugin: "java"
+apply plugin: "application"
+apply plugin: "eclipse"
 
-archivesBaseName = 'sico'
+archivesBaseName = "sico"
 
-mainClassName = 'ptolemy.vergil.VergilApplication'
+task ptDoc(type: Javadoc) {
+    ext {
+        baseDir = "$project.buildDir/ptDocs"
+        docPath = "doc/codeDoc"
+    }
+}
+
+mainClassName = "ptolemy.vergil.VergilApplication"
 
 jar {
      from sourceSets.main.allSource
      from javadoc.destinationDir
 }
 
-dependencies {
-    compile 'org.ptolemy:ptII:10.0.1.sico'
+configurations {
+    ptDoclet
 }
+
+dependencies {
+    compile "org.ptolemy:ptII:10.0.1.sico"
+}
+
+ptDoc {
+    description = "Generates the documentation for actors in the Ptolemy user interface."
+    group = "documentation"
+
+    title = ""
+
+    source = sourceSets.main.allJava
+    destinationDir = new File(baseDir, docPath)
+
+    options.classpath = configurations.compile.files.asType(List)
+    options.docletpath = options.classpath
+    options.doclet = "doc.doclets.PtDoclet"
+
+    doLast {
+        copy {
+            into destinationDir
+            from javadoc.destinationDir
+        }
+
+        copy {
+            into sourceSets.main.output.resourcesDir
+            from(baseDir) {
+                include "**/*.xml"
+            }
+        }
+    }
+}
+ptDoc.dependsOn(javadoc)
+jar.dependsOn(ptDoc)
+run.dependsOn(ptDoc)
 
 run {
     args(["-configuration", "$projectDir/configs/configuration.xml"])
