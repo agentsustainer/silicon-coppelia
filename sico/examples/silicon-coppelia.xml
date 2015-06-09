@@ -34,11 +34,11 @@
     </property>
     <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
     </property>
-    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 658]">
     </property>
-    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.7046490428441203">
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{525.5, 454.14537516170765}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{30.0, 45.0}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -230,11 +230,11 @@
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
         </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 658]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{388.16582914572865, 414.14384422110555}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{388.16582914572865, 410.64384422110555}">
         </property>
         <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
             <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Dummy engagement implementation uses the aesthetics weights&#10;as involvement/distance values.&#10;&#10;Dummy tradeoff implementatation uses the involvement weight only.">
@@ -376,13 +376,46 @@
             </port>
         </entity>
         <entity name="Tradeoff" class="org.bitbucket.marrs.sico.actor.lib.respond.IDT">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[470.0, 365.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[475.0, 365.0]">
             </property>
+            <port name="weight" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+        </entity>
+        <entity name="Weight" class="ptolemy.actor.lib.Const">
+            <property name="value" class="ptolemy.data.expr.Parameter" value="0.5">
+            </property>
+            <doc>Create a constant sequence.</doc>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[475.0, 435.0]">
+            </property>
+            <port name="output" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+            <port name="trigger" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="multiport"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
         </entity>
         <relation name="_R8" class="ptolemy.actor.TypedIORelation">
             <vertex name="vertex" value="[340.0, 365.0]">
             </vertex>
         </relation>
+        <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <link port="Tradeoff.weight" relation="relation"/>
+        <link port="Weight.output" relation="relation"/>
     </entity>
     <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[745.0, 255.0]">

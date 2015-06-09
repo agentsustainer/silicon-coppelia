@@ -23,9 +23,19 @@ public class PortUtil {
         return createTypedOutputPort(container, name, BaseType.RECORD);
     }
 
+    public static TypedIOPort createTypedInputPort(ComponentEntity<?> container, String name, Type type)
+                    throws IllegalActionException, NameDuplicationException {
+        TypedIOPort port = new TypedIOPort(container, name, true, false);
+        port.setMultiport(false);
+        port.setTypeEquals(type);
+
+        return port;
+    }
+
     public static TypedIOPort createTypedOutputPort(ComponentEntity<?> container, String name, Type type)
             throws IllegalActionException, NameDuplicationException {
         TypedIOPort port = new TypedIOPort(container, name, false, true);
+        port.setMultiport(false);
         port.setTypeEquals(type);
 
         return port;
