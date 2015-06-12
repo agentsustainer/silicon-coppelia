@@ -19,6 +19,16 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
+/**
+ * Calculates the satisfaction value for features.
+ * <p>
+ * Satisfaction is calculated as a weighted average of involvement-distance
+ * tradeoff an use intentions for the feature. The weight is retrieved from an
+ * external source.
+ * <p>
+ * The result is a double value between 0 and 1 for each feature from the input
+ * record.
+ */
 public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
 
     private static final String USE_INTENTIONS_IN = "useIntentions";

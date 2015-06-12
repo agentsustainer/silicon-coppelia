@@ -9,6 +9,7 @@ import java.util.Collection;
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.algo.respond.IDTFunction;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.NoTokenException;
 import ptolemy.actor.TypedIOPort;
@@ -24,8 +25,10 @@ import com.google.common.collect.ImmutableList;
 /**
  * Calculates the Involvement-Distance Tradeoff from engagement.
  * <p>
- * Involvement-Distance Tradeoff describes the tradeoff between involvement and
- * distance, the indicative and counter-indicative components of engagement.
+ * Involvement-Distance Tradeoff describes the tradeoff between the indicative
+ * (involvement) and counter-indicative (distance) components of engagement.
+ * <p>
+ * The output value is a double value between 0 and 1.
  */
 public final class IDT extends MultiRecordTransformation<DoubleToken> {
 
@@ -37,8 +40,8 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
     private static final String IDT_OUT_TOTAL = "Tradeoff total";
 
     /**
-     * Input port for tradeoff weight. The port is of type
-     * {@link BaseType.DoubleType}.
+     * Input port for the engagement values of features. The port is of type
+     * {@link BaseType#RECORD}. The values are of type {@link FuzzyWeightType}.
      */
     public final TypedIOPort engagement;
 
@@ -50,6 +53,7 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
 
     public IDT(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, ImmutableList.of(ENGAGEMENT_IN), BaseType.DOUBLE, FUZZY_WEIGHT);
+
         this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
 
         engagement = getInput(0);
