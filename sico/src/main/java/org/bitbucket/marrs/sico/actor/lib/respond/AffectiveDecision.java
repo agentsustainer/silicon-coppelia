@@ -78,11 +78,10 @@ public final class AffectiveDecision extends TypedAtomicActor {
         super.fire();
 
         RecordToken satisfactions = (RecordToken) satisfactionInput.get(0);
-        RecordToken actionsMap = (RecordToken) actionInput.get(0);
 
         Optional<StringToken> action = satisfactions.labelSet().parallelStream()
                 .max((left, right) -> compareValues(satisfactions, left, right))
-                .map(feature -> getAction(actionsMap, feature));
+                .map(this::getAction);
 
         actionOutput.send(0, action.orElse(StringToken.NIL));
     }
@@ -102,8 +101,10 @@ public final class AffectiveDecision extends TypedAtomicActor {
         }
     }
 
-    private StringToken getAction(RecordToken actionsMap, String feature) {
+    private StringToken getAction(String feature) {
         try {
+            RecordToken actionsMap = (RecordToken) actionInput.get(0);
+
             return StringToken.convert(actionsMap.get(feature));
         } catch (IllegalActionException e) {
             throw new WrappedPtolemyException(e);
