@@ -39,10 +39,10 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
 
     private MultiRecordTransformation<StringToken> createTestTransformation(List<String> inputNames) throws IllegalActionException, NameDuplicationException {
         MultiRecordTransformation<StringToken> recordTransformation = new TestTransformation(getContainer(),
-            CONTAINER_NAME,
-            inputNames,
-            BaseType.STRING,
-            BaseType.STRING);
+                CONTAINER_NAME,
+                inputNames,
+                BaseType.STRING,
+                BaseType.STRING);
 
         return recordTransformation;
     }
@@ -95,9 +95,9 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
         MultiRecordTransformation<?> recordTransformation = createTestTransformation(asList("input_1", "input_2"));
 
         feedConstantInput(recordTransformation, "input_1",
-                        "{\"first\" = \"a\", \"second\" = \"c\", \"one\" = \"e\"}");
+                "{\"first\" = \"a\", \"second\" = \"c\", \"one\" = \"e\"}");
         feedConstantInput(recordTransformation, "input_2",
-                        "{\"first\" = \"b\", \"second\" = \"d\", \"two\" = \"f\"}");
+                "{\"first\" = \"b\", \"second\" = \"d\", \"two\" = \"f\"}");
 
         terminateOutput(recordTransformation, recordTransformation.getOutput());
         PortListener<?> outputTotalListener = terminateOutput(recordTransformation, recordTransformation.getOutputAggregate());
@@ -107,13 +107,31 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
         assertEquals(new StringToken("abcdef"), outputTotalListener.getToken());
     }
 
+    @Test
+    public void inputContainsNilTokens() throws KernelException {
+        MultiRecordTransformation<?> recordTransformation = createTestTransformation(asList("input_1", "input_2"));
+
+        feedConstantInput(recordTransformation, "input_1",
+                new RecordToken(ImmutableMap.of("first", Token.NIL)));
+        feedConstantInput(recordTransformation, "input_2",
+                new RecordToken(ImmutableMap.of("first", Token.NIL)));
+
+        PortListener<RecordToken> outputListener = terminateOutput(recordTransformation, recordTransformation.getOutput());
+        PortListener<?> outputTotalListener = terminateOutput(recordTransformation, recordTransformation.getOutputAggregate());
+
+        executeModel();
+
+        assertThat(outputListener.getToken(), hasEntries(ImmutableMap.of("first", new StringToken(""))));
+        assertEquals(new StringToken(""), outputTotalListener.getToken());
+    }
+
     @Test(expected=RunTimeTypeCheckException.class)
     public void wrongValueTypeThrows() throws KernelException {
         MultiRecordTransformation<StringToken> recordTransformation = new TestTransformation(getContainer(),
-            CONTAINER_NAME,
-            ImmutableList.of("input_1"),
-            BaseType.DATE,
-            BaseType.STRING);
+                CONTAINER_NAME,
+                ImmutableList.of("input_1"),
+                BaseType.DATE,
+                BaseType.STRING);
 
         feedConstantInput(recordTransformation, "input_1", new RecordToken(ImmutableMap.of("a", new DoubleToken(1.0))));
 
@@ -126,10 +144,10 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
     @Test(expected=RunTimeTypeCheckException.class)
     public void wrongAggregateTypeThrows() throws KernelException {
         MultiRecordTransformation<StringToken> recordTransformation = new TestTransformation(getContainer(),
-            CONTAINER_NAME,
-            ImmutableList.of("input_1"),
-            BaseType.STRING,
-            BaseType.DATE);
+                CONTAINER_NAME,
+                ImmutableList.of("input_1"),
+                BaseType.STRING,
+                BaseType.DATE);
 
         feedConstantInput(recordTransformation, "input_1", "{\"first\" = \"a\"}");
 
