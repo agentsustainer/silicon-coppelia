@@ -25,6 +25,7 @@ configurations {
 dependencies {
     compile "org.ptolemy:ptII:10.0.1.sico"
     compile "com.google.guava:guava:18.0"
+    testCompile "org.mockito:mockito-all:1.+"
 }
 
 ptDoc {
