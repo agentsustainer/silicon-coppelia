@@ -7,7 +7,7 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 import java.util.Collection;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
-import org.bitbucket.marrs.sico.algo.respond.InvolvementDistanceTradeoff;
+import org.bitbucket.marrs.sico.algo.respond.IDTFunction;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.NoTokenException;
@@ -62,7 +62,7 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
     @Override
     protected Transformation<Token, DoubleToken> getTransformation() throws NoTokenException, IllegalActionException {
         DoubleToken weightToken = DoubleToken.convert(weight.get(0));
-        InvolvementDistanceTradeoff idt = new InvolvementDistanceTradeoff(weightToken.doubleValue());
+        IDTFunction idt = new IDTFunction(weightToken.doubleValue());
 
         return input -> {
             FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(input.get(0));

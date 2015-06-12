@@ -8,7 +8,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 
-public final class InvolvementDistanceTradeoffTest {
+public final class IDTFunctionTest {
     private static final double DELTA = 1e-15;
     private static final long SEED = 2_603_886_880_581_722L;
 
@@ -21,14 +21,14 @@ public final class InvolvementDistanceTradeoffTest {
 
     @Test
     public void equalWeightEqualValues() {
-        InvolvementDistanceTradeoff idt = new InvolvementDistanceTradeoff(0.5);
+        IDTFunction idt = new IDTFunction(0.5);
 
         assertEquals(0.5, idt.apply(0.5, 0.5), DELTA);
     }
 
     @Test
     public void equalWeightInvolvmentDistanceBoundaries() {
-        InvolvementDistanceTradeoff idt = new InvolvementDistanceTradeoff(0.5);
+        IDTFunction idt = new IDTFunction(0.5);
 
         assertEquals(0.75, idt.apply(0, 1), DELTA);
         assertEquals(0.0, idt.apply(0, 0), DELTA);
@@ -37,7 +37,7 @@ public final class InvolvementDistanceTradeoffTest {
 
     @Test
     public void weightBoundaries() {
-        InvolvementDistanceTradeoff idtZero = new InvolvementDistanceTradeoff(0);
+        IDTFunction idtZero = new IDTFunction(0);
 
         // we expect the average
         assertEquals(0.5, idtZero.apply(0, 1), DELTA);
@@ -45,7 +45,7 @@ public final class InvolvementDistanceTradeoffTest {
         assertEquals(0.75/2, idtZero.apply(0.25, 0.5), DELTA);
         assertEquals(0.5, idtZero.apply(0.5, 0.5), DELTA);
 
-        InvolvementDistanceTradeoff idtOne = new InvolvementDistanceTradeoff(1);
+        IDTFunction idtOne = new IDTFunction(1);
 
         // we expect the maximum
         assertEquals(1.0, idtOne.apply(0, 1), DELTA);
@@ -57,7 +57,7 @@ public final class InvolvementDistanceTradeoffTest {
     @Test
     public void symetry() {
         for (int i = 0; i < 10; i++) {
-            InvolvementDistanceTradeoff idtWeightHalf = new InvolvementDistanceTradeoff(random.nextDouble());
+            IDTFunction idtWeightHalf = new IDTFunction(random.nextDouble());
 
             for (int j = 0; j < 100; j++) {
                 double left = random.nextDouble();

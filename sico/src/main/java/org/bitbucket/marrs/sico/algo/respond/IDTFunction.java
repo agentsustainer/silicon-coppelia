@@ -3,11 +3,11 @@ package org.bitbucket.marrs.sico.algo.respond;
 import static java.lang.Math.max;
 
 
-public final class InvolvementDistanceTradeoff {
+public final class IDTFunction {
 
     private final double weight;
 
-    public InvolvementDistanceTradeoff(double weight) {
+    public IDTFunction(double weight) {
         this.weight = weight;
     }
 

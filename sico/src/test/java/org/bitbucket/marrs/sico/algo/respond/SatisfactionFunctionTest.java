@@ -8,7 +8,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 
-public final class SatisfactionTest {
+public final class SatisfactionFunctionTest {
 
     private static final double DELTA = 1e-15;
     private static final long SEED = 2_603_886_880_581_722L;
