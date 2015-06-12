@@ -4,9 +4,13 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
@@ -20,26 +24,26 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-/**
-This is an abstract base class for actors that transform an input stream of
-records into an output stream of records. It provides an input port, an output port
-and an aggregate output port. For each entry in the input record a transformation
-is applied to the value of the entry. All records are processed independently.
-Subclasses can specify the value transformation and the aggregate function that
-is used to create the aggregate output.
-*/
-public class RecordTransformation<T extends Token, U extends Token> extends TypedAtomicActor {
+import com.google.common.collect.ImmutableList;
 
-    private static final String IN_DEFAULT = "input";
+/**
+ * This is an abstract base class for actors that transform multiple input streams of
+ * records into an output stream of records. It provides input ports, an output port
+ * and an aggregate output port. For each entry in the input records a transformation
+ * is applied with the values of the input records as arguments. All records are
+ * processed independently. Subclasses can specify the value transformation and the
+ * aggregate function that is used to create the aggregate output.
+*/
+public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor {
+
     private static final String OUT_DEFAULT = "output";
     private static final String AGGREGATE_OUT_DEFAULT = "outputAggregate";
 
     /**
-     *  The input port.  The input must be of {@link RecordType}. The type of
+     *  The input ports.  The inputs must be of {@link RecordType}. The type of
      *  the values in record entries is checked at runtime.
      */
-    public final TypedIOPort input;
-
+    private final List<TypedIOPort> inputs = new ArrayList<>();
 
     /**
      * The output port. The type of the output is {@link RecordType} and the
@@ -67,11 +71,12 @@ public class RecordTransformation<T extends Token, U extends Token> extends Type
      * @throws NameDuplicationException if the container already has an
      *  actor with this name
      */
-    public RecordTransformation(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        this(container, name, BaseType.DOUBLE, BaseType.DOUBLE);
+    public MultiRecordTransformation(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        this(container, name, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
     }
 
-    /** Construct an actor with the given container name, port names and types.
+    /**
+     * Construct an actor with the given container name, port names and types.
      *
      * @param container the container
      * @param name the name of this actor
@@ -84,42 +89,34 @@ public class RecordTransformation<T extends Token, U extends Token> extends Type
      * @throws NameDuplicationException if the container already has an
      *  actor with this name
      */
-    public RecordTransformation(CompositeEntity container,
+    public MultiRecordTransformation(CompositeEntity container,
             String name,
+            List<String> inputNames,
             Type aggregateOutputType,
             Type valueType) throws IllegalActionException, NameDuplicationException {
         super(container, name);
-        this.input = createRecordInputPort(this, IN_DEFAULT);
+
+        for (String inputName : inputNames) {
+            inputs.add(createRecordInputPort(this, inputName));
+        }
+
         this.output = createRecordOutputPort(this, OUT_DEFAULT);
         this.outputAggregate = createTypedOutputPort(this, AGGREGATE_OUT_DEFAULT, aggregateOutputType);
         this.outputAggregateType = aggregateOutputType;
         this.valueType = valueType;
     }
 
-    @Override
-    public void fire() throws IllegalActionException {
-        super.fire();
-
-        RecordToken inputRecord = (RecordToken) input.get(0);
-
-        Map<String, U> transformedMap = applyValueTransformation(inputRecord);
-
-        output.send(0, asRecordToken(transformedMap));
-        outputAggregate.send(0, checkedAggregateOutput(transformedMap.values()));
-    }
-
     /**
      * Defines a custom transformation for the values in the input records.
      * <p>
-     * The type of the value is guaranteed to be the value type specified in
-     * the constructor.
+     * The returned transformation is applied to each value token in the input
+     * records independently. The type of the input tokens is guaranteed to be
+     * compatible with the value type specified in the constructor. The returned
+     * Transformation must be able to handle {@link BaseType#NIL} values though.
      *
-     * @param input the value token of a record. The type of the value in the
-     *  input token is the value type specified in the constructor
-     *
-     * @return a token with the transformed value
+     * @return a {@link Transformation} for the tokens in the input records
      */
-    protected U transformValue(T input) throws IllegalActionException {
+    protected Transformation<Token, T> getTransformation() throws IllegalActionException {
         // This class is not abstract in order to support the documentation system.
         throw new UnsupportedOperationException("Override with custom implementation");
     }
@@ -136,12 +133,33 @@ public class RecordTransformation<T extends Token, U extends Token> extends Type
      * @return a token with the aggregate value. The type of the aggregate
      *  value must be the type specified in the constructor.
      */
-    protected Token aggregateOutput(Collection<U> outputs) throws IllegalActionException {
+    protected Token aggregateOutput(Collection<T> outputs) throws IllegalActionException {
         // This class is not abstract in order to support the documentation system.
         throw new UnsupportedOperationException("Override with custom implementation");
     }
 
-    private Token checkedAggregateOutput(Collection<U> outputs) throws IllegalActionException {
+    @Override
+    public void fire() throws IllegalActionException {
+        super.fire();
+
+        List<RecordToken> inputRecords = readInputRecords();
+
+        Map<String, T> transformedMap = applyValueTransformation(inputRecords);
+
+        output.send(0, asRecordToken(transformedMap));
+        outputAggregate.send(0, checkedAggregateOutput(transformedMap.values()));
+    }
+
+    private List<RecordToken> readInputRecords() throws IllegalActionException {
+        List<RecordToken> inputRecords = new ArrayList<>();
+        for (TypedIOPort port : inputs) {
+            RecordToken inputRecord = (RecordToken) port.get(0);
+            inputRecords.add(inputRecord);
+        }
+        return inputRecords;
+    }
+
+    private Token checkedAggregateOutput(Collection<T> outputs) throws IllegalActionException {
         Token aggregateOutputToken = aggregateOutput(outputs);
         if (!outputAggregateType.isCompatible(aggregateOutputToken.getType())) {
             throw new RunTimeTypeCheckException(outputAggregate, aggregateOutputToken);
@@ -150,33 +168,46 @@ public class RecordTransformation<T extends Token, U extends Token> extends Type
         return aggregateOutputToken;
     }
 
-    private Map<String, U> applyValueTransformation(RecordToken inputRecord) throws IllegalActionException {
-        Map<String, U> transformed = new HashMap<>();
-        for (String label : inputRecord.labelSet()) {
-            T value = getCecked(inputRecord, label);
-            transformed.put(label, transformValue(value));
+    private Map<String, T> applyValueTransformation(List<RecordToken> inputRecords) throws IllegalActionException {
+        Set<String> labels = new HashSet<>();
+        for (RecordToken record : inputRecords) {
+            labels.addAll(record.labelSet());
+        }
+
+        Transformation<Token, T> transformation = getTransformation();
+        Map<String, T> transformed = new HashMap<>();
+        for (String label : labels) {
+            List<Token> values = getCecked(inputRecords, label);
+            transformed.put(label, transformation.apply(values));
         }
 
         return transformed;
     }
 
     @SuppressWarnings("unchecked")
-    private Token asRecordToken(Map<String, U> transformedMap) throws IllegalActionException {
+    private Token asRecordToken(Map<String, T> transformedMap) throws IllegalActionException {
         return new RecordToken((Map<String, Token>) transformedMap);
     }
 
-    @SuppressWarnings("unchecked")
-    private T getCecked(RecordToken inputRecord, String label) throws RunTimeTypeCheckException {
-        Token inputValue = inputRecord.get(label);
-        if (!valueType.isCompatible(inputValue.getType())) {
-            throw new TypedIOPort.RunTimeTypeCheckException(input, inputValue);
+    private List<Token> getCecked(List<RecordToken> inputRecords, String label) throws IllegalActionException {
+        List<Token> values = new ArrayList<>();
+        for (int i = 0; i < inputRecords.size(); i++) {
+            RecordToken recordToken = inputRecords.get(i);
+            Token inputValue = recordToken.get(label);
+            if (inputValue == null) {
+                values.add(Token.NIL);
+            } else if (valueType.isCompatible(inputValue.getType())) {
+                values.add(valueType.convert(inputValue));
+            } else {
+                throw new TypedIOPort.RunTimeTypeCheckException(inputs.get(i), inputValue);
+            }
         }
 
-        return (T) inputValue;
+        return values;
     }
 
-    protected final TypedIOPort getInput() {
-        return input;
+    protected final TypedIOPort getInput(int index) {
+        return inputs.get(index);
     }
 
     protected final TypedIOPort getOutput() {
@@ -185,6 +216,10 @@ public class RecordTransformation<T extends Token, U extends Token> extends Type
 
     protected final TypedIOPort getOutputAggregate() {
         return outputAggregate;
+    }
+
+    protected interface Transformation<T, U> {
+        U apply(List<T> arguments) throws IllegalActionException;
     }
 }
 

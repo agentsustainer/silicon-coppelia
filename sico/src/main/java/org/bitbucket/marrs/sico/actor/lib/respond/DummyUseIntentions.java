@@ -1,13 +1,22 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
+import static java.util.function.Function.identity;
+import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+
+import java.util.Map;
+import java.util.function.Function;
+
+import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.RecordToken;
+import ptolemy.data.Token;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
@@ -56,7 +65,11 @@ public final class DummyUseIntentions extends TypedAtomicActor {
 
         RecordToken relevance = (RecordToken) relevanceInput.get(0);
 
-        useIntentionsOutput.send(0, relevance);
+        Function<String, Token> toPositiveRel = l -> ((FuzzyWeightToken) relevance.get(l)).getPositiveWeightToken();
+        Map<String, Token> useIntentions = relevance.labelSet().stream()
+                .collect(toMap(identity(), toPositiveRel));
+
+        useIntentionsOutput.send(0, new RecordToken(useIntentions));
         useIntentionsOutputTotal.send(0, calulateAverage(relevance));
     }
 }

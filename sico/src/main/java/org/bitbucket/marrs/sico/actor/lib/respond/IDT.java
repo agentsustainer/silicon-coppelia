@@ -1,12 +1,12 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
-import static java.util.stream.Collectors.averagingDouble;
+import static org.bitbucket.marrs.sico.actor.lib.util.DoubleWeightCalculator.calulateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
 
-import org.bitbucket.marrs.sico.actor.lib.base.RecordTransformation;
+import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.algo.respond.InvolvementDistanceTradeoff;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
@@ -19,18 +19,28 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
+import com.google.common.collect.ImmutableList;
+
 /**
  * Calculates the Involvement-Distance Tradeoff from engagement.
  * <p>
  * Involvement-Distance Tradeoff describes the tradeoff between involvement and
  * distance, the indicative and counter-indicative components of engagement.
  */
-public final class IDT extends RecordTransformation<FuzzyWeightToken, DoubleToken> {
+public final class IDT extends MultiRecordTransformation<DoubleToken> {
 
-    private static final String ENGAGEMENT_IN = "Engagement";
+    private static final String ENGAGEMENT_IN = "engagement";
+    private static final String ENGAGEMENT_IN_DISP = "Engagement";
+    private static final String WEIGHT_IN = "weight";
+
     private static final String IDT_OUT = "Tradeoff";
     private static final String IDT_OUT_TOTAL = "Tradeoff total";
-    private static final String WEIGHT_IN = "weight";
+
+    /**
+     * Input port for tradeoff weight. The port is of type
+     * {@link BaseType.DoubleType}.
+     */
+    public final TypedIOPort engagement;
 
     /**
      * Input port for tradeoff weight. The port is of type
@@ -39,34 +49,37 @@ public final class IDT extends RecordTransformation<FuzzyWeightToken, DoubleToke
     public final TypedIOPort weight;
 
     public IDT(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name, BaseType.DOUBLE, FUZZY_WEIGHT);
+        super(container, name, ImmutableList.of(ENGAGEMENT_IN), BaseType.DOUBLE, FUZZY_WEIGHT);
         this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
 
-        getInput().setDisplayName(ENGAGEMENT_IN);
+        engagement = getInput(0);
+        engagement.setDisplayName(ENGAGEMENT_IN_DISP);
+
         getOutput().setDisplayName(IDT_OUT);
         getOutputAggregate().setDisplayName(IDT_OUT_TOTAL);
     }
 
     @Override
-    protected DoubleToken transformValue(FuzzyWeightToken input) throws NoTokenException, IllegalActionException {
-        double involvement = input.getPositiveWeight();
-        double distance = input.getNegativeWeight();
-        double weightValue = ((DoubleToken) weight.get(0)).doubleValue();
+    protected Transformation<Token, DoubleToken> getTransformation() throws NoTokenException, IllegalActionException {
+        DoubleToken weightToken = DoubleToken.convert(weight.get(0));
+        InvolvementDistanceTradeoff idt = new InvolvementDistanceTradeoff(weightToken.doubleValue());
 
-        return new DoubleToken(new InvolvementDistanceTradeoff(weightValue).apply(involvement, distance));
+        return input -> {
+            FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(input.get(0));
+            double involvement = inputToken.getPositiveWeight();
+            double distance = inputToken.getNegativeWeight();
+
+            return new DoubleToken(idt.apply(involvement, distance));
+        };
     }
 
     @Override
     protected Token aggregateOutput(Collection<DoubleToken> outputs) {
-        double average = outputs.parallelStream()
-                .collect(averagingDouble(t -> ((DoubleToken) t).doubleValue()))
-                .doubleValue();
-
-        return new DoubleToken(average);
+        return calulateAverage(outputs);
     }
 
     public TypedIOPort getEngagementInput() {
-        return getInput();
+        return engagement;
     }
 
     public TypedIOPort getTradeoffOutput() {

@@ -740,7 +740,7 @@
         <property name="_flipPortsVertical" class="ptolemy.data.expr.Parameter" value="false">
         </property>
         <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
-            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Chooses an action.&#10;&#10;The dummy implementation uses the average indicative weights of the use intentions&#10;as satisfaction values for the 'POSITIVE' action and the average counter-indicative weights&#10;for the 'AVOID' action. Affective decision chooses the action maximizing satisfaction.">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Chooses an action.&#10;&#10;The dummy implementation uses the indicativce weights of the use intentions&#10;as satisfaction values for the 'POSITIVE' action and the counter-indicative weights&#10;for the 'AVOID' action. Affective decision chooses the action maximizing satisfaction.">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[120.0, 440.0]">
             </property>
@@ -763,13 +763,13 @@
         </port>
         <port name="Action" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{565.0, 110.0}">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 100.0]">
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
         </port>
         <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{440.0, 110.0}">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 100.0]">
             </property>
             <port name="Statisfaction" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -782,28 +782,9 @@
                 </property>
             </port>
         </entity>
-        <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{295.0, 110.0}">
-            </property>
-            <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-            </port>
-            <port name="Tradeoff" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-            </port>
-            <port name="Statisfaction" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
-                </property>
-            </port>
-        </entity>
         <entity name="Use Intentions monitor" class="ptolemy.actor.lib.gui.MonitorValue">
             <doc>Monitor and display values</doc>
-            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="130">
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="100">
             </property>
             <property name="_icon" class="ptolemy.vergil.icon.UpdatedValueIcon">
                 <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
@@ -811,7 +792,7 @@
                 <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
                 </property>
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 370.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[500.0, 375.0]">
             </property>
             <port name="input" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -858,6 +839,52 @@
                 </property>
             </port>
         </entity>
+        <entity name="Const" class="ptolemy.actor.lib.Const">
+            <doc>Create a constant sequence.</doc>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 180.0]">
+            </property>
+        </entity>
+        <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[265.0, 110.0]">
+            </property>
+            <port name="useIntentions" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Use intentions"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="tradeoff" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Tradeoff"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="output" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Satisfaction"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="outputAggregate" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Satisfaction total"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="weight" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+        </entity>
         <relation name="relation2" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation5" class="ptolemy.actor.TypedIORelation">
@@ -875,20 +902,24 @@
         <relation name="relation4" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="[370.0, 110.0]">
+            <vertex name="vertex1" value="[370.0, 100.0]">
             </vertex>
+        </relation>
+        <relation name="relation" class="ptolemy.actor.TypedIORelation">
         </relation>
         <link port="Use Intentions" relation="relation5"/>
         <link port="Tradeoff" relation="relation3"/>
         <link port="Action" relation="relation2"/>
         <link port="AffectiveDecision.Statisfaction" relation="relation4"/>
         <link port="AffectiveDecision.Action" relation="relation2"/>
-        <link port="Satisfaction.Use Intentions" relation="relation5"/>
-        <link port="Satisfaction.Tradeoff" relation="relation3"/>
-        <link port="Satisfaction.Statisfaction" relation="relation4"/>
         <link port="Use Intentions monitor.input" relation="relation5"/>
         <link port="Satisfaction monitor.input" relation="relation4"/>
         <link port="Tradeoff monitor.input" relation="relation3"/>
+        <link port="Const.output" relation="relation"/>
+        <link port="Satisfaction.useIntentions" relation="relation5"/>
+        <link port="Satisfaction.tradeoff" relation="relation3"/>
+        <link port="Satisfaction.output" relation="relation4"/>
+        <link port="Satisfaction.weight" relation="relation"/>
     </entity>
     <entity name="Features" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>

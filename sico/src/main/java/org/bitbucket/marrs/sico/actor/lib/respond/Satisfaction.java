@@ -1,61 +1,84 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
-import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
-import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.NEGATIVE;
-import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.POSITIVE;
+import static java.util.Arrays.asList;
+import static java.util.stream.Collectors.toList;
+import static org.bitbucket.marrs.sico.actor.lib.util.DoubleWeightCalculator.calulateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Collection;
+import java.util.List;
 
-import ptolemy.actor.TypedAtomicActor;
+import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
+import org.bitbucket.marrs.sico.algo.respond.SatisfactionFunction;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
-import ptolemy.data.RecordToken;
 import ptolemy.data.Token;
+import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-@SuppressWarnings("unused")
-public final class Satisfaction extends TypedAtomicActor {
+public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
 
-    private enum Action {
-        POSITIVE, AVOID;// NEGATIVE, CHANGE;
-    }
+    private static final String USE_INTENTIONS_IN = "useIntentions";
+    private static final String USE_INTENTIONS_IN_DISP = "Use intentions";
+    private static final String TRADEOFF_IN = "tradeoff";
+    private static final String TRADEOFF_IN_DISP = "Tradeoff";
+    private static final String WEIGHT_IN = "weight";
 
-    private static final String USE_INTENTIONS_IN = "Use Intentions";
-    private static final String TRADEOFF_IN = "Tradeoff";
+    private static final String STATISFACTION_OUT_DISP = "Satisfaction";
+    private static final String STATISFACTION_OUT_TOTAL_DISP = "Satisfaction total";
 
-    private static final String STATISFACTION_OUT = "Statisfaction";
+    /**
+     * Input port for the use intentions. The input is a record with fuzzy
+     * double weights, where the indicative value represents intention to use,
+     * counter-indicative represents intention to not use a feature.
+     */
+    public final TypedIOPort useIntentions;
 
-    private final TypedIOPort useIntentionsInput;
-    private final TypedIOPort tradeoffInput;
-    private final TypedIOPort satisfactionOutput;
+    /**
+     * Input port for the involvement-distance values. The input is a record
+     * with double values.
+     */
+    public final TypedIOPort tradeoff;
+
+    /**
+     * Input port for the weight used in the satisfaction calculation. The input
+     * is of type double.
+     */
+    public final TypedIOPort weight;
 
     public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name);
+        super(container, name, asList(USE_INTENTIONS_IN, TRADEOFF_IN), BaseType.DOUBLE, BaseType.DOUBLE);
 
-        useIntentionsInput = createRecordInputPort(this, USE_INTENTIONS_IN);
-        tradeoffInput = createRecordInputPort(this, TRADEOFF_IN);
+        this.useIntentions = getInput(0);
+        this.useIntentions.setDisplayName(USE_INTENTIONS_IN_DISP);
+        this.tradeoff = getInput(1);
+        this.tradeoff.setDisplayName(TRADEOFF_IN_DISP);
 
-        satisfactionOutput = createRecordOutputPort(this, STATISFACTION_OUT);
+        this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
+
+        getOutput().setDisplayName(STATISFACTION_OUT_DISP);
+        getOutputAggregate().setDisplayName(STATISFACTION_OUT_TOTAL_DISP);
     }
 
     @Override
-    public void fire() throws IllegalActionException {
-        super.fire();
+    protected Transformation<Token, DoubleToken> getTransformation() throws IllegalActionException {
+        DoubleToken weightToken = DoubleToken.convert(weight.get(0));
+        SatisfactionFunction satisfaction = new SatisfactionFunction(weightToken.doubleValue());
 
-        RecordToken useIntentions = (RecordToken) useIntentionsInput.get(0);
+        return values -> {
+            List<Double> args = values.stream()
+                    .map(t -> t.isNil() ? 0.0 : ((DoubleToken) t).doubleValue())
+                    .collect(toList());
 
-        double avgRelevance = calulateAverage(useIntentions, POSITIVE);
-        double avgIrrelevance = calulateAverage(useIntentions, NEGATIVE);
+            return new DoubleToken(satisfaction.apply(args.get(0), args.get(1)));
+        };
+    }
 
-        Map<String, Token> satisfaction = new HashMap<>();
-        satisfaction.put(Action.POSITIVE.name(), new DoubleToken(avgRelevance));
-        satisfaction.put(Action.AVOID.name(), new DoubleToken(avgIrrelevance));
-
-        satisfactionOutput.send(0, new RecordToken(satisfaction));
+    @Override
+    protected Token aggregateOutput(Collection<DoubleToken> outputs) {
+        return calulateAverage(outputs);
     }
 }
