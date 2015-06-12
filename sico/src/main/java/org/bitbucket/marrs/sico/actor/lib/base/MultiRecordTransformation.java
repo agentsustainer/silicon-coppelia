@@ -41,7 +41,8 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
 
     /**
      *  The input ports.  The inputs must be of {@link RecordType}. The type of
-     *  the values in record entries is checked at runtime.
+     *  the values in record entries is checked at runtime against the type
+     *  provided at construction.
      */
     private final List<TypedIOPort> inputs = new ArrayList<>();
 
@@ -66,6 +67,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      *
      * @param container the container
      * @param name the name of this actor
+     *
      * @throws IllegalActionException if the actor cannot be contained
      *  by the proposed container
      * @throws NameDuplicationException if the container already has an
