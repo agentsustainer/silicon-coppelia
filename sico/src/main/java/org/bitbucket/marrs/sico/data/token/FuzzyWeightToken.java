@@ -12,8 +12,26 @@ import ptolemy.kernel.util.IllegalActionException;
 
 public class FuzzyWeightToken extends RecordToken {
 
+    public static final FuzzyWeightToken NIL;
+    static {
+        try {
+            NIL = new FuzzyWeightToken(DoubleToken.NIL, DoubleToken.NIL) {
+                public boolean isNil() {
+                    return true;
+                }
+            };
+        } catch (Exception e) {
+            // This should never happen.
+            throw new RuntimeException(e);
+        }
+    }
+
     public FuzzyWeightToken(double positive, double negative) throws IllegalActionException {
         this(new DoubleToken(positive), new DoubleToken(negative));
+    }
+
+    public FuzzyWeightToken(Token positive, Token negative) throws IllegalActionException {
+        this(DoubleToken.convert(positive), DoubleToken.convert(negative));
     }
 
     public FuzzyWeightToken(DoubleToken positive, DoubleToken negative) throws IllegalActionException {
