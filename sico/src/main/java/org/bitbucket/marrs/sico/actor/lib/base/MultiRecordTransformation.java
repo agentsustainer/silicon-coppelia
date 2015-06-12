@@ -77,10 +77,13 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
 
     /**
      * Construct an actor with the given container name, port names and types.
+     * <p>
+     * The order of the port names defines the index of the input ports in the
+     * {@link #getInput(int)} method.
      *
      * @param container the container
      * @param name the name of this actor
-     *
+     * @param inputNames the names of the input ports
      * @param aggregateOutputType the type of the aggregate output port
      * @param valueType the type of the values in the records in the input port
      *
@@ -115,6 +118,8 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      * Transformation must be able to handle {@link BaseType#NIL} values though.
      *
      * @return a {@link Transformation} for the tokens in the input records
+     *
+     * @throws IllegalActionException if an error occurs during the transformation
      */
     protected Transformation<Token, T> getTransformation() throws IllegalActionException {
         // This class is not abstract in order to support the documentation system.
@@ -132,6 +137,8 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      *
      * @return a token with the aggregate value. The type of the aggregate
      *  value must be the type specified in the constructor.
+     *
+     * @throws IllegalActionException if an error occurs during the transformation
      */
     protected Token aggregateOutput(Collection<T> outputs) throws IllegalActionException {
         // This class is not abstract in order to support the documentation system.
