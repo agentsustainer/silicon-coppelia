@@ -56,7 +56,7 @@ public final class IDTFunctionTest {
 
     @Test
     public void symetry() {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 100; i++) {
             IDTFunction idtWeightHalf = new IDTFunction(random.nextDouble());
 
             for (int j = 0; j < 100; j++) {

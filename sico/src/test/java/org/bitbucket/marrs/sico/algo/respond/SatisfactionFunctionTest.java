@@ -39,7 +39,7 @@ public final class SatisfactionFunctionTest {
 
     @Test
     public void linearity() {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 100; i++) {
             double weight = random.nextDouble();
             SatisfactionFunction satisfaction = new SatisfactionFunction(weight);
 
