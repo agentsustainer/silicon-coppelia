@@ -949,7 +949,7 @@
         <link port="Satisfaction.tradeoff" relation="relation3"/>
         <link port="Satisfaction.output" relation="relation4"/>
         <link port="Satisfaction.weight" relation="relation"/>
-        <link port="AffectiveDecision.satisfaction" relation="relation4"/>
+        <link port="AffectiveDecision.satisfactionInput" relation="relation4"/>
         <link port="AffectiveDecision.actionInput" relation="relation6"/>
         <link port="AffectiveDecision.actionOutput" relation="relation2"/>
         <link port="Feature Action Map.output" relation="relation6"/>
