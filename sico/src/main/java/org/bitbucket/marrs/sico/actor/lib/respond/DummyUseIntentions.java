@@ -21,7 +21,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-@SuppressWarnings("unused")
 public final class DummyUseIntentions extends TypedAtomicActor {
     private static final String FEATURES_IN = "Features";
     private static final String ETHICS_IN = "Ethics";
@@ -33,14 +32,14 @@ public final class DummyUseIntentions extends TypedAtomicActor {
     private static final String USE_INTENTIONS_OUT = "Use Intentions";
     private static final String USE_INTENTIONS_OUT_TOTAL = "Use Intentions total";
 
-    private final TypedIOPort featuresInput;
-    private final TypedIOPort ethicsInput;
-    private final TypedIOPort affordancesInput;
-    private final TypedIOPort relevanceInput;
-    private final TypedIOPort valenceInput;
-    private final TypedIOPort similarityInput;
-    private final TypedIOPort useIntentionsOutput;
-    private final TypedIOPort useIntentionsOutputTotal;
+    public TypedIOPort featuresInput;
+    public TypedIOPort ethicsInput;
+    public TypedIOPort affordancesInput;
+    public TypedIOPort relevanceInput;
+    public TypedIOPort valenceInput;
+    public TypedIOPort similarityInput;
+    public TypedIOPort useIntentionsOutput;
+    public TypedIOPort useIntentionsOutputTotal;
 
     public DummyUseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);

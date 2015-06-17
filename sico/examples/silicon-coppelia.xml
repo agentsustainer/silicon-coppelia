@@ -36,9 +36,9 @@
     </property>
     <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 658]">
     </property>
-    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.7046490428441203">
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.7046490428441206">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{525.5, 449.17836351875815}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{525.4999999999991, 446.39563979310367}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -65,7 +65,7 @@
     <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[370.0, 140.0]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={66, 82, 919, 607}, maximized=false}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={66, 82, 923, 613}, maximized=false}">
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
         </property>
@@ -416,53 +416,6 @@
         </relation>
         <link port="Tradeoff.weight" relation="relation"/>
         <link port="Weight.output" relation="relation"/>
-    </entity>
-    <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[745.0, 255.0]">
-        </property>
-        <port name="Features" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Ethics" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Affordances" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Relevance" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Valence" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Similarity" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
-            </property>
-        </port>
     </entity>
     <entity name="Feature Source" class="ptolemy.actor.TypedCompositeActor">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 255.0]">
@@ -902,6 +855,150 @@
             </vertex>
         </relation>
     </entity>
+    <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentions">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[745.0, 255.0]">
+        </property>
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 923, 613}, maximized=false}">
+        </property>
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
+        </property>
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
+        </property>
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 203.0}">
+        </property>
+        <port name="Features" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-15.0, 245.0]">
+            </property>
+        </port>
+        <port name="Ethics" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[20.0, 340.0]">
+            </property>
+        </port>
+        <port name="Affordances" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[20.0, 390.0]">
+            </property>
+        </port>
+        <port name="Relevance" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 140.0]">
+            </property>
+        </port>
+        <port name="Valence" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 90.0]">
+            </property>
+        </port>
+        <port name="Similarity" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 35.0]">
+            </property>
+        </port>
+        <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[510.0, 195.0]">
+            </property>
+        </port>
+        <port name="Use Intentions total" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[510.0, 290.0]">
+            </property>
+        </port>
+        <entity name="Use intentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[330.0, 245.0]">
+            </property>
+            <port name="Features" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+            </port>
+            <port name="Ethics" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+            <port name="Affordances" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+            <port name="Relevance" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+            <port name="Valence" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+            <port name="Similarity" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+            <port name="Use Intentions" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="Use Intentions total" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+        </entity>
+    </entity>
     <relation name="relation8" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
@@ -958,8 +1055,6 @@
     </relation>
     <relation name="relation9" class="ptolemy.actor.TypedIORelation">
     </relation>
-    <relation name="relation10" class="ptolemy.actor.TypedIORelation">
-    </relation>
     <relation name="relation20" class="ptolemy.actor.TypedIORelation">
         <vertex name="vertex1" value="[755.0, 55.0]">
         </vertex>
@@ -969,6 +1064,8 @@
     <relation name="relation5" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation7" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation10" class="ptolemy.actor.TypedIORelation">
     </relation>
     <link port="AppraisalContainer.Features" relation="relation4"/>
     <link port="AppraisalContainer.Ethics" relation="relation8"/>
@@ -985,13 +1082,6 @@
     <link port="Engagement.Valence" relation="relation11"/>
     <link port="Engagement.Similarity" relation="relation17"/>
     <link port="Engagement.Tradeoff" relation="relation"/>
-    <link port="UseIntentions.Features" relation="relation2"/>
-    <link port="UseIntentions.Ethics" relation="relation8"/>
-    <link port="UseIntentions.Affordances" relation="relation13"/>
-    <link port="UseIntentions.Relevance" relation="relation6"/>
-    <link port="UseIntentions.Valence" relation="relation11"/>
-    <link port="UseIntentions.Similarity" relation="relation20"/>
-    <link port="UseIntentions.Use Intentions" relation="relation10"/>
     <link port="Feature Source.Features" relation="relation12"/>
     <link port="ADM.Use Intentions" relation="relation10"/>
     <link port="ADM.Tradeoff" relation="relation"/>
@@ -1002,6 +1092,13 @@
     <link port="Encoding.affordancesOutput" relation="relation3"/>
     <link port="Encoding.aestheticsOutput" relation="relation7"/>
     <link port="Encoding.epistemicsOutput" relation="relation5"/>
+    <link port="UseIntentions.Features" relation="relation2"/>
+    <link port="UseIntentions.Ethics" relation="relation8"/>
+    <link port="UseIntentions.Affordances" relation="relation13"/>
+    <link port="UseIntentions.Relevance" relation="relation6"/>
+    <link port="UseIntentions.Valence" relation="relation11"/>
+    <link port="UseIntentions.Similarity" relation="relation20"/>
+    <link port="UseIntentions.Use Intentions" relation="relation10"/>
     <link relation1="relation17" relation2="relation20"/>
     <link relation1="relation12" relation2="relation4"/>
     <link relation1="relation12" relation2="relation2"/>

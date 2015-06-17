@@ -13,6 +13,7 @@
             <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal"></entity>
             <entity name="Similarity" class="org.bitbucket.marrs.sico.actor.lib.compare.Similarity"></entity>
             <entity name="SimilarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.SimilarityDistance"></entity>
+            <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentions"></entity>
             <entity name="DummyUseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions"></entity>
             <entity name="DummyEngagement" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyEngagement"></entity>
             <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction"></entity>
