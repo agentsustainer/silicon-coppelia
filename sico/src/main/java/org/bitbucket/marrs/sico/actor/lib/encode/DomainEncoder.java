@@ -16,15 +16,15 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-abstract class DomainEncoder extends TypedAtomicActor {
+public abstract class DomainEncoder extends TypedAtomicActor {
 
     private static final String FEATURES_IN = "Features";
     private static final String OUT = "Output";
     private static final String OUT_TOTAL = "Output total";
 
-    private final TypedIOPort featureInput;
-    private final TypedIOPort output;
-    private final TypedIOPort outputTotal;
+    public TypedIOPort featureInput;
+    public TypedIOPort output;
+    public TypedIOPort outputTotal;
 
     DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
@@ -48,5 +48,17 @@ abstract class DomainEncoder extends TypedAtomicActor {
 
     protected void sendOutputTotal(FuzzyWeightToken token) throws NoRoomException, IllegalActionException {
         outputTotal.send(0, token);
+    }
+
+    public TypedIOPort getFeatureInput() {
+        return featureInput;
+    }
+
+    public TypedIOPort getOutput() {
+        return output;
+    }
+
+    public TypedIOPort getOutputTotal() {
+        return outputTotal;
     }
 }
