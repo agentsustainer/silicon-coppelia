@@ -18,14 +18,14 @@ import ptolemy.kernel.util.IllegalActionException;
 
 public final class FuzzyWeightCalculator {
 
-    public static FuzzyWeightToken calulateAverage(Collection<FuzzyWeightToken> fuzzyWeights) throws IllegalActionException {
-        double positiveAvg = calulateAverage(fuzzyWeights, POSITIVE);
-        double negativeAvg = calulateAverage(fuzzyWeights, NEGATIVE);
+    public static FuzzyWeightToken calculateAverage(Collection<FuzzyWeightToken> fuzzyWeights) throws IllegalActionException {
+        double positiveAvg = calculateAverage(fuzzyWeights, POSITIVE);
+        double negativeAvg = calculateAverage(fuzzyWeights, NEGATIVE);
 
         return new FuzzyWeightToken(positiveAvg, negativeAvg);
     }
 
-    public static double calulateAverage(Collection<FuzzyWeightToken> fuzzyWeights, String field) {
+    public static double calculateAverage(Collection<FuzzyWeightToken> fuzzyWeights, String field) {
         ToDoubleFunction<RecordToken> getFieldWeight = weights -> ((DoubleToken) weights.get(field)).doubleValue();
 
         return fuzzyWeights.stream().collect(averagingDouble(getFieldWeight));
@@ -36,6 +36,6 @@ public final class FuzzyWeightCalculator {
                 .map((Function<String, FuzzyWeightToken>) label -> (FuzzyWeightToken) fuzzyWeightsRecord.get(label))
                 .collect(toList());
 
-        return calulateAverage(values);
+        return calculateAverage(values);
     }
 }

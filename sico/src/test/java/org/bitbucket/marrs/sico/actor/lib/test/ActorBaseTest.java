@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.junit.Before;
 
 import ptolemy.actor.CompositeActor;
+import ptolemy.actor.Director;
 import ptolemy.actor.IOPort;
 import ptolemy.actor.Manager;
 import ptolemy.actor.TypedActor;
@@ -33,8 +34,8 @@ public abstract class ActorBaseTest {
     private CompositeActor container;
     private Workspace workspace;
     private Manager manager;
+    private SDFDirector director;
 
-    @SuppressWarnings("unused")
     @Before
     public void setupContainer() throws IllegalActionException, NameDuplicationException {
         workspace = new Workspace();
@@ -42,7 +43,7 @@ public abstract class ActorBaseTest {
         manager = new Manager(workspace, TEST_MANAGER);
         container.setManager(manager);
 
-        new SDFDirector(container, TEST_DIRECTOR);
+        director = new SDFDirector(container, TEST_DIRECTOR);
     }
 
     protected void feedConstantInput(TypedActor actor, String portName, String expression) throws IllegalActionException, NameDuplicationException {
@@ -57,8 +58,8 @@ public abstract class ActorBaseTest {
         feedConstantInput(actor, port, token);
     }
 
-    protected void feedConstantInput(TypedActor actor, IOPort port, String value) throws IllegalActionException, NameDuplicationException {
-        feedValueInput(actor, port, value);
+    protected void feedConstantInput(TypedActor actor, IOPort port, String expression) throws IllegalActionException, NameDuplicationException {
+        feedValueInput(actor, port, expression);
     }
 
     protected void feedConstantInput(TypedActor actor, IOPort port, Token value) throws IllegalActionException, NameDuplicationException {
@@ -97,7 +98,7 @@ public abstract class ActorBaseTest {
         port.link(connection);
 
         PortListener<T> listener = new PortListener<>();
-        port.addIOPortEventListener(listener);
+        sink.input.addIOPortEventListener(listener);
 
         return listener;
     }
@@ -110,15 +111,23 @@ public abstract class ActorBaseTest {
         return port.orElseThrow(() -> new IllegalArgumentException("No port with name: " + name));
     }
 
+    protected void allowDisconnectedGraphs() {
+        director.allowDisconnectedGraphs.setExpression("true");
+    }
+
     protected void executeModel() throws KernelException {
         manager.execute();
+    }
+
+    protected Director getDirector() {
+        return director;
     }
 
     protected Manager getManager() {
         return manager;
     }
 
-    public CompositeActor getContainer() {
+    protected CompositeActor getContainer() {
         return container;
     }
 }

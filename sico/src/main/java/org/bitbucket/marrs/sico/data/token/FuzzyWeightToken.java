@@ -12,10 +12,12 @@ import ptolemy.kernel.util.IllegalActionException;
 
 public class FuzzyWeightToken extends RecordToken {
 
+    @SuppressWarnings("hiding")
     public static final FuzzyWeightToken NIL;
     static {
         try {
-            NIL = new FuzzyWeightToken(DoubleToken.NIL, DoubleToken.NIL) {
+            NIL = new FuzzyWeightToken(DoubleToken.ZERO, DoubleToken.ZERO) {
+                @Override
                 public boolean isNil() {
                     return true;
                 }

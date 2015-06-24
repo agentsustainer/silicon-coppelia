@@ -43,6 +43,9 @@ public class FuzzyWeightType extends RecordType {
         }
 
         RecordToken recordToken = (RecordToken) token;
+        if (!LABEL_SET.equals(recordToken.labelSet())) {
+            throw new IllegalActionException("Cannot convert to FuzzyWeightToken, illegal label set: " + recordToken.labelSet());
+        }
 
         DoubleToken positive = DoubleToken.convert(recordToken.get(POSITIVE));
         DoubleToken negative = DoubleToken.convert(recordToken.get(NEGATIVE));
