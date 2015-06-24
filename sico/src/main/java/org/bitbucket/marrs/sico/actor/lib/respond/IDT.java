@@ -68,8 +68,8 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
         DoubleToken weightToken = DoubleToken.convert(weight.get(0));
         IDTFunction idt = new IDTFunction(weightToken.doubleValue());
 
-        return input -> {
-            FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(input.get(0));
+        return args -> {
+            FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(args.get(0));
             double involvement = inputToken.getPositiveWeight();
             double distance = inputToken.getNegativeWeight();
 
