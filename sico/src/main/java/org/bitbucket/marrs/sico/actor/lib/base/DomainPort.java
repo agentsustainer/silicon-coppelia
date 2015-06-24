@@ -1,5 +1,11 @@
 package org.bitbucket.marrs.sico.actor.lib.base;
 
+import static java.util.Arrays.asList;
+import static java.util.stream.Collectors.toList;
+
+import java.util.List;
+import java.util.function.Function;
+
 public enum DomainPort {
     ETHICS("ethics", "Ethics"),
     AFFORDANCES("affordances", "Affordances"),
@@ -24,5 +30,19 @@ public enum DomainPort {
         this.outputNameTotal = fieldName + "OutputTotal";
         this.outputDisplayName = displayName;
         this.outputDisplayNameTotal = displayName + " total";
+    }
+
+    public static List<String> inputNames() {
+        return toNameList(port -> port.inputName);
+    }
+
+    public static List<String> inputNamesTotal() {
+        return toNameList(port -> port.inputNameTotal);
+    }
+
+    private static List<String> toNameList(Function<DomainPort, String> toNameFunction) {
+        return asList(values()).stream()
+                .map(toNameFunction)
+                .collect(toList());
     }
 }
