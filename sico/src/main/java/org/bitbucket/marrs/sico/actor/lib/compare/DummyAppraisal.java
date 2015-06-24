@@ -1,10 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
-
-import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
-
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import ptolemy.data.RecordToken;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
@@ -31,8 +27,6 @@ public final class DummyAppraisal extends Appraisal {
         RecordToken result = affordances;
         sendAppraisal(result);
 
-        double positiveAverage = calulateAverage(result, FuzzyWeightType.POSITIVE);
-        double negativeAverage = calulateAverage(result, FuzzyWeightType.NEGATIVE);
-        sendTotal(new FuzzyWeightToken(positiveAverage, negativeAverage));
+        sendTotal(calculateAverage(result));
     }
 }

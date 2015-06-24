@@ -21,7 +21,7 @@ import ptolemy.kernel.util.NameDuplicationException;
  * <p>
  * From the satisfaction input the feature with the maximum satisfaction is
  * selected and the related action is retrieved from an externally provided
- * action to feature map.
+ * action-to-feature map.
  * <p>
  * The result is the name of the selected action.
  */

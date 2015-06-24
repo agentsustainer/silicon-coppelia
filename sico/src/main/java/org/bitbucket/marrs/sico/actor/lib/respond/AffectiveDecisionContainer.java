@@ -41,6 +41,10 @@ public final class AffectiveDecisionContainer extends TypedCompositeActor {
      */
     public TypedIOPort actionOutput;
 
+    public Satisfaction satisfaction;
+
+    public AffectiveDecision decision;
+
     public AffectiveDecisionContainer(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
@@ -52,8 +56,8 @@ public final class AffectiveDecisionContainer extends TypedCompositeActor {
         actionOutput = createTypedOutputPort(this, ACTION_OUT, BaseType.STRING);
         actionOutput.setDisplayName(ACTION_OUT_DISP);
 
-        Satisfaction satisfaction = new Satisfaction(this, SATISFACTION_ACTOR);
-        AffectiveDecision decision = new AffectiveDecision(this, DECISION_ACTOR);
+        satisfaction = new Satisfaction(this, SATISFACTION_ACTOR);
+        decision = new AffectiveDecision(this, DECISION_ACTOR);
 
         connect(useIntentionsInput, satisfaction.useIntentions);
         connect(tradeoffInput, satisfaction.tradeoff);

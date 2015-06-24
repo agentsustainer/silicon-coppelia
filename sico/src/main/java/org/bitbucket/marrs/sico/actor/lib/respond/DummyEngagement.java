@@ -1,7 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static java.util.stream.Collectors.averagingDouble;
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
@@ -72,7 +72,7 @@ public final class DummyEngagement extends TypedAtomicActor {
         RecordToken aesthetics = (RecordToken) aestheticsInput.get(0);
 
         engagementOutput.send(0, aesthetics);
-        engagementOutputTotal.send(0, calulateAverage(aesthetics));
+        engagementOutputTotal.send(0, calculateAverage(aesthetics));
     }
 
     public TypedIOPort getFeaturesInput() {

@@ -1,6 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.encode;
 
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,10 +21,17 @@ public class DummyDomainEncoder extends DomainEncoder {
 
         boolean active(String featureName) {
             try {
-                return featureName.charAt(ordinal()) != '0';
+                char activationCode = featureName.charAt(ordinal());
+                if (activationCode == '0') {
+                    return false;
+                } else if (activationCode == '1') {
+                    return true;
+                } else {
+                    throw new Exception();
+                }
             } catch (Exception e) {
-                System.err.println("Activation for domain not set");
-                return true;
+                System.err.println("Activation for domain not set, name should start with domain activation code!");
+                return false;
             }
         }
     }
@@ -40,7 +47,7 @@ public class DummyDomainEncoder extends DomainEncoder {
 
         RecordToken outputToken = readDomainInput(domain);
         sendOutput(outputToken);
-        sendOutputTotal(calulateAverage(outputToken));
+        sendOutputTotal(calculateAverage(outputToken));
     }
 
     private RecordToken readDomainInput(Domain domain) throws IllegalActionException {

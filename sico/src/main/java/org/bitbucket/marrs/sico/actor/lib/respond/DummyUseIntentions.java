@@ -2,7 +2,7 @@ package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calulateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
@@ -69,6 +69,6 @@ public final class DummyUseIntentions extends TypedAtomicActor {
                 .collect(toMap(identity(), toPositiveRel));
 
         useIntentionsOutput.send(0, new RecordToken(useIntentions));
-        useIntentionsOutputTotal.send(0, calulateAverage(relevance));
+        useIntentionsOutputTotal.send(0, calculateAverage(relevance));
     }
 }
