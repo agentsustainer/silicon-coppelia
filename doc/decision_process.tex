@@ -1,117 +1,206 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
-\usepackage{amssymb}
+\usepackage{amsmath, amsthm, amssymb}
 \usepackage{mathtools}
 \usepackage{units}
 \usepackage{float}
+\usepackage{hyperref}
+
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+
+\title{Affective decision making}
+
 
 \begin{document}
 
-This documents briefly summarizes the calculation steps for the decision making process. It follows mainly \cite{1} with some modifications. For instance, only the interaction with a single agent is considered.
+\maketitle
+
+This documents briefly summarizes the calculation steps for the decision making process. It follows partly \cite{1}, but only the interaction with a single agent is considered.
 
 \section{Features and encoding} \label{sec:features}
-We consider a set $F$ of features, and a set $D$ of appraisal variables, where
+We consider a set $F$ of features, and a set $B$ of appraisal variables, where
 \begin{equation} \label{eq:domains}
-D = \{\rm eth_+, eth_-, aff_+, aff_-, aest_+, aest_-, ep_+, ep_-\}.
+B = \{\rm eth_+, eth_-, aff_+, aff_-, aest_+, aest_-, ep_+, ep_-\}.
 \end{equation}
-In addition we assume the agent is endued with bias values
-\begin{equation} \label{eq:bias}
-\vec{b}^k = (b_i)^k_{i \in D}, \qquad {\rm where} \qquad b_i^k \in [0,2]
-\end{equation}
-for each appraisal variable in $D$ and every feature $k \in F$.
+In addition we assume the agent is endued with weight values $b^k$, where $b^k \in [0,1]$, for every feature $k \in F$.
 
-Each feature is evaluated (encoded) with a weight for each appraisal variable, which leads to a vector
+For each feature and each appraisal variable a weight value is evaluated (encoded), which leads to a vector
 \begin{equation}
-\vec{d}^k = (d_i)^k_{i \in D}, \qquad {\rm where} \qquad d_i^k \in [0,1]
+\vec{d}^k = (d_i)^k_{i \in B}, \qquad {\rm where} \qquad d_i^k \in [0,1]
 \end{equation}
-of appraised values for every feature $k \in F$. Together with the biases of the agent we obtain the perceived feature values of the agent as
+of appraised values for every feature $k \in F$. Together with the feature weights we obtain the perceived feature values of the agent as
 \begin{equation}\label{eq:perceived}
-\vec{p}^k = (p_i)^k_{i \in D} = (b_i^k \cdot d_i^k)_{i \in D}
+\vec{p}^{\,k} = (p_i)^k_{i \in B} = (b^k \cdot d_i^k)_{i \in B}
 \end{equation}
-for each feature $k \in F$. If $\vec{p}^k$ contains values larger than one, these are replaced by ones.
+for each feature $k \in F$.
 
-\subsection{Questions}
-\begin{itemize}
-\item Should the bias be uniform for all features, i.e. $\vec{b}$ instead of $\vec{b}^k$ in (\ref{eq:bias})?
-\item \cite{1} uses biases values in $[0,2]$. That means we can infinitely attenuate the values of a feature, but only amplify it by a factor of 2. An alternative would be biase values in $\mathbb{R}^+_0$ and transforming the right hand side in (\ref{eq:perceived}) with e.g. the logistic function to obtain the perceived values in $[0,1]$.
-\end{itemize}
+\subsection{Remarks}
+The feature weights $b^k$ are taken from the interval $[0,1]$. That means we can only attenuate the values of a feature, but not amplify it. An alternative would be gain factors in $\mathbb{R}^+_0$ and transforming the right hand side in (\ref{eq:perceived}) with e.g. the logistic function to confine the perceived values to the interval $[0,1]$.
+
+\section{Similarity}
+The agent evaluates the similarity/dissimilarity with an other agent by looking at the distance between the perceived appraisal values of the other agent and the appraisal values of itself for each feature. The distance is calculated from two different vector norms for similarity and dissimilarity. The norms are defined by parameter sets ${\rm\bf B}_{\rm sim}$ and ${\rm\bf B}_{\rm dis}$\footnote{We choose inner product norms (see e.g. \cite{4}), where ${\rm\bf B}_{\rm sim/dis}$ are diagonal matrices with weights for each appraisal variable.} which are part of the agents belief system. Similarity is calculated over the features that are common to both agents only, whereas dissimilarity is calculated over the total set of features:
+\begin{align}
+{\rm sim}^k &= 1 - c_n\left\| \vec{p}^{\,k}_{\rm self} - \vec{p}^{\,k}_{\rm other} \right \|_{{\rm\bf B}_{\rm sim}} \qquad &k \in F_{\rm other} \cap F_{\rm self} \\
+{\rm dis}^k &= c_n\left\| \vec{p}^{\,k}_{\rm self} - \vec{p}^{\,k}_{\rm other} \right \|_{{\rm\bf B}_{\rm sim}} \qquad &k \in F_{\rm other} \cup F_{\rm self}
+\end{align}
+with a normalization factor $c_n$ to ensure that similarity and dissimilarity take values in $[0,1].$
+The perceived features of the agent itself are obtained by the same process as the other agent's features (see section (\ref{sec:features})) with feature weights for self perception. 
+
+\subsection{Remarks}
+There are many other ways to determine the similarity of the agents, for instance by choosing other norms or more general distance measures, see e.g. \cite{3}. 
 
 \section{Utilities}
-The agent has a given set $G$ of goals it wants to achieve. Each goal $i \in G$ has a relevance $r_i \in [0,1]$ to the agent, and he has a valence $v_i \in [-1,1]$ towards this goal. This quantities determine the ambition of the agent towards the goal:
-\begin{equation}
-a_i = r_i \cdot v_i, \qquad i \in G, \qquad a_i \in [-1,1].
-\end{equation}
+The agent has a given set $G$ of goals it wants to achieve. Each goal $j \in G$ has an associated value $a_j \in [-1,1]$ that determines the ambition of the agent towards that goal.
 
 The agent is aware of a set $A^k$ of actions related to each feature $k \in F$, where each action belongs to a category (type) $t \in T$ where
 \begin{equation}
-T = \{\rm positive, negative, change, avoid \}.
+T = \{\rm positive, negative, change, avoid, nil \}.
 \end{equation} 
 Further, the agent has beliefs
-\begin{equation}
-{ag}_{ij}^k \in [-1,1], \qquad i \in A^k, j \in G, k \in F,
+\begin{equation} \label{eq:beliefdef}
+{\rm ag}_{ij}^k \in [-1,1], \qquad i \in A^k, j \in G, k \in F,
 \end{equation}
-that action $i$ for feature $k$ achieves goal $j$. 
+that action $i$ for feature $k$ facilitates or inhibits goal $j$. 
 
 Given these quantities we can define the expected utility values with respect to the goals of the agent for each action:
 \begin{equation}
-u_{ij}^k = {ag}_{ij}^k \cdot a_i, \qquad i \in A^k, j \in G, k \in F, \qquad u_{ij}^k \in [-1,1].
+u_{ij}^k = {\rm ag}_{ij}^k \cdot a_j, \qquad i \in A^k, j \in G, k \in F, \qquad u_{ij}^k \in [-1,1].
 \end{equation}
 
-The general expected utilities for each action can be obtained by combining the utility values of all goals affected by the action. Combination is done by taking the average with respect to a (generated\footnote{\label{foot:algoA}\cite{1} uses the algorithm described in section 6.2 to calculate this average}) weight distribution $\beta_{g\!u}$ over the values:
+The general expected utilities for each action can be obtained by combining the utility values of all goals affected by the action. Combination is done by taking the average with respect to a (generated\footnote{\label{foot:algoA}\cite{1} uses the algorithm described in section 6.2 to calculate this average.}) weight distribution $\beta_{g\!u}$ over the values:
 \begin{equation} \label{eq:geu}
 \bar{u}_i^k = {}_{\beta_{g\!u}}\!\!\langle u_{ij}^k \rangle_{j \in G} \qquad i \in A^k, k \in F.
 \end{equation}
-Now, for each feature the general utilities can be further reduced to action tendencies for the categories in $T$ and to a use intention for the feature. As usually a single action is performed, use intentions are calculated as the maximum general utility of the actions:
+Now, for each feature the general utilities for the actions can be further reduced to action tendencies for the categories in $T$ and to a general utility for the feature. As usually a single action is performed, general utilities are calculated as the maximum general utility of the actions:
 \begin{equation}
-ui^k = \max_{i \in A^k}(\bar{u}_i^k), \qquad k \in F.
+\bar{u}^k = \max_{i \in A^k}(\bar{u}_i^k), \qquad k \in F
 \end{equation}
-Action tendencies are calculated as the average over the general utilities per category with respect to a (generated\footnotemark[\ref{foot:algoA}]) weight distribution $\beta_{a\!t}$:
-\begin{equation} \label{eq:at}
-at_t^k = {}_{\beta_{a\!t}}\!\langle \bar{u}_{i}^k \rangle_{\{i :\, i \in A^k, t_i = t\}}, \qquad t \in T.
+and the related action that achieves $\bar{u}^k$ is given by
+\begin{equation} \label{eq:actionmax}
+i^k_{\rm max} = \argmax_{i \in A^k}(\bar{u}_i^k), \qquad k \in F.
 \end{equation}
 
-\subsection{Questions \& remarks}
+Action tendencies are calculated as the average over the general utilities per category with respect to a (generated\textsuperscript{\ref{foot:algoA}}) weight distribution $\beta_{a\!t}$:
+\begin{equation} \label{eq:at}
+{\rm at}_t^k = {}_{\beta_{a\!t}}\!\langle \bar{u}_{i}^k \rangle_{\{i :\, i \in A^k, t_i = t\}}, \qquad t \in T.
+\end{equation}
+
+\subsection{Remarks}
 \begin{itemize}
-\item (**) Are the generalized expected utilities the output of the encoding process for affordances? If not, what is the difference? In this summary it is assumed that they are not.
-\item (*) Should the set $A^k$ be distinct? I would expect that several features can be related to the same action. I'm also not sure if the grouping with respect to features/actions/action categories already is correct, see also the question in section \ref{sec:satisfaction}.
-\item For the action tendencies an average is taken for the category. Shouldn't this also be the maximum? After all also here a single action can be chosen by the agent.
-\item For the categories $T$ in \cite{2} the four discrete values mentioned here are used. In \cite{1} the only {\em positive} and {\em negative} are used, in combination with values $\in [0,1]$ that are taken as additional weights in (\ref{eq:at}).
-\item In \cite{2} the general expected utilities are calculated by summing up the utility values instead of taking the average in (\ref{eq:geu}). In this case the values can fall out of the interval $[-1,1]$ though.
+\item The sets $A^k$ do not need to be distinct.
+\item For the action tendencies an average is taken over the actions that belong to a category. Alternatively the maximum could be chosen.
 \item In \cite{1} the algorithm described in section 6.2 is used to average over values. It corresponds to assigning weights $\sim \frac{2^{k-1}}{2^{N_{i/c}}}$ to the ordered indicative/counter-indicative values (where $k$ is the index in the sorted indicative/counter-indicative list of values, $N_{i/c}$ the respectively largest index).
 \end{itemize}
 
-\section{Similarity}
-The agent evaluates its similarity/dissimilarity with an other agent as the average distance between the perceived appraisal values of each feature with respect to two different weight distributions, $\beta_{\rm sim}$ and $\beta_{\rm dis}$, which are part of the agents belief system:
+\section{Relevance and Valence}
+\subsection{Relevance}
+The relevance of a feature is determined as a linear combination of the perceived values of the ethics domain and the action tendencies
+calculated for the feature $k \in F$
 \begin{equation}
-sim^k = 1 - {}_{\beta_{\rm sim}}\!\!\left\langle |p^k_{i, \rm self} - p^k_{i, \rm other} | \right \rangle_{i \in D}  \qquad k \in F
+\vec{x}^k = (p_{\rm good}^k, p_{\rm bad}^k, {\rm at}_{\rm pos}^k, {\rm at}_{\rm neg}^k, {\rm at}_{\rm change}^k, {\rm at}_{\rm avoid}^k, {\rm at}_{\rm nil}^k),
 \end{equation}
-and
+with a regression weight matrix ${\rm\bf B}_{\rm rel}$ that is part of the agents belief system:
 \begin{equation}
-diss^k = {}_{\beta_{\rm diss}}\!\!\left\langle | p^k_{i, \rm self} - p^k_{i, \rm other} | \right \rangle_{i \in D}  \qquad k \in F.
+\vec{r}^k  =  \vec{x}^k \cdot {\rm\bf B}_{\rm rel} \qquad k \in F
 \end{equation}
-The perceived features of the agent itself are obtained by the same process as the other agents features (see section (\ref{sec:features})), with bias values for self perception. 
+where the dimensions of the regression weight matrix ${\rm\bf B}_{\rm rel}$ is $2 \times (2 + |T|)$ and the result $\vec{r}^k = (r_{\rm rel}^k, y_{\rm irr}^k)$ contains the indicative and counter-indicative relevance results.
 
-\subsection{Questions \& remarks}
+\subsection{Valence}
+The calculation of the valence of a feature is based on Table 1 in \cite{2}. For each feature $k \in F$ we obtained a related action $i_{\rm max}^k \in A^k$ in (\ref{eq:actionmax}) that maximizes the utility for feature $k$. The action is related to the goals of the agent via the beliefs ${\rm ag}^k_{i^k_{\rm max}j}$ in (\ref{eq:beliefdef}). Table 1 is interpreted as a fuzzy rule set (see e.g. \cite{5}). The rules have conditions for the feature $k$, the action $i^k_{\rm max}$ and the goals $j \in G$ associated with $i^k_{\rm max}$ and result in positive or negative valence. The input quantities to the conditions of rule $n$ are the affordance values $p^k_{aid/obst}$ from the feature encoding, the beliefs ${\rm ag}^k_{i^k_{\rm max}j}$, the goal ambitions $a^k_j$ and an agreement value $\beta^k_{jn} \in [-1, 1]$ of the agent. For each of this quantities we consider an indicative and a counter-indicative fuzzy set:
+\begin{align} 
+\begin{split}
+{\rm Affordance}:\quad &{\it aid},\, {\it obstacle} \\
+{\rm Impact} :\quad &{\it facilitates},\, {\it inhibits} \\
+{\rm Ambition} :\quad &{\it desired},\, {\it undesired} \\
+{\rm Agreement} :\quad &{\it agree},\, {\it disagree}
+\end{split}
+\end{align}
+and the ouput of a rule is one of the fuzzy (point) sets
+\begin{equation}
+{\rm Valence}: \quad {\it valence_{(+)}},\, {\it valence_{(-)}}.
+\end{equation}
+In terms of these quantities the rules in Table 1 in \cite{2} take the form
+\begin{equation} \label{eq:rule}
+{\rm IF}\, ({\it aid} \,{\rm AND}\, {\it facilitates} \,{\rm AND}\, {\it desired} \,{\rm AND}\, {\it agree}) \,{\rm THEN}\, {\it valence_{(+)}},
+\end{equation}
+where the example is the first rule of Table 1. The fuzzy weight functions $\mu$ associated with the above sets are given by the weight values of those quantities. For quantity with range $[-1, 1]$ the sign determines whether the value belongs to the indicative or counter-indicative set, e.g. 
+\begin{equation}
+\mu_{\it desired}(a^k_{j}) =
+\begin{cases} 
+  a^k_{j} & a^k_{j} \geq 0 \\
+  0 & a^k_{j} < 0 
+\end{cases},
+\qquad
+\mu_{\it undesired}(a^k_{j}) =
+\begin{cases} 
+  0 & a^k_{j} \geq 0 \\
+  |a^k_{j}| & a^k_{j} < 0 
+\end{cases},
+\end{equation}
+$k \in F$.
+The fuzzy AND operation can be implemented using the minimum function
+\begin{equation} \label{eq:fand}
+\mu_{A \land B}(x, y) = min(\mu_{A}(x), \mu_{B}(y)) \qquad x \in X, y \in Y
+\end{equation}
+where $A$ and $B$ are fuzzy sets and $X$ and $Y$ are the support spaces of these sets\footnote{
+For example:
+\begin{equation*} \label{eq:fand}
+\mu_{\it facilitates \land desired}({\rm ag}_{ij}^k, a_j^k) = min(\mu_{\it facilitates}({\rm ag}_{ij}^k), \mu_{desired}(a_j^k)),\: {\rm ag}_{ij}^k \in [-1,1], a_j^k \in [-1,1]
+\end{equation*}
+}. The evaluation of the condition of rule $n$ establishes a rule strength $r_n$. The consequence of the rule is calculated by combining the rule strength $r_n$ with the weight function of the output set of the rule. In our case the outputs are point sets, $\{ {\it valence(+)} \}$ and $\{ {\it valence(-)} \}$, and assuming no a priory bias their weight functions are simply 
+\begin{equation}
+\mu_{\it valence_{(+)}} = 1 \qquad {\rm and} \qquad \mu_{\it valence_{(-)}} = 1.
+\end{equation}
+The combination of rule strength and output weight function can be done by limiting the output weight function to the rule strength $r_n$
+\begin{equation} \label{eq:outmin}
+\mu_{n} = \min(r_n, \mu_{\it valence_{(\pm)}}) = r_n,
+\end{equation}
+(as here always $r_n \leq \mu_{\it valence_{(\pm)}}$). Finally, the consequences of the rules are combined to an output weight function on the support $\{ {\it valence_{(+)}}, {\it valence_{(-)}} \}$ of the output set by the fuzzy OR operation, which can be implemented by the maximum operation
+\begin{equation} \label{eq:outmax}
+\mu_{\rm out}(v) = \max_n(\mu_n(v)) \qquad v \in \{ {\it valence_{(+)}}, {\it valence_{(-)}} \}.
+\end{equation}
+
+The output sets of the rules in Table 1 of \cite{2} can be determined by the signs of the belief, ambition and agreement values:
+\begin{equation} \label{eq:ruleout}
+{\rm rule\; output} =
+\begin{cases}
+{\it valence_{(+)}} & {\rm if} \;\, {\rm sgn}({\rm ag}^k_{i_{\rm max}j} \cdot a^k_j \cdot \beta^k_j) = 1 \\
+{\it valence_{(-)}} & {\rm if} \;\, {\rm sgn}({\rm ag}^k_{i_{\rm max}j} \cdot a^k_j \cdot  \beta^k_j) = -1 
+\end{cases}
+\end{equation}
+With the above definitions only the weight functions for the fuzzy sets for affordances can be both non-null at the same time which limits the number of effective rules to two per affected goal and feature.
+
+In summary, the resulting calculation for valence boil down to the following: For every goal associated with a feature we need to evaluate two rules, one for the indicative affordance value $p_{\rm aid}^k$ and one for the counter-indicative affordance value $p_{\rm obstacle}^k$. The output set of each of these rules is determined by (\ref{eq:ruleout}), and the weight for the output is the minimum of the absolute values of the weights in the rule condition (compare (\ref{eq:rule}), (\ref{eq:fand}) and (\ref{eq:outmin})). The final weight for positive and negative valence is given by their maximum weights among the rule outputs (\ref{eq:outmax}).
+
+\subsection{Remarks}
 \begin{itemize}
-\item If we use the distance here, how should we handle features that are present in the other agent, but not in self (compare the example)?
+\item We discussed to use the utilities and ambitions for a feature in the rule conditions. I changed this to the beliefs and goal ambitions, because I did not find a good way to construct an (average) ambition value for the feature that is not not directly related to the utility value, as the utilities are also based on the goal ambitions.
+\item The above section only looks at the action with the highest utility for feature. Alternatively all possible actions could be taken into account.
+\item The fuzzy operators AND/OR and the combination of rule strength and output weight functions can be implemented in many ways (see e.g. \cite{5}). There reason for the choices made here is only simplicity.
+\item One possibility to determine an agreement values $\beta_nj^k$ is by looking at the aggregate truth value of the association path between the feature and the goal in the epistemics engine.
 \end{itemize}
 
-\section{Relevance and Valence}
-Relevance and valence are calculated as linear combinations of the perceived values of the ethics domain and the action tendencies calculated for feature $k \in F$:
+\section{Use Intentions}
+The basis for use intentions are the products of the indicative and counter-indicative values of relevance and valence
+\begin{align}
+x_1^k &= rel^k \cdot val^k_{(+)} & x^k_2 &= irr^k \cdot val^k_{(-)}
+\end{align}
+In addition to these values, also the similarity to the other agent and the aesthetics values have an influence. The final values for the indicative and counter-indicative values of the use intentions are calculated from a linear model similar to the calculation of involvement and distance in \cite{1}. The components of the input vectors to the linear model are given by $x^k_1$, $x^k_2$ and
+\begin{align}
+x_3^k &= sim^k \cdot x^k_{1} & x^k_4 &= dis^k \cdot x^k_{1} \\
+x_5^k &= sim^k \cdot x^k_{2} & x^k_6 &= dis^k \cdot x^k_{2} \\
+x_7^k &= p_{\rm beautiful}^{\,k} \cdot x^k_{1} & x^k_8 &= p_{\rm ugly}^{\,k} \cdot x^k_{1} \\
+x_9^k &= p_{\rm beautiful}^{\,k} \cdot x^k_{2} & x^k_{10} &= p_{\rm ugly}^{\,k} \cdot x^k_{2}
+\end{align}
+and the result is obtained by multiplication with a regression weight matrix ${\rm\bf B}_{\rm ui}$ from the agents belief system: 
 \begin{equation}
-\vec{x}^k = (p_{\rm good}^k, p_{\rm bad}^k, at_{\rm pos}^k, at_{\rm neg}^k, at_{\rm change}^k, at_{\rm avoid}^k),
+\vec{y}^k  =  \vec{x}^k \cdot {\rm\bf B}_{\rm ui} \qquad k \in F
 \end{equation}
-with a regression weight matrix ${\rm\bf B}_{rv}$ that is part of the agents belief system:
-\begin{equation}
-\vec{y}^k  =  \vec{x}^k \cdot {\rm\bf B}_{rv} \qquad k \in F
-\end{equation}
-where the dimensions of the regression weight matrix ${\rm\bf B}_{rv}$ is $4 \times (2+|T|)$ and the result $\vec{y}^k = (y_{\rm rel}^k, y_{\rm irr}^k, y_{\rm attr}^k, y_{\rm repuls}^k)$ contains the relevance and valence results. 
-
-\subsection{Questions \& remarks}
-(**) In this calculations use intentions are not calculated from relevance and valence. Both are based on the expected utilities, so there is some relation between them. Do we need to adapt the outputs of our actors to reflect this?
+where the dimensions of the regression weight matrix ${\rm\bf B}_{ui}$ is $2 \times 10$ and the result $\vec{y}^k = (y_{\rm ui_{(+)}}^k, y_{\rm ui_{(-)}}^k)$ contains the positive and negative use intention results.
 
 \section{Involvement and Distance}
-Involvement and distance are calculated in a similar manner to relevance and valence from the appraisal domains affordances, aesthetics and epistemics, the calculated action tendencies and similarity values as well as interaction (non-linear) terms of the above (for the components of $\vec{x}^k$ see \cite{1}, section 6.5, Table 1).
+Involvement and distance are calculated from the appraisal domains affordances, aesthetics and epistemics, the calculated action tendencies and similarity values as well as interaction (non-linear) terms of the above (for the components of $\vec{x}^k$ see \cite{1}, section 6.5, Table 1).
 \begin{equation}
 \vec{y}^k  =  \vec{x}^k \cdot {\rm\bf B}_{id} \qquad k \in F
 \end{equation}
@@ -124,14 +213,14 @@ idt^k = \beta_{\rm idt} \cdot \max(y_{\rm inv}^k,y_{\rm dist}^k) + (1 - \beta_{\
 with a weight $\beta_{\rm idt}$ from the agents belief system.
 
 \section{Satisfaction} \label{sec:satisfaction}
-Finally in the decision making process, the satisfaction is calculated in order to choose an action that provides maximal satisfaction. Satisfaction is calculated as the weighted sum of IDT and use intentions for every feature, with weights $\beta_{s, idt}$ and $\beta_{s, ui}$.
+Finally in the decision making process, the satisfaction is calculated. The indicative and counter-indicative weights for use intentions are reduced to a single value by taking their average $ui^k = 0.5 \cdot (ui^k_{(+)} + ui^k_{(-)})$. Then the satisfaction value is calculated as the weighted mean of IDT and use intentions $ui^k$ for every feature, with weights $\beta_{s, idt}$ and $\beta_{s, ui}$. 
 \begin{equation}
 s^k = \beta_{s, idt} \cdot idt^k +  \beta_{s, ui} \cdot ui^k \qquad k \in F
 \end{equation}
-As the use intention for feature $k$ are given by the maximum general utility value of the actions associated with feature $k$, and IDT is constant for each feature, the action that maximizes satisfaction is the action that belongs the maximum general utility value of the feature that has the highest satisfaction value.
+The final action chosen is the action $i^{k}_{\rm max}$ that maximizes the utility for the feature $k_{\rm max}$ with the maximum satisfaction value.
 
 \subsection{Questions \& remarks}
-(**) Here the articles and our approach don't really match yet. In the articles there is no separation into several features $k$ and the articles use this satisfaction value to choose the agent to interact with. After that they calculate a different satisfaction value per action category, see \cite{1}, section 6.5, and \cite{2}, section 2.3.  I'm not sure if I understood the separation into features $k$ here correctly, after all our goal should be to find the action category for the agent that provides the highest satisfaction.
+We have an indicative and counter-indicative value for use intentions. The formula for satisfaction uses a single value for the use intentions though. Therefore use intentions are reduced to a single value by taking the mean of the indicative and counter-indicative value. It could be also e.g. calculated similar to the involvement distance tradeoff.  
 
 \section{Values from the agents belief system}
 For the calculations we need to retrieve the following values from the agents belief system (epistemics of the virtual):
@@ -139,21 +228,17 @@ For the calculations we need to retrieve the following values from the agents be
 
 \item $G$ goals of the agent
 \item $A^k$ actions for feature $k$
-\item $b^k$ biases values for appraisal domains
+\item $b^k$ weight values for appraisal domains
 \item $a_i$ ambitions for goal (or their relevance and valence)
 \item $ag_{ij}^k$ beliefs that action $i$ for feature $k$ facilitates goal $j$
 
-\item $\beta_{\rm sim, \rm diss}$ weights for similarity
-\item ${\rm \bf B}_{rv}$ regression weights for relevance/valence
+\item ${\rm \bf B}_{\rm sim, \rm diss}$ weights for similarity
+\item ${\rm \bf B}_{r}$ regression weights for relevance
+\item ${\rm \bf B}_{ui}$ regression weights for use intentions
 \item ${\rm \bf B}_{id}$ regression weights for involvement/distance
+\item $\beta^k_{n}$ agreement values for valence statements
 \item $\beta_{idt}$ weight for IDT
 \item $\beta_{\rm s, *}$ weights for satisfaction
-\end{itemize}
-
-\subsection{Questions \& remarks}
-\begin{itemize}
-\item (*) Can we retrieve all this values from the epistemics engine?
-\item (*) How are this values adapted over time, is this done by the epistemics engine? Or is the next step to extend the model to do this?
 \end{itemize}
 
 \section{Notations}
@@ -167,23 +252,23 @@ For the calculations we need to retrieve the following values from the agents be
 
 \item $m_j = {}_{\beta}\langle x_{ij} \rangle_{i \in I} = \sum_{i \in I} \beta_i  \cdot x_{ij}$ the average with respect to the weights $\beta_i$, where $\sum_{i \in I} \beta_i = 1$.
 
+\item $\|x\|$ the norm of x
 \end{itemize}
 
 
 \section{Example}
 
-Finally lets walk through an example. Assume the other agent is someone with blond hair who just lost a 100\$ bill and the agent noticed that.
+Finally lets walk through an example. Assume the other agent is someone with blond hair who just lost a 10\$ bill and the agent noticed that.
 
 The features of the other agent are in this example
 \begin{equation}
-F = \{\rm lost\, 100\$, blond\, hair\}.
+F = \{\rm lost\, 10\$, blond\, hair\}.
 \end{equation}
-The agent encodes this features in the appraisal domains mentioned in \ref{eq:domains}. How encoding is done technically remains open, but the agent would consider the lost money ethically a bit questionable, however, mostly useful, aesthetically neutral and realistic. The hair color does not conclude to an ethic statement, it considers it a bit of an aid and obstacle at the same time, beautiful though and realistic. Let the agent be objective, i.e. all biases are $1$, then this could look in numbers like the following:
+The agent encodes this features in the appraisal domains mentioned in (\ref{eq:domains}). How encoding is done technically remains open, but the agent would consider the lost money ethically a bit questionable, however, mostly useful, aesthetically neutral and realistic. The hair color does not conclude to an ethic statement, it considers it a bit of an aid and obstacle at the same time, beautiful though and realistic. Let the agent be objective, i.e. all biases are $1$, then this could look in numbers like the following:
 \begin{align}
 \vec{p}_{\rm money} &= (0.0, 0.25, 0.75, 0.25, 0.0, 0.0, 1.0, 0.0) \\
 \vec{p}_{\rm hair} &= (0.0, 0.00, 0.25, 0.25, 1.0, 0.0, 1.0, 0.0)
 \end{align}
-
 At the same time let us assume the goals of the agent are
 \begin{equation}
 G = \{\rm social\,contacts, prosperity\}.
@@ -197,7 +282,7 @@ The agent considers the following actions:
 A^{\rm money} &= \{\rm keep, return, ignore \} \\
 A^{\rm hair} &= \{\rm approach, avoid \}
 \end{align}
-Now let us assign beliefs that an action facilitates a goal:
+Now let us assign beliefs ${\rm ag}^k_{ij}$ that an action facilitates a goal:
 \begin{table}[H]
 \centering
 \begin{tabular}{l|c|c||c}
@@ -223,16 +308,17 @@ avoid    &   0              &     0             & 0                 & avoid     
 \end{table}
 \noindent For simplicity the average for the general utilities is taken here with equal weights for all entries in the row. Taking the maximum over the general utilities for each feature gives the use intentions:
 \begin{equation}
-ui_{\rm money} = \nicefrac{1}{8}, \qquad
-ui_{\rm hair} = \nicefrac{1}{32}
+\bar{u}_{\rm money} = \nicefrac{1}{8}, \qquad
+\bar{u}_{\rm hair} = \nicefrac{1}{32}
 \end{equation}
+for the actions $i^{\rm money}_{\rm max} = {\it keep}$ and $i^{\rm hair}_{\rm max} = {\it approach}$. 
 The action tendencies $at_t^k$ are obtained as averages over the general utilities grouped by category (missing entries are zero):
 \begin{gather}
-at_{\rm pos}^{\rm money} = \nicefrac{1}{8}, \qquad
-at_{\rm neg}^{\rm money} = 0, \qquad
-at_{\rm avoid}^{\rm money} = 0 \\
-at_{\rm pos}^{\rm hair} = \nicefrac{1}{32}, \qquad
-at_{\rm avoid}^{\rm hair} = 0
+{\rm at}_{\rm pos}^{\rm money} = \nicefrac{1}{8}, \qquad
+{\rm at}_{\rm neg}^{\rm money} = 0, \qquad
+{\rm at}_{\rm avoid}^{\rm money} = 0 \\
+{\rm at}_{\rm pos}^{\rm hair} = \nicefrac{1}{32}, \qquad
+{\rm at}_{\rm avoid}^{\rm hair} = 0
 \end{gather}
 
 To evaluate the similarity between the agents lets assume that the agent has brown hair, and perceives this with the following values:
@@ -240,36 +326,70 @@ To evaluate the similarity between the agents lets assume that the agent has bro
 \vec{p}_{\rm hair, self} &= (0.0, 0.0, 0.25, 0.25, 0.75, 0.25, 1.0, 0.0)
 \end{align}
 The agent itself didn't loose money, so that feature is missing and we compare only on the hair color. Assuming equal weights everywhere gives us for the similarity:
-\begin{equation}
-sim^{\rm money} = (1 - diss^{\rm money}) = 0 \quad \text{and} \quad
-sim^{\rm hair} = (1 - diss^{\rm hair}) = \nicefrac{15}{16}
-\end{equation}
+\begin{align}
+sim^{\rm money} &= (1 - \frac{1}{8}\|\vec{p} - \vec{p}_{\rm self}\|) = 0,&
+sim^{\rm hair} &= (1 - \frac{1}{8}\|\vec{p} - \vec{p}_{\rm self}\|) = \nicefrac{7}{8} \\
+dis^{\rm money} &\approx \frac{1}{8}\|\vec{p} - \vec{p}_{\rm self}\| = \nicefrac{1}{2},&
+dis^{\rm hair} &= \frac{1}{8}\|\vec{p} - \vec{p}_{\rm self}\| = \nicefrac{1}{8} \\
+\end{align}
 
-To calculate relevance and valence values we need to specify the regression weight matrix ${\rm\bf B}_{r\!v}$. For a simple example we choose it such that it feeds indicative values into relevance and positive valence, and counter-indicative values into irrelvance and negative valence:
+To calculate relevance values we need to specify the regression weight matrix ${\rm\bf B}_{r}$. For a simple example we choose it such that it feeds indicative values into relevance and counter-indicative values into irrelevance:
 \begin{equation}
 {\rm\bf B}_{r\!v} = 
 \bordermatrix{
-                  & {\rm rel}     &{\rm irr}      & {\rm val}_+   & {\rm val}_- \cr
-{\rm good}        &\nicefrac{1}{3}&     0         &\nicefrac{1}{3}&      0         \cr
-{\rm bad}         &    0          &\nicefrac{1}{3}&    0          &\nicefrac{1}{3} \cr
-at_{\rm pos}      &\nicefrac{1}{3}&     0         &\nicefrac{1}{3}&      0         \cr
-at_{\rm neg}      &    0          &\nicefrac{1}{3}&    0          &\nicefrac{1}{3} \cr           
-at_{\rm change}   &\nicefrac{1}{3}&     0         &\nicefrac{1}{3}&      0         \cr
-at_{\rm avoid}    &      0        &\nicefrac{1}{3}&    0          &\nicefrac{1}{3}        
+                  & {\rm rel}     &{\rm irr} \cr
+{\rm good}        &\nicefrac{1}{3}&     0          \cr
+{\rm bad}         &    0          &\nicefrac{1}{3} \cr
+at_{\rm pos}      &\nicefrac{1}{3}&     0          \cr
+at_{\rm neg}      &    0          &\nicefrac{1}{3} \cr           
+at_{\rm change}   &\nicefrac{1}{3}&     0          \cr
+at_{\rm avoid}    &      0        &\nicefrac{1}{3}        
 }
 \end{equation}
 This gives
 \begin{align}
-\vec{rv}^{\rm money} &= (0.0, \nicefrac{1}{4}, \nicefrac{1}{8}, 0.0, 0.0, 0.0) \cdot {\rm\bf B}_{r\!v} \\
-&= (\nicefrac{1}{24}, \nicefrac{1}{12}, \nicefrac{1}{24}, \nicefrac{1}{12})
+\vec{r}^{\rm money} &= (0.0, \nicefrac{1}{4}, \nicefrac{1}{8}, 0.0, 0.0, 0.0) \cdot {\rm\bf B}_{r\!v} \\
+&= (\nicefrac{1}{24}, \nicefrac{1}{12})
 \end{align}
 and similar
 \begin{align}
-\vec{rv}^{\rm hair} &= (0.0, 0.0, \nicefrac{1}{32}, 0.0, 0.0,0.0) \cdot {\rm\bf B}_{r\!v} \\
-&= (\nicefrac{1}{96}, 0.0, \nicefrac{1}{96}, 0.0)
+\vec{r}^{\rm hair} &= (0.0, 0.0, \nicefrac{1}{32}, 0.0, 0.0,0.0) \cdot {\rm\bf B}_{r} \\
+&= (\nicefrac{1}{96}, 0.0)
 \end{align}
 
-To calculate involvement and distance we follow the same strategy as for relevance and valence and define ${\rm\bf B}_{i\!d}$ such that indicative values feed into involvement and counter-indicative values into distance. To simplify the example lets set additionally all non-linear terms to 0. Leaving out some of the rows ${\rm\bf B}_{i\!d}$ looks like this: 
+To calculate valence we need to look at the actions maximizing the utility values for the two features, which are {\em keep} and {\em approach}. If we assume for simplicity that the agent fully agrees to all statements we get the following 8 statements to evaluate:
+\begin{enumerate}
+\item agree that {\em lost 10\$} is an aid and {\em keep} facilitates desired goal {\em prosperity}
+\item agree that {\em lost 10\$} is an obstacle and {\em keep} facilitates desired goal {\em prosperity}
+\item agree that {\em lost 10\$} is an aid and {\em keep} inhibits desired goal {\em social}
+\item agree that {\em lost 10\$} is an obstacle and {\em keep} inhibits desired goal {\em social}
+\item agree that {\em blond} is an aid and {\em approach} inhibits desired goal {\em prosperity}
+\item agree that {\em blond} is an obstacle and {\em approach} inhibits desired goal {\em prosperity}
+\item agree that {\em blond} is an aid and {\em approach} facilitates desired goal {\em social}
+\item agree that {\em blond} is an obstacle and facilitates desired goal {\em social}
+\end{enumerate}
+where rule 1 - 4 belong to feature {\em money} and rule 5 - 8 belong to feature {\em hair}. The rule strengths for these rules and their output sets are by (\ref{eq:ruleout})
+\begin{align}
+r_1 &= \min(0.75, 1, 0.75) = 0.75, & {\rm out}_1 = valence_{(+)} \\
+r_2 &= \min(0.25, 1, 0.75) = 0.25, & {\rm out}_2 = valence_{(-)} \\
+r_3 &= \min(0.75, 1, 0.5) = 0.5, & {\rm out}_3 = valence_{(-)} \\
+r_4 &= \min(0.25, 1, 0.5) = 0.25, & {\rm out}_4 = valence_{(+)} \\
+r_5 &= \min(0.25, 0.25, 0.75) = 0.25, & {\rm out}_5 = valence_{(-)} \\
+r_6 &= \min(0.25, 0.25, 0.75) = 0.25, & {\rm out}_6 = valence_{(+)} \\
+r_7 &= \min(0.25, 0.5, 0.5) = 0.25, & {\rm out}_7 = valence_{(+)} \\
+r_8 &= \min(0.25, 0.5, 0.5) = 0.25, & {\rm out}_8 = valence_{(-)}
+\end{align}
+Taking the maximum for each feature and each the indicative and counter-indicative valence value gives the end result
+\begin{align}
+valence_{(+)}^{\rm money} &= 0.75, &valence_{(-)}^{\rm money} &= 0.5, \\
+valence_{(+)}^{\rm hair} &= 0.25, &valence_{(-)}^{\rm hair} &= 0.25.
+\end{align}
+From relevance and valence we can calculate the use intentions for each feature. We assume the agent is very rational about this and neither influenced by similarity nor by aesthetics. Then the use intentions are the product of relevance and valence and are given by
+\begin{align}
+ui^{\rm money}_{(+)} &= \nicefrac{3}{4} \cdot  \nicefrac{1}{24} = \nicefrac{1}{32} & ui^{\rm money}_{(-)} &= \nicefrac{1}{2} \cdot \nicefrac{1}{12} = \nicefrac{1}{24} \\ 
+ui^{\rm hair}_{(+)} &= \nicefrac{1}{2} \cdot \nicefrac{1}{96} = \nicefrac{1}{192} & ui^{\rm hair}_{(-)} &= \nicefrac{1}{2} \cdot 0.0 = 0.
+\end{align}
+To calculate involvement and distance we define ${\rm\bf B}_{i\!d}$ such that indicative values feed into involvement and counter-indicative values into distance. To simplify the example lets set additionally all non-linear terms to 0. Leaving out some of the rows ${\rm\bf B}_{i\!d}$ looks like this: 
 \begin{equation}
 {\rm\bf B}_{i\!d} = 
 \bordermatrix{
@@ -291,30 +411,37 @@ irr * sim         &      0        &  0             \cr
 \end{equation}
 This gives
 \begin{align}
-\vec{id}^{\rm money} &= (0.0, 0.0, 1.0, 0.0, \nicefrac{3}{4}, \nicefrac{1}{4}, \nicefrac{1}{24}, \nicefrac{1}{12}, \nicefrac{1}{24}, \nicefrac{1}{12}, \hdots) \cdot {\rm\bf B}_{i\!d} \\
-&= (\nicefrac{11}{30}, \nicefrac{1}{12})
+\vec{id}^{\rm money} &= (0.0, 0.0, 1.0, 0.0, \nicefrac{3}{4}, \nicefrac{1}{4}, \nicefrac{1}{24}, \nicefrac{1}{12}, \nicefrac{3}{4}, \nicefrac{1}{2}, \hdots) \cdot {\rm\bf B}_{i\!d} \\
+&\approx (\nicefrac{1}{2}, \nicefrac{1}{6})
 \end{align}
 and similar
 \begin{align}
-\vec{id}^{\rm hair} &= (1.0, 0.0, 1.0, 0.0, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{1}{96}, 0.0, \nicefrac{1}{96}, 0.0, \hdots) \cdot {\rm\bf B}_{i\!d} \\
-&= (\nicefrac{109}{240}, \nicefrac{1}{20})
+\vec{id}^{\rm hair} &= (1.0, 0.0, 1.0, 0.0, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{1}{96}, 0.0, \nicefrac{1}{4}, \nicefrac{1}{4}, \hdots) \cdot {\rm\bf B}_{i\!d} \\
+&\approx (\nicefrac{1}{2}, \nicefrac{1}{10})
 \end{align}
 Choosing $\beta_{idt} = 0.5$, the involvement distance trade-offs for the two features are 
 \begin{equation}
-idt^{\rm money} \approx 0.3 \qquad \text{and} \qquad idt^{\rm hair} \approx 0.35
+idt^{\rm money} \approx 0.42 \qquad \text{and} \qquad idt^{\rm hair} \approx 0.4
 \end{equation}
 
-Finally, choosing again equal weights everywhere, satisfaction values for the features calculate as
+To calculate the satisfaction value we need to calculate the average use intentions for the features, which are close to zero for both features. Choosing again equal weights everywhere, the satisfaction values for the features are approximately
 \begin{equation}
-s^{\rm money} \approx 0.34 \qquad \text{and} \qquad s^{\rm hair} \approx 0.2
+s^{\rm money} \approx 0.21 \qquad \text{and} \qquad s^{\rm hair} \approx 0.2
 \end{equation}
-and therefore we choose the action with the highest use intention value for feature "money", which is keeping it.
+and therefore we choose the action with the highest utility value for feature {\em money}, which is keeping it.
 
 \begin{thebibliography}{1}
 
-  \bibitem{1} Coppélius' concoction: Similarity and complementarity among three affect-related agent models, 2011.
+  \bibitem{1}  Hoorn, Johan F., Pontier, Matthijs and Siddiqui, Ghazanfar F. "CoppÃ©lius' concoction: Similarity and complementarity among three affect-related agent models." Cognitive Systems Research 15 (2012): 33-49.
 
-  \bibitem{2} When the user is instrument to robot goals, 2008.
+  \bibitem{2} Hoorn, J.F., Pontier, M.A., and Siddiqui, G.F. "When the user is instrument to robot {\em social}s." Proceedings of the Seventh IEEE/WIC/ACM International Conference on Intelligent Agent Technology, IAT'08 (2008): 296-301.
+
+  \bibitem{3} A. Tversky "Features of similarity." Psychological Review 84 (1977): 327--352. 
+
+  \bibitem{4} \url{https://en.wikipedia.org/wiki/Inner_product_space#Norms_on_inner_product_spaces}
+
+  \bibitem{5} TODO, e.g. \url{http://fbim.fh-regensburg.de/~saj39122/nn/skript/NFG_Skript_WS1011.pdf}: 197-230.
 
   \end{thebibliography}
+
 \end{document}
