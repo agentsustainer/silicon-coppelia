@@ -37,13 +37,13 @@ public final class UtilityFunction {
                 .collect(new RecursiveMeanCollector());
     }
 
-    public static class UtilityResult {
+    public static final class UtilityResult {
 
         private final Map<String, Double> actionTendencies;
         private final String maxUtilityAction;
         private final double maxUtility;
 
-        public UtilityResult(Map<String, Double> actionTendencies, String maxUtilityAction, double maxUtility) {
+        private UtilityResult(Map<String, Double> actionTendencies, String maxUtilityAction, double maxUtility) {
             this.actionTendencies = actionTendencies;
             this.maxUtilityAction = maxUtilityAction;
             this.maxUtility = maxUtility;

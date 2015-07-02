@@ -1,5 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
+import static java.util.stream.Collectors.groupingBy;
+import static java.util.stream.Collectors.mapping;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
@@ -26,6 +28,7 @@ import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.data.ArrayToken;
 import ptolemy.data.ObjectToken;
 import ptolemy.data.RecordToken;
 import ptolemy.data.StringToken;
@@ -39,6 +42,8 @@ import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 
 public class Utility extends TypedAtomicActor {
+
+    private static final UtilityFunction UTILITY_FUNCTION = new UtilityFunction();
 
     private static final Gson GSON = new Gson();
     private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
@@ -113,20 +118,12 @@ public class Utility extends TypedAtomicActor {
     /**
      * Output port for transitions from actions to goals. The output is of type
      * {@link BaseType#RECORD} where the keys are action names and the values
-     * are {@link ActionGoalTransition} objects. The contained actions are
-     * limited to the actions that have maximum utility for at least one
-     * feature.
+     * are arrays of {@link ActionGoalTransition} object tokens. The contained
+     * actions are restricted to the actions that have maximum utility for at
+     * least one feature.
      */
     public TypedIOPort transitionsOutput;
 
-//    /**
-//     * Output port for ambitions of the agent towards a goal. The output
-//     * is of type {@link BaseType#RECORD} where the keys are goal names and
-//     * the values are of type {@link BaseType#DOUBLE} and hold the ambition
-//     * value.
-//     */
-//    public TypedIOPort goalAmbitionsOutput;
-//
     /**
      * Output port for actions with maximum utility for a feature. The output
      * is of type {@link BaseType#RECORD} where the keys are feature names and
@@ -193,7 +190,7 @@ public class Utility extends TypedAtomicActor {
                     .collect(toList());
             allTransitions.addAll(transitions);
 
-            UtilityResult utilityResult = new UtilityFunction().calculate(transitions);
+            UtilityResult utilityResult = UTILITY_FUNCTION.calculate(transitions);
             featureUtilities.put(featureName, utilityResult);
             maxActionNames.add(utilityResult.getMaxUtilityAction());
         }
@@ -208,12 +205,10 @@ public class Utility extends TypedAtomicActor {
 
         Map<String, Token> actionTransitions = allTransitions.stream()
                 .filter(transition -> maxActionNames.contains(transition.getActionName()))
-                .collect(toMap(trans -> trans.getActionName(), trans -> createObjectToken(trans)));
+                .collect(groupingBy(ActionGoalTransition::getActionName, mapping(this::createObjectToken, toList())))
+                .entrySet().stream()
+                .collect(toMap(Entry::getKey, this::createArrayTokenFromValue));
         transitionsOutput.send(0, new RecordToken(actionTransitions));
-//
-//        Map<String, Token> goalAmbitions = goalMeta.entrySet().stream()
-//                .collect(toMap(Entry::getKey, entry -> new DoubleToken(parseDouble(entry.getValue().getValue()))));
-//        goalAmbitionsOutput.send(0, new RecordToken(goalAmbitions));
     }
 
     private Function<AssociationData, Stream<ActionGoalTransition>> resolveTransitions(
@@ -258,6 +253,16 @@ public class Utility extends TypedAtomicActor {
     private Token createObjectToken(ActionGoalTransition trans) {
         try {
             return new ObjectToken(trans, ActionGoalTransition.class);
+        } catch (IllegalActionException e) {
+            // This should never happen
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Token createArrayTokenFromValue(Map.Entry<String, List<Token>> entry) {
+        List<Token> list = entry.getValue();
+        try {
+            return new ArrayToken(list.toArray(new Token[0]));
         } catch (IllegalActionException e) {
             // This should never happen
             throw new RuntimeException(e);
