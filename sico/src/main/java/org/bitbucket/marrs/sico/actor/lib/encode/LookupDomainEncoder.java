@@ -27,6 +27,7 @@ import com.google.gson.Gson;
 
 public final class LookupDomainEncoder extends DomainEncoder {
 
+    private static final Gson GSON = new Gson();
     private static final Type STRING_MAP = new TypeToken<Map<String, Double[]>>() {/**/}.getType();
 
     private static final String LOOKUP_FILE = "lookupFile";
@@ -62,7 +63,7 @@ public final class LookupDomainEncoder extends DomainEncoder {
             throw new IllegalActionException(this, e, "Could not read file \"" + fileParameter + "\". Please specify a file containing JSON lookup data.");
         }
 
-        Map<String, Double[]> rawLookupMap = new Gson().fromJson(lookupJSON, STRING_MAP);
+        Map<String, Double[]> rawLookupMap = GSON.fromJson(lookupJSON, STRING_MAP);
         lookupMap = rawLookupMap.entrySet().stream()
                 .collect(Collectors.toMap(Entry::getKey, this::createFuzzyWeightFromValue));
     }

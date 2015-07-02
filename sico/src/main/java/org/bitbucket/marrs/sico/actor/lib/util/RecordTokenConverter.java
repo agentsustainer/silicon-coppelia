@@ -34,6 +34,14 @@ public abstract class RecordTokenConverter<T> {
         };
     }
 
+    public Map<String, T> convert(Token record) throws IllegalActionException {
+        try {
+            return convert((RecordToken) record);
+        } catch (Exception e) {
+            throw new IllegalActionException("Cannot cast token to RecordToken: " + record.getType());
+        }
+    }
+
     public Map<String, T> convert(RecordToken record) throws IllegalActionException {
         Set<String> labelSet = record.labelSet();
         Builder<String, T> builder = ImmutableMap.builder();
