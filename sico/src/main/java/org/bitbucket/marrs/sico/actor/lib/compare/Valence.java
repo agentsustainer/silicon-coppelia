@@ -1,0 +1,113 @@
+package org.bitbucket.marrs.sico.actor.lib.compare;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toList;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+
+import java.util.Collection;
+import java.util.List;
+
+import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
+import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
+import org.bitbucket.marrs.sico.algo.compare.ValenceFunction;
+import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
+import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+
+import ptolemy.actor.TypedIOPort;
+import ptolemy.data.ArrayToken;
+import ptolemy.data.ObjectToken;
+import ptolemy.data.RecordToken;
+import ptolemy.data.StringToken;
+import ptolemy.data.Token;
+import ptolemy.data.type.BaseType;
+import ptolemy.kernel.CompositeEntity;
+import ptolemy.kernel.util.IllegalActionException;
+import ptolemy.kernel.util.NameDuplicationException;
+
+import com.google.common.collect.ImmutableList;
+
+public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
+
+    private static final ValenceFunction VALENCE_FUNCTION = new ValenceFunction();
+
+    private static final String AFFORDNACES_IN = "affordancesInput";
+    private static final String AFFORDANCES_IN_DISP = "Affordances";
+    private static final String TRANSITIONS_IN = "transitionsInput";
+    private static final String TRANSITIONS_IN_DISP = "Transitions";
+    private static final String MAX_UTIL_ACTION_IN = "maxUtilityActionInput";
+    private static final String MAX_UTIL_ACTION_IN_DISP = "Max Utility Actions";
+    private static final List<String> INPUTS = ImmutableList.of(AFFORDNACES_IN);
+
+    /**
+     * Input port for transitions from actions to goals. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are {@link ActionGoalTransition} objects. The contained actions are
+     * limited to the actions that have maximum utility for at least one
+     * feature.
+     */
+    public TypedIOPort affordancesInput;
+
+    /**
+     * Input port for transitions from actions to goals. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are {@link ActionGoalTransition} objects. The contained actions are
+     * limited to the actions that have maximum utility for at least one
+     * feature.
+     */
+    public TypedIOPort transitionsInput;
+
+    /**
+     * Input port for actions with maximum utility for a feature. The input
+     * is of type {@link BaseType#RECORD} where the keys are feature names and
+     * the values the names of the action that maximize the utility for that
+     * feature.
+     */
+    public TypedIOPort maxUtilityActionInput;
+
+    public Valence(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        super(container, name, INPUTS, FUZZY_WEIGHT, BaseType.DOUBLE);
+
+        affordancesInput = getInput(0);
+        affordancesInput.setDisplayName(AFFORDANCES_IN_DISP);
+
+        transitionsInput = createRecordOutputPort(this, TRANSITIONS_IN);
+        transitionsInput.setDisplayName(TRANSITIONS_IN_DISP);
+
+        maxUtilityActionInput = createRecordOutputPort(this, MAX_UTIL_ACTION_IN);
+        maxUtilityActionInput.setDisplayName(MAX_UTIL_ACTION_IN_DISP);
+    }
+
+    @Override
+    protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
+        RecordToken transitionsRecord = (RecordToken) transitionsInput.get(0);
+        RecordToken maxUtilityActionRecord = (RecordToken) maxUtilityActionInput.get(0);
+
+        return (label, args) -> {
+            List<ActionGoalTransition> transitions = readTransitions(transitionsRecord, maxUtilityActionRecord, label);
+            FuzzyWeightToken affordances = FUZZY_WEIGHT.convert(args.get(0));
+
+            ValenceResult valenceResult = VALENCE_FUNCTION
+                    .calculate(affordances.getPositiveWeight(), affordances.getNegativeWeight(), transitions);
+
+            return new FuzzyWeightToken(valenceResult.getPositive(), valenceResult.getNegative());
+        };
+    }
+
+    private List<ActionGoalTransition> readTransitions(RecordToken transitionsRecord,
+        RecordToken maxUtilityActionRecord, String label) throws IllegalActionException {
+        String actionName = StringToken.convert(maxUtilityActionRecord.get(label)).stringValue();
+        ObjectToken[] transitionTokens = (ObjectToken[]) ((ArrayToken) transitionsRecord.get(actionName)).arrayValue();
+
+        return stream(transitionTokens)
+                .map(ObjectToken::getValue)
+                .map(obj -> (ActionGoalTransition) obj)
+                .collect(toList());
+    }
+
+    @Override
+    protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
+        return calculateAverage(outputs);
+    }
+}
