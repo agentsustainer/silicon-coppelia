@@ -132,21 +132,21 @@ public final class Encoding extends TypedCompositeActor {
         DomainEncoder ethicsEncoder = new DummyDomainEncoder(this, ETHICS_ENCODER);
         ethicsEncoder.getFeatureInput().link(featureRelation);
         connect(ethicsOutput, ethicsEncoder.getOutput());
-        connect(ethicsOutputTotal, ethicsEncoder.getOutputTotal());
+        connect(ethicsOutputTotal, ethicsEncoder.getOutputAggregate());
 
         DomainEncoder affordancesEncoder = new DummyDomainEncoder(this, AFFORDANCES_ENCODER);
         affordancesEncoder.getFeatureInput().link(featureRelation);
         connect(affordancesOutput, affordancesEncoder.getOutput());
-        connect(affordancesOutputTotal, affordancesEncoder.getOutputTotal());
+        connect(affordancesOutputTotal, affordancesEncoder.getOutputAggregate());
 
         DomainEncoder aestheticsEncoder = new DummyDomainEncoder(this, AESTHETICS_ENCODER);
         aestheticsEncoder.getFeatureInput().link(featureRelation);
         connect(aestheticsOutput, aestheticsEncoder.getOutput());
-        connect(aestheticsOutputTotal, aestheticsEncoder.getOutputTotal());
+        connect(aestheticsOutputTotal, aestheticsEncoder.getOutputAggregate());
 
         DomainEncoder epistemicsEncoder = new DummyDomainEncoder(this, EPISTEMICS_ENCODER);
         epistemicsEncoder.getFeatureInput().link(featureRelation);
         connect(epistemicsOutput, epistemicsEncoder.getOutput());
-        connect(epistemicsOutputTotal, epistemicsEncoder.getOutputTotal());
+        connect(epistemicsOutputTotal, epistemicsEncoder.getOutputAggregate());
     }
 }

@@ -217,11 +217,11 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         return inputs.get(index);
     }
 
-    protected final TypedIOPort getOutput() {
+    public final TypedIOPort getOutput() {
         return output;
     }
 
-    protected final TypedIOPort getOutputAggregate() {
+    public final TypedIOPort getOutputAggregate() {
         return outputAggregate;
     }
 
