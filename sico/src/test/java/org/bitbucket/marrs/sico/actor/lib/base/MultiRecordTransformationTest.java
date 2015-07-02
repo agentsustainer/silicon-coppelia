@@ -171,7 +171,7 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
 
         @Override
         protected Transformation<Token, StringToken> getTransformation() throws IllegalActionException {
-            return args -> (StringToken) args.stream()
+            return (label, args) -> (StringToken) args.stream()
                     .filter(t -> !t.isNil())
                     .reduce(EMPTY_STRING, (t, u) -> append(t, u));
         }

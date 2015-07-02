@@ -186,7 +186,7 @@ public final class SimilarityDistance extends MultiRecordTransformation<FuzzyWei
         double[] dissimilarityWeights = readWeightData(dissimilarityWeightRecord);
         SimilarityDistanceFunction dissimilarityNorm = SimilarityDistanceFunction.forFeatureUnion(dissimilarityWeights);
 
-        return args -> {
+        return (label, args) -> {
                 FuzzyWeightToken ethics = FUZZY_WEIGHT.convert(args.get(DomainPort.ETHICS.ordinal()));
                 FuzzyWeightToken aesthetics = FUZZY_WEIGHT.convert(args.get(DomainPort.AESTHETICS.ordinal()));
                 FuzzyWeightToken affordances = FUZZY_WEIGHT.convert(args.get(DomainPort.AFFORDANCES.ordinal()));

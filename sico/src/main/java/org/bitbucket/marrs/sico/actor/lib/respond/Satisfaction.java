@@ -78,7 +78,7 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
         DoubleToken weightToken = DoubleToken.convert(weight.get(0));
         SatisfactionFunction satisfaction = new SatisfactionFunction(weightToken.doubleValue());
 
-        return values -> {
+        return (label, values) -> {
             List<Double> args = values.stream()
                     .map(t -> t.isNil() ? 0.0 : ((DoubleToken) t).doubleValue())
                     .collect(toList());

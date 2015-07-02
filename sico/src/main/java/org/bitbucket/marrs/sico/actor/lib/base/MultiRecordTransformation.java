@@ -185,7 +185,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         Map<String, T> transformed = new HashMap<>();
         for (String label : labels) {
             List<Token> values = getCecked(inputRecords, label);
-            transformed.put(label, transformation.apply(values));
+            transformed.put(label, transformation.apply(label, values));
         }
 
         return transformed;
@@ -226,7 +226,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
     }
 
     protected interface Transformation<T, U> {
-        U apply(List<T> arguments) throws IllegalActionException;
+        U apply(String label, List<T> arguments) throws IllegalActionException;
     }
 }
 
