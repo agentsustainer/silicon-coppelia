@@ -9,6 +9,7 @@
             <doc>Silicon Coppélia Actors</doc>
             <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding"></entity>
             <entity name="DummyDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder"></entity>
+            <entity name="LookupDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder"></entity>
             <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer"></entity>
             <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal"></entity>
             <entity name="Similarity" class="org.bitbucket.marrs.sico.actor.lib.compare.Similarity"></entity>

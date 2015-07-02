@@ -94,7 +94,7 @@ public final class Encoding extends TypedCompositeActor {
     public TypedIOPort epistemicsOutput;
 
     /**
-     * Output for the epistemics aestheticsvalue over all features. The output is
+     * Output for the epistemics value over all features. The output is
      * of {@link FuzzyWeightType}. The indicative/counter-indicative value of an
      * output value is associated with the attribute realistic/unrealistic.
      */
@@ -129,22 +129,22 @@ public final class Encoding extends TypedCompositeActor {
         epistemicsOutputTotal = createTypedOutputPort(this, DomainPort.EPISTEMICS.outputNameTotal, FUZZY_WEIGHT);
         epistemicsOutputTotal.setDisplayName(DomainPort.EPISTEMICS.outputDisplayNameTotal);
 
-        DomainEncoder ethicsEncoder = new DummyDomainEncoder(this, ETHICS_ENCODER);
+        DomainEncoder ethicsEncoder = new LookupDomainEncoder(this, ETHICS_ENCODER);
         ethicsEncoder.getFeatureInput().link(featureRelation);
         connect(ethicsOutput, ethicsEncoder.getOutput());
         connect(ethicsOutputTotal, ethicsEncoder.getOutputAggregate());
 
-        DomainEncoder affordancesEncoder = new DummyDomainEncoder(this, AFFORDANCES_ENCODER);
+        DomainEncoder affordancesEncoder = new LookupDomainEncoder(this, AFFORDANCES_ENCODER);
         affordancesEncoder.getFeatureInput().link(featureRelation);
         connect(affordancesOutput, affordancesEncoder.getOutput());
         connect(affordancesOutputTotal, affordancesEncoder.getOutputAggregate());
 
-        DomainEncoder aestheticsEncoder = new DummyDomainEncoder(this, AESTHETICS_ENCODER);
+        DomainEncoder aestheticsEncoder = new LookupDomainEncoder(this, AESTHETICS_ENCODER);
         aestheticsEncoder.getFeatureInput().link(featureRelation);
         connect(aestheticsOutput, aestheticsEncoder.getOutput());
         connect(aestheticsOutputTotal, aestheticsEncoder.getOutputAggregate());
 
-        DomainEncoder epistemicsEncoder = new DummyDomainEncoder(this, EPISTEMICS_ENCODER);
+        DomainEncoder epistemicsEncoder = new LookupDomainEncoder(this, EPISTEMICS_ENCODER);
         epistemicsEncoder.getFeatureInput().link(featureRelation);
         connect(epistemicsOutput, epistemicsEncoder.getOutput());
         connect(epistemicsOutputTotal, epistemicsEncoder.getOutputAggregate());

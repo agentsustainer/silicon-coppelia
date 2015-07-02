@@ -181,22 +181,6 @@
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <port name="Similarity" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[555.0, 110.0]">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
-        <port name="Similarity total" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[555.0, 240.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-            </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-        </port>
         <port name="ethicsInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 120.625]">
@@ -233,12 +217,28 @@
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
+        <port name="Similarity" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[555.0, 110.0]">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+        </port>
+        <port name="Similarity total" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[555.0, 240.0]">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+        </port>
         <entity name="featureSink" class="ptolemy.actor.lib.Discard">
             <property name="_location" class="ptolemy.kernel.util.Location" value="[100.0, 180.0]">
             </property>
         </entity>
         <entity name="Features self" class="ptolemy.actor.lib.Expression">
-            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;1110_Weakness&quot; = 0.5, &quot;0100_Money&quot; = 0.5}">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;Weakness&quot; = 0.5, &quot;Money&quot; = 0.5}">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 375.0]">
             </property>
@@ -269,12 +269,14 @@
             </property>
         </entity>
         <entity name="Encoder Self" class="ptolemy.actor.TypedCompositeActor">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 280.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 275.0]">
             </property>
             <port name="featureInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Features"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 200.0}">
                 </property>
             </port>
             <port name="ethicsOutput" class="ptolemy.actor.TypedIOPort">
@@ -282,11 +284,15 @@
                 <display name="Ethics"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 0.0]">
+                </property>
             </port>
             <port name="ethicsOutputTotal" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <display name="Ethics total"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 60.0]">
                 </property>
             </port>
             <port name="affordancesOutput" class="ptolemy.actor.TypedIOPort">
@@ -294,11 +300,15 @@
                 <display name="Affordances"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 110.0]">
+                </property>
             </port>
             <port name="affordancesOutputTotal" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <display name="Affordances total"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 170.0]">
                 </property>
             </port>
             <port name="aestheticsOutput" class="ptolemy.actor.TypedIOPort">
@@ -306,11 +316,15 @@
                 <display name="Aesthetics"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 215.0]">
+                </property>
             </port>
             <port name="aestheticsOutputTotal" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <display name="Aesthetics total"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 285.0]">
                 </property>
             </port>
             <port name="epistemicsOutput" class="ptolemy.actor.TypedIOPort">
@@ -318,13 +332,45 @@
                 <display name="Epistemics"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 355.0]">
+                </property>
             </port>
             <port name="epistemicsOutputTotal" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <display name="Epistemics total"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[580.0, 415.0]">
+                </property>
             </port>
+            <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 10.0]">
+                </property>
+            </entity>
+            <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 120.0]">
+                </property>
+            </entity>
+            <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 275.0]">
+                </property>
+            </entity>
+            <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 405.0]">
+                </property>
+            </entity>
+            <relation name="featureRelation" class="ptolemy.actor.TypedIORelation">
+                <vertex name="vertex" value="[70.0, 200.0]">
+                </vertex>
+            </relation>
         </entity>
         <entity name="Similarity Distance" class="org.bitbucket.marrs.sico.actor.lib.compare.SimilarityDistance">
             <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 180.0]">
@@ -574,7 +620,7 @@
     <entity name="Feature Source" class="ptolemy.actor.TypedCompositeActor">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 255.0]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 0, 1000, 768}, maximized=true}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 23, 1436, 877}, maximized=true}">
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[783, 665]">
         </property>
@@ -598,12 +644,12 @@
         <entity name="Feature Assembler" class="ptolemy.actor.lib.RecordAssembler">
             <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 85.0]">
             </property>
-            <port name="1110_Weakness" class="ptolemy.actor.TypedIOPort">
+            <port name="Weakness" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
             </port>
-            <port name="0100_Money" class="ptolemy.actor.TypedIOPort">
+            <port name="Money" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
@@ -641,8 +687,8 @@
         </relation>
         <link port="Features" relation="relation3"/>
         <link port="Feature Assembler.output" relation="relation3"/>
-        <link port="Feature Assembler.1110_Weakness" relation="relation"/>
-        <link port="Feature Assembler.0100_Money" relation="relation2"/>
+        <link port="Feature Assembler.Weakness" relation="relation"/>
+        <link port="Feature Assembler.Money" relation="relation2"/>
         <link port="One.output" relation="relation"/>
         <link port="Two.output" relation="relation2"/>
     </entity>
@@ -668,7 +714,7 @@
     <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding">
         <property name="_location" class="ptolemy.kernel.util.Location" value="{215.0, 255.0}">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={50, 77, 923, 613}, maximized=false}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={111, 390, 934, 634}, maximized=false}">
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
         </property>
@@ -756,19 +802,27 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[525.0, 235.0]">
             </property>
         </port>
-        <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
+        <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+            </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 440.0]">
             </property>
         </entity>
-        <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
+        <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+            </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[320.0, 315.0]">
             </property>
         </entity>
-        <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
+        <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+            </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[270.0, 65.0]">
             </property>
         </entity>
-        <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder">
+        <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+            </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[320.0, 205.0]">
             </property>
         </entity>
@@ -924,13 +978,13 @@
     <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecisionContainer">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[831.3135070800781, 370.0595245361328]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 923, 613}, maximized=false}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 934, 634}, maximized=false}">
         </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 524]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 206.703125}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 218.703125}">
         </property>
         <port name="useIntentionsInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -998,7 +1052,7 @@
             </port>
         </entity>
         <entity name="Feature actions" class="ptolemy.actor.lib.Expression">
-            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;1110_Weakness&quot; = &quot;Avoid&quot;, &quot;0100_Money&quot; = &quot;Approach&quot;}">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;Weakness&quot; = &quot;Avoid&quot;, &quot;Money&quot; = &quot;Approach&quot;}">
             </property>
             <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
                 <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
@@ -1131,11 +1185,11 @@
     <link port="AppraisalContainer.Valence" relation="relation11"/>
     <link port="AppraisalContainer.Relevance" relation="relation6"/>
     <link port="Similarity.Features" relation="relation4"/>
-    <link port="Similarity.Similarity" relation="relation17"/>
     <link port="Similarity.ethicsInput" relation="relation16"/>
     <link port="Similarity.affordancesInput" relation="relation18"/>
     <link port="Similarity.aestheticsInput" relation="relation19"/>
     <link port="Similarity.epistemicsInput" relation="relation7"/>
+    <link port="Similarity.Similarity" relation="relation17"/>
     <link port="Engagement.Features" relation="relation2"/>
     <link port="Engagement.Aesthetics" relation="relation19"/>
     <link port="Engagement.Epistemics" relation="relation7"/>
