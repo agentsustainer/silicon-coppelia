@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import ptolemy.data.DoubleToken;
+import ptolemy.data.IntToken;
 import ptolemy.data.RecordToken;
 import ptolemy.data.Token;
 import ptolemy.kernel.util.IllegalActionException;
@@ -18,6 +19,20 @@ public abstract class RecordTokenConverter<T> {
 
     private RecordTokenConverter() {
         //prevent further subtyping
+    }
+
+    public static RecordTokenConverter<Integer> intMapConverter() {
+        return new RecordTokenConverter<Integer>() {
+            @Override
+            protected Integer convertToken(Token token) throws IllegalActionException {
+                return IntToken.convert(token).intValue();
+            }
+
+            @Override
+            protected Token convertValue(Integer value) {
+                return new IntToken(value);
+            }
+        };
     }
 
     public static RecordTokenConverter<Double> doubleMapConverter() {
