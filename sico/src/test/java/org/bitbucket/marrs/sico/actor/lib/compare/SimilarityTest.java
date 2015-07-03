@@ -5,6 +5,7 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.test.ActorBaseTest;
 import org.bitbucket.marrs.sico.actor.lib.test.PortListener;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import ptolemy.data.RecordToken;
@@ -14,6 +15,7 @@ import ptolemy.kernel.util.KernelException;
 public class SimilarityTest extends ActorBaseTest {
 
     @Test
+    @Ignore
     public void test() throws KernelException {
         Similarity similarity = new Similarity(getContainer(), "testSimilarity");
 
