@@ -1,8 +1,10 @@
 package org.bitbucket.marrs.sico.actor.lib.encode;
 
 import static com.google.common.base.Preconditions.checkArgument;
+import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
-import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
+import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 
 import java.io.File;
 import java.io.IOException;
@@ -10,10 +12,10 @@ import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.stream.Collectors;
 
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
+import ptolemy.data.DoubleToken;
 import ptolemy.data.Token;
 import ptolemy.data.expr.Parameter;
 import ptolemy.kernel.CompositeEntity;
@@ -32,14 +34,13 @@ public final class LookupDomainEncoder extends DomainEncoder {
 
     private static final String LOOKUP_FILE = "lookupFile";
 
-    private Map<String, FuzzyWeightToken> lookupMap;
+    private Map<String, Double[]> lookupMap;
 
-    public Parameter parameter;
+    public Parameter fileNameParmeter;
 
     public LookupDomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
-        parameter = new Parameter(this, LOOKUP_FILE);
-        parameter.setStringMode(true);
+        fileNameParmeter = createStringParameter(this, LOOKUP_FILE);
     }
 
     @Override
@@ -49,41 +50,44 @@ public final class LookupDomainEncoder extends DomainEncoder {
             return;
         }
 
-        String fileParameter = parameter.getValueAsString();
-        if (fileParameter == null || fileParameter.isEmpty()) {
-            throw new IllegalActionException(this, "Parameter " + LOOKUP_FILE + " for the lookup file name is not set.");
-        }
-
-        File fileLocation = new File(fileParameter);
+        File lookupDataFile = new File(stringValue(fileNameParmeter));
 
         String lookupJSON;
         try {
-            lookupJSON = Files.toString(fileLocation, Charsets.UTF_8);
+            lookupJSON = Files.toString(lookupDataFile, Charsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalActionException(this, e, "Could not read file \"" + fileParameter + "\". Please specify a file containing JSON lookup data.");
+            throw new IllegalActionException(this, e, "Could not read file \"" + stringValue(fileNameParmeter) + "\". Please specify a file containing JSON lookup data.");
         }
 
         Map<String, Double[]> rawLookupMap = GSON.fromJson(lookupJSON, STRING_MAP);
         lookupMap = rawLookupMap.entrySet().stream()
-                .collect(Collectors.toMap(Entry::getKey, this::createFuzzyWeightFromValue));
+                .collect(toMap(Entry::getKey, this::createFuzzyWeightFromValue));
     }
 
-    private FuzzyWeightToken createFuzzyWeightFromValue(Map.Entry<String, Double[]> rawEntry) {
+    private Double[] createFuzzyWeightFromValue(Map.Entry<String, Double[]> rawEntry) {
         Double[] values = rawEntry.getValue();
         checkArgument(values.length == 2, "Invalid JSON: values must be arrays of two values");
 
-        try {
-            return new FuzzyWeightToken(values[0], values[1]);
-        } catch (IllegalActionException e) {
-            throw new RuntimeException("Failed parsing input file", e);
-        }
+        Double positive = values[0];
+        Double negative = values[1];
+
+        checkArgument(0.0 <= positive && positive <= 1.0, "Failed parsing input file: Domain values must be between 0.0 and 1.0, was %s", positive);
+        checkArgument(0.0 <= negative && negative <= 1.0, "Failed parsing input file: Domain values must be between 0.0 and 1.0, was %s", negative);
+
+        return values;
     }
 
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
         return (label, args) -> {
-            return lookupMap.keySet().contains(label) ?
-                    FUZZY_WEIGHT.convert(lookupMap.get(label)) : FuzzyWeightToken.NIL;
+            if (!lookupMap.containsKey(label)) {
+                return FuzzyWeightToken.NIL;
+            }
+
+            Double[] values = lookupMap.get(label);
+            double featureWeight = DoubleToken.convert(args.get(0)).doubleValue();
+
+            return new FuzzyWeightToken(featureWeight * values[0], featureWeight * values[1]);
         };
     }
 
