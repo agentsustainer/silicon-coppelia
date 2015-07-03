@@ -6,6 +6,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -58,7 +59,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      */
     public final TypedIOPort outputAggregate;
 
-    private final Type valueType;
+    private final List<Type> valueTypes;
     private final Type outputAggregateType;
 
     /**
@@ -73,6 +74,14 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      */
     public MultiRecordTransformation(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         this(container, name, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
+    }
+
+    public MultiRecordTransformation(CompositeEntity container,
+            String name,
+            List<String> inputNames,
+            Type aggregateOutputType,
+            Type valueType) throws IllegalActionException, NameDuplicationException {
+        this(container, name, inputNames, aggregateOutputType, Collections.nCopies(inputNames.size(), valueType));
     }
 
     /**
@@ -96,7 +105,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
             String name,
             List<String> inputNames,
             Type aggregateOutputType,
-            Type valueType) throws IllegalActionException, NameDuplicationException {
+            List<Type> valueTypes) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
         for (String inputName : inputNames) {
@@ -106,7 +115,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         this.output = createRecordOutputPort(this, OUT_DEFAULT);
         this.outputAggregate = createTypedOutputPort(this, AGGREGATE_OUT_DEFAULT, aggregateOutputType);
         this.outputAggregateType = aggregateOutputType;
-        this.valueType = valueType;
+        this.valueTypes = valueTypes;
     }
 
     /**
@@ -203,8 +212,8 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
             Token inputValue = recordToken.get(label);
             if (inputValue == null) {
                 values.add(Token.NIL);
-            } else if (valueType.isCompatible(inputValue.getType())) {
-                values.add(valueType.convert(inputValue));
+            } else if (valueTypes.get(i).isCompatible(inputValue.getType())) {
+                values.add(valueTypes.get(i).convert(inputValue));
             } else {
                 throw new TypedIOPort.RunTimeTypeCheckException(inputs.get(i), inputValue);
             }
