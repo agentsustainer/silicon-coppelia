@@ -62,7 +62,7 @@
         <property name="_renderFirst" class="ptolemy.kernel.util.SingletonAttribute">
         </property>
     </property>
-    <entity name="AppraisalContainer" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalContainer">
+    <entity name="Appraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.Appraisal">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[440.0, 65.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={66, 82, 923, 613}, maximized=false}">
@@ -975,7 +975,7 @@
             </port>
         </entity>
     </entity>
-    <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecisionContainer">
+    <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[831.3135070800781, 370.0595245361328]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 934, 634}, maximized=false}">
@@ -1025,7 +1025,7 @@
                 </property>
             </port>
         </entity>
-        <entity name="Decision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
+        <entity name="Decision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision">
             <property name="_location" class="ptolemy.kernel.util.Location" value="[310.0, 60.0]">
             </property>
         </entity>
@@ -1179,11 +1179,11 @@
         <vertex name="vertex1" value="[385.0, 360.0]">
         </vertex>
     </relation>
-    <link port="AppraisalContainer.Features" relation="relation4"/>
-    <link port="AppraisalContainer.Ethics" relation="relation8"/>
-    <link port="AppraisalContainer.Affordances" relation="relation3"/>
-    <link port="AppraisalContainer.Valence" relation="relation11"/>
-    <link port="AppraisalContainer.Relevance" relation="relation6"/>
+    <link port="Appraisal.Features" relation="relation4"/>
+    <link port="Appraisal.Ethics" relation="relation8"/>
+    <link port="Appraisal.Affordances" relation="relation3"/>
+    <link port="Appraisal.Valence" relation="relation11"/>
+    <link port="Appraisal.Relevance" relation="relation6"/>
     <link port="Similarity.Features" relation="relation4"/>
     <link port="Similarity.ethicsInput" relation="relation16"/>
     <link port="Similarity.affordancesInput" relation="relation18"/>

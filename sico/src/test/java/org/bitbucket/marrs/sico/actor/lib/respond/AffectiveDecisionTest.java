@@ -10,11 +10,11 @@ import ptolemy.data.StringToken;
 import ptolemy.data.Token;
 import ptolemy.kernel.util.KernelException;
 
-public final class AffectiveDecisionContainerTest extends ActorBaseTest {
+public final class AffectiveDecisionTest extends ActorBaseTest {
 
     @Test
     public void actorExecutes() throws KernelException {
-        AffectiveDecisionContainer decisionContainer = new AffectiveDecisionContainer(getContainer(), "testADContainer");
+        AffectiveDecision decisionContainer = new AffectiveDecision(getContainer(), "testADContainer");
 
         feedConstantInput(decisionContainer, decisionContainer.useIntentionsInput, "{ \"feature\" = 1.0 }");
         feedConstantInput(decisionContainer, decisionContainer.tradeoffInput, "{ \"feature\" = 1.0 }");

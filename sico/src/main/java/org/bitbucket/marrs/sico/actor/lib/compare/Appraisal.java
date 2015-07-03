@@ -2,90 +2,89 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
-import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
-
-import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-
-import ptolemy.actor.NoTokenException;
-import ptolemy.actor.TypedAtomicActor;
+import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
-import ptolemy.data.RecordToken;
+import ptolemy.actor.TypedIORelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-abstract class Appraisal extends TypedAtomicActor {
+public final class Appraisal extends TypedCompositeActor {
 
-    private static final String FEATURES_INPUT = "Features";
-    private static final String ETHICS_INPUT = "Ethics";
-    private static final String AFFORDANCES_INPUT = "Affordances";
-    private static final String OUT_TOTAL = "Output total";
-    private static final String OUT = "Output";
+    private static final String FEATURES_IN = "Features";
+    private static final String ETHICS_IN = "Ethics";
+    private static final String AFFORDANCES_IN = "Affordances";
 
-    private final TypedIOPort featuresInput;
-    private final TypedIOPort ethicsInput;
-    private final TypedIOPort affordancesInput;
+    private static final String VALENCE_OUT_TOTAL = "Valence total";
+    private static final String VALENCE_OUT = "Valence";
+    private static final String RELEVANCE_OUT = "Relevance";
+    private static final String RELEVANCE_OUT_TOTAL = "Relevance total";
 
-    private final TypedIOPort output;
-    private final TypedIOPort outputTotal;
+    private static final String RELEVANCE_ACTOR = "Relevance";
+    private static final String VALENCE_ACTOR = "Valence";
 
-    Appraisal(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
+    private static final String FEATURES_IN_CONNECTION = "Features input connection";
+    private static final String ETHICS_IN_CONNECTION = "Ethics input connection";
+    private static final String AFFORDANCES_IN_CONNECTION = "Affordances input connection";
+    private static final String VALENCE_OUT_CONNECTION = "Valence connection";
+    private static final String VALENCE_OUT_TOTAL_CONNECTION = "Total valence connection";
+    private static final String RELEVANCE_OUT_CONNECTION = "Relevance connection";
+    private static final String RELEVANCE_OUT_TOTAL_CONNECTION = "Total relevance connection";
+
+    public Appraisal(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
-
-        featuresInput = createRecordInputPort(this, FEATURES_INPUT);
-        ethicsInput = createRecordInputPort(this, ETHICS_INPUT);
-        affordancesInput = createRecordInputPort(this, AFFORDANCES_INPUT);
-
-        output = createRecordOutputPort(this, OUT);
-        outputTotal = createTypedOutputPort(this, OUT_TOTAL, FUZZY_WEIGHT);
+        init();
     }
 
-    public TypedIOPort getFeaturesInput() {
-        return featuresInput;
+    private void init() throws IllegalActionException, NameDuplicationException {
+        TypedIOPort featuresInput = createRecordInputPort(this, FEATURES_IN);
+        TypedIOPort ethicsInput = createRecordInputPort(this, ETHICS_IN);
+        TypedIOPort affordancesInput = createRecordInputPort(this, AFFORDANCES_IN);
+
+        TypedIOPort valenceOutput = createRecordOutputPort(this, VALENCE_OUT);
+        TypedIOPort valenceOutputTotal = createRecordOutputPort(this, VALENCE_OUT_TOTAL);
+
+        TypedIOPort relevanceOutput = createRecordOutputPort(this, RELEVANCE_OUT);
+        TypedIOPort relevanceOutputTotal = createRecordOutputPort(this, RELEVANCE_OUT_TOTAL);
+
+        DummyAppraisal relevance = new DummyAppraisal(this, RELEVANCE_ACTOR);
+        DummyAppraisal valence = new DummyAppraisal(this, VALENCE_ACTOR);
+
+        TypedIORelation featuresInputConn = new TypedIORelation(this, FEATURES_IN_CONNECTION);
+        TypedIORelation ethicsInputConn = new TypedIORelation(this, ETHICS_IN_CONNECTION);
+        TypedIORelation affordancesInputConn = new TypedIORelation(this, AFFORDANCES_IN_CONNECTION);
+
+        TypedIORelation valenceConn = new TypedIORelation(this, VALENCE_OUT_CONNECTION);
+        TypedIORelation totalValenceConn = new TypedIORelation(this, VALENCE_OUT_TOTAL_CONNECTION);
+
+        TypedIORelation relevanceConn = new TypedIORelation(this, RELEVANCE_OUT_CONNECTION);
+        TypedIORelation totalRelevanceConn = new TypedIORelation(this, RELEVANCE_OUT_TOTAL_CONNECTION);
+
+        featuresInput.link(featuresInputConn);
+        ethicsInput.link(ethicsInputConn);
+        affordancesInput.link(affordancesInputConn);
+        connectInputs(relevance, featuresInputConn, ethicsInputConn, affordancesInputConn);
+        connectInputs(valence, featuresInputConn, ethicsInputConn, affordancesInputConn);
+
+        valence.getOutput().link(valenceConn);
+        valenceOutput.link(valenceConn);
+
+        valence.getOutputTotal().link(totalValenceConn);
+        valenceOutputTotal.link(totalValenceConn);
+
+        relevance.getOutput().link(relevanceConn);
+        relevanceOutput.link(relevanceConn);
+
+        relevance.getOutputTotal().link(totalRelevanceConn);
+        relevanceOutputTotal.link(totalRelevanceConn);
     }
 
-    public TypedIOPort getEthicsInput() {
-        return ethicsInput;
-    }
-
-    public TypedIOPort getAffordancesInput() {
-        return affordancesInput;
-    }
-
-    public TypedIOPort getOutput() {
-        return output;
-    }
-
-    public TypedIOPort getOutputTotal() {
-        return outputTotal;
-    }
-
-    protected final void setPortNameAppraisal(String name) throws IllegalActionException, NameDuplicationException {
-        output.setName(name);
-    }
-
-    protected final void setPortNameTotal(String name) throws IllegalActionException, NameDuplicationException {
-        outputTotal.setName(name);
-    }
-
-    protected final RecordToken readFeaturesInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) featuresInput.get(0);
-    }
-
-    protected final RecordToken readEthicsInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) ethicsInput.get(0);
-    }
-
-    protected final RecordToken readAffordancesInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) affordancesInput.get(0);
-    }
-
-    protected final void sendAppraisal(RecordToken outputToken) throws IllegalActionException {
-        output.send(0, outputToken);
-    }
-
-    protected final void sendTotal(FuzzyWeightToken outputTotalToken) throws IllegalActionException {
-        outputTotal.send(0, outputTotalToken);
+    private void connectInputs(AppraisalBase appraisalActor,
+            TypedIORelation featuresInputConn,
+            TypedIORelation ethicsInputConn,
+            TypedIORelation affordancesInputConn) throws IllegalActionException {
+        appraisalActor.getFeaturesInput().link(featuresInputConn);
+        appraisalActor.getEthicsInput().link(ethicsInputConn);
+        appraisalActor.getAffordancesInput().link(affordancesInputConn);
     }
 }

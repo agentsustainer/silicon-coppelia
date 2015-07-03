@@ -6,7 +6,7 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-public final class DummyAppraisal extends Appraisal {
+public final class DummyAppraisal extends AppraisalBase {
 
     private static final String OUT = "Dummy";
     private static final String OUT_TOTAL = "Dummy total";
