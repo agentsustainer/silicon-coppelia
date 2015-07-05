@@ -26,8 +26,10 @@ public final class ValenceFunction {
 
         double featureStrenght = max(aidWeight, obstacleWeight);
 
-        double positiveWeight = min(featureStrenght, totalTransitionWeight.get(1).get());
-        double negativeWeight = min(featureStrenght, totalTransitionWeight.get(-1).get());
+        double positiveWeight = totalTransitionWeight.containsKey(1) ?
+                min(featureStrenght, totalTransitionWeight.get(1).get()) : 0.0;
+        double negativeWeight = totalTransitionWeight.containsKey(-1) ?
+                min(featureStrenght, totalTransitionWeight.get(-1).get()) : 0.0;
 
         return new ValenceResult(positiveWeight, negativeWeight);
     }
