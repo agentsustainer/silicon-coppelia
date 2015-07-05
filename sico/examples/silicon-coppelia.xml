@@ -36,9 +36,9 @@
     </property>
     <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1202, 767]">
     </property>
-    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.7046490428441203">
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.8808113035551504">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{822.8111254851228, 519.8888163282832}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{676.0186046511628, 188.4242914244186}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -65,101 +65,253 @@
     <entity name="Appraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.Appraisal">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[440.0, 65.0]">
         </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={66, 82, 923, 613}, maximized=false}">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={66, 82, 934, 634}, maximized=false}">
         </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 500]">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 524]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 206.703125}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 218.703125}">
         </property>
-        <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
-            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Dummy implementations use affordances as relevance and valence.">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[55.0, 360.0]">
-            </property>
-        </property>
-        <port name="Features" class="ptolemy.actor.TypedIOPort">
+        <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[10.0, 120.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            <display name="Features"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 200.0}">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <port name="Ethics" class="ptolemy.actor.TypedIOPort">
+        <port name="ethicsInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[10.0, 180.0]">
+            <display name="Ethics"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 240.0}">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
         </port>
-        <port name="Affordances" class="ptolemy.actor.TypedIOPort">
+        <port name="affordancesInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[10.0, 235.0]">
+            <display name="Affordances"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 280.0}">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
             </property>
         </port>
-        <port name="Valence" class="ptolemy.actor.TypedIOPort">
+        <port name="valenceOutput" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[455.0, 215.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            <display name="Valence"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <port name="Valence total" class="ptolemy.actor.TypedIOPort">
+        <port name="valenceOutputTotal" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[455.0, 305.0]">
+            <display name="Valence total"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 240.0}">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
-            </property>
         </port>
-        <port name="Relevance" class="ptolemy.actor.TypedIOPort">
+        <port name="relevanceOutput" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[455.0, 30.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            <display name="Relevance"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 280.0}">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <port name="Relevance total" class="ptolemy.actor.TypedIOPort">
+        <port name="relevanceOutputTotal" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[455.0, 125.0]">
+            <display name="Relevance total"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 320.0}">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
-            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
+        </port>
+        <port name="maxUtilityActionsOutput" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <display name="Actions"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 360.0}">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <entity name="Relevance" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[275.0, 80.0]">
+        <entity name="connector" class="ptolemy.actor.TypedCompositeActor">
+            <display name="Connector"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[85.0, 200.0]">
             </property>
+            <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+            </port>
+            <port name="featureToActionOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="actionToGoalOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="goalOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="relevanceRowMappingOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
+            <port name="relevanceWeightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+            </port>
         </entity>
-        <entity name="Valence" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[285.0, 260.0]">
+        <entity name="utility" class="org.bitbucket.marrs.sico.actor.lib.compare.Utility">
+            <display name="Utility"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 200.0]">
             </property>
+            <port name="featureToActionInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Feature - Actions"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Actions"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionToGoalInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Action - Goals"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="goalInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Goals"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="transitionsOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Transitions"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="maxUtilityActionOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Max Utility Actions"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionTendenciesOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Action Tendencies"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
         </entity>
-        <relation name="Features input connection" class="ptolemy.actor.TypedIORelation">
-            <vertex name="vertex" value="{195.0, 120.0}">
-            </vertex>
-        </relation>
-        <relation name="Ethics input connection" class="ptolemy.actor.TypedIORelation">
-            <vertex name="vertex" value="[110.0, 180.0]">
-            </vertex>
-        </relation>
-        <relation name="Affordances input connection" class="ptolemy.actor.TypedIORelation">
-            <vertex name="vertex" value="[75.0, 235.0]">
+        <entity name="relevance" class="org.bitbucket.marrs.sico.actor.lib.compare.Relevance">
+            <display name="Relevance"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[420.0, 20.0]">
+            </property>
+            <port name="ethicsInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Ethics"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionTendenciesInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Action Tendencies"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="output" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="outputAggregate" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="weightMatrixInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Weight Matrix"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="rowMappingInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Row Mapping"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+        </entity>
+        <entity name="valence" class="org.bitbucket.marrs.sico.actor.lib.compare.Valence">
+            <display name="Valence"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[420.0, 360.0]">
+            </property>
+            <port name="affordancesInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Affordances"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="output" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="outputAggregate" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="transitionsInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Transitions"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="maxUtilityActionInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Max Utility Actions"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+        </entity>
+        <relation name="_R6" class="ptolemy.actor.TypedIORelation">
+            <vertex name="vertex" value="[370.0, 200.0]">
             </vertex>
         </relation>
     </entity>
@@ -976,7 +1128,7 @@
         </entity>
     </entity>
     <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[831.3135070800781, 370.0595245361328]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[830.0, 370.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={48, 78, 934, 634}, maximized=false}">
         </property>
@@ -993,7 +1145,7 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[5.0, 0.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[23.5, 90.0]">
             </property>
         </port>
         <port name="tradeoffInput" class="ptolemy.actor.TypedIOPort">
@@ -1003,7 +1155,17 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[5.0, 70.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 195.0]">
+            </property>
+        </port>
+        <port name="actionsInput" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <display name="Actions"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 5.0]">
             </property>
         </port>
         <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
@@ -1013,11 +1175,11 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[530.0, 60.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[548.5, 140.0]">
             </property>
         </port>
         <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[145.0, 60.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[163.5, 150.0]">
             </property>
             <port name="weight" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -1026,8 +1188,28 @@
             </port>
         </entity>
         <entity name="Decision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[310.0, 60.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[328.5, 140.0]">
             </property>
+            <port name="satisfactionInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Satisfaction"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionInput" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <display name="Feature actions"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <display name="Action"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
         </entity>
         <entity name="Weight" class="ptolemy.actor.lib.Const">
             <doc>Create a constant sequence.</doc>
@@ -1037,7 +1219,7 @@
                 <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
                 </property>
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[110.0, 150.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[128.5, 240.0]">
             </property>
             <port name="output" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
@@ -1051,33 +1233,10 @@
                 </property>
             </port>
         </entity>
-        <entity name="Feature actions" class="ptolemy.actor.lib.Expression">
-            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{&quot;Weakness&quot; = &quot;Avoid&quot;, &quot;Money&quot; = &quot;Approach&quot;}">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[440.0, 150.0]">
-            </property>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
-        </entity>
         <relation name="relation" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
         <link port="Satisfaction.weight" relation="relation"/>
-        <link port="Decision.actionInput" relation="relation2"/>
         <link port="Weight.output" relation="relation"/>
-        <link port="Feature actions.output" relation="relation2"/>
     </entity>
     <relation name="relation8" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
@@ -1088,7 +1247,7 @@
     <relation name="relation6" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[630.0, 75.0]">
+        <vertex name="vertex1" value="[630.0, 65.0]">
         </vertex>
     </relation>
     <relation name="relation17" class="ptolemy.actor.TypedIORelation">
@@ -1146,7 +1305,7 @@
     <relation name="relation15" class="ptolemy.actor.TypedIORelation">
         <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
         </property>
-        <vertex name="vertex1" value="[735.0, 75.0]">
+        <vertex name="vertex1" value="[735.0, 65.0]">
         </vertex>
     </relation>
     <relation name="relation13" class="ptolemy.actor.TypedIORelation">
@@ -1179,11 +1338,14 @@
         <vertex name="vertex1" value="[385.0, 360.0]">
         </vertex>
     </relation>
-    <link port="Appraisal.Features" relation="relation4"/>
-    <link port="Appraisal.Ethics" relation="relation8"/>
-    <link port="Appraisal.Affordances" relation="relation3"/>
-    <link port="Appraisal.Valence" relation="relation11"/>
-    <link port="Appraisal.Relevance" relation="relation6"/>
+    <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <link port="Appraisal.featuresInput" relation="relation4"/>
+    <link port="Appraisal.ethicsInput" relation="relation8"/>
+    <link port="Appraisal.affordancesInput" relation="relation3"/>
+    <link port="Appraisal.valenceOutput" relation="relation11"/>
+    <link port="Appraisal.relevanceOutput" relation="relation6"/>
+    <link port="Appraisal.maxUtilityActionsOutput" relation="relation5"/>
     <link port="Similarity.Features" relation="relation4"/>
     <link port="Similarity.ethicsInput" relation="relation16"/>
     <link port="Similarity.affordancesInput" relation="relation18"/>
@@ -1214,6 +1376,7 @@
     <link port="UseIntentions.Use Intentions" relation="relation9"/>
     <link port="AffectiveDecision.useIntentionsInput" relation="relation9"/>
     <link port="AffectiveDecision.tradeoffInput" relation="relation10"/>
+    <link port="AffectiveDecision.actionsInput" relation="relation5"/>
     <link port="AffectiveDecision.actionOutput" relation="relation"/>
     <link relation1="relation8" relation2="relation16"/>
     <link relation1="relation6" relation2="relation15"/>

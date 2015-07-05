@@ -4,32 +4,42 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
-import ptolemy.actor.TypedIORelation;
+import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 public final class Appraisal extends TypedCompositeActor {
 
-    private static final String FEATURES_IN = "Features";
-    private static final String ETHICS_IN = "Ethics";
-    private static final String AFFORDANCES_IN = "Affordances";
+    private static final String FEATURES_IN = "featuresInput";
+    private static final String FEATURES_IN_DISP = "Features";
 
-    private static final String VALENCE_OUT_TOTAL = "Valence total";
-    private static final String VALENCE_OUT = "Valence";
-    private static final String RELEVANCE_OUT = "Relevance";
-    private static final String RELEVANCE_OUT_TOTAL = "Relevance total";
+    private static final String ETHICS_IN = "ethicsInput";
+    private static final String ETHICS_IN_DISP = "Ethics";
+    private static final String AFFORDANCES_IN = "affordancesInput";
+    private static final String AFFORDANCES_IN_DISP = "Affordances";
 
-    private static final String RELEVANCE_ACTOR = "Relevance";
-    private static final String VALENCE_ACTOR = "Valence";
+    private static final String VALENCE_OUT_TOTAL = "valenceOutputTotal";
+    private static final String VALENCE_OUT_TOTAL_DISP = "Valence total";
+    private static final String VALENCE_OUT = "valenceOutput";
+    private static final String VALENCE_OUT_DISP = "Valence";
 
-    private static final String FEATURES_IN_CONNECTION = "Features input connection";
-    private static final String ETHICS_IN_CONNECTION = "Ethics input connection";
-    private static final String AFFORDANCES_IN_CONNECTION = "Affordances input connection";
-    private static final String VALENCE_OUT_CONNECTION = "Valence connection";
-    private static final String VALENCE_OUT_TOTAL_CONNECTION = "Total valence connection";
-    private static final String RELEVANCE_OUT_CONNECTION = "Relevance connection";
-    private static final String RELEVANCE_OUT_TOTAL_CONNECTION = "Total relevance connection";
+    private static final String RELEVANCE_OUT = "relevanceOutput";
+    private static final String RELEVANCE_OUT_DISP = "Relevance";
+    private static final String RELEVANCE_OUT_TOTAL = "relevanceOutputTotal";
+    private static final String RELEVANCE_OUT_TOTAL_DISP = "Relevance total";
+
+    private static final String MAX_UTILITY_ACTIONS_OUTPUT = "maxUtilityActionsOutput";
+    private static final String MAX_UTILITY_ACTIONS_OUTPUT_DISP = "Actions";
+
+    private static final String UTILITY_ACTOR = "utility";
+    private static final String UTILITY_ACTOR_DISP = "Utility";
+    private static final String RELEVANCE_ACTOR = "relevance";
+    private static final String RELEVANCE_ACTOR_DISP = "Relevance";
+    private static final String VALENCE_ACTOR = "valence";
+    private static final String VALENCE_ACTOR_DISP = "Valence";
+    private static final String CONNECTOR = "connector";
+    private static final String CONNECTOR_DISP = "Connector";
 
     public Appraisal(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
@@ -38,53 +48,56 @@ public final class Appraisal extends TypedCompositeActor {
 
     private void init() throws IllegalActionException, NameDuplicationException {
         TypedIOPort featuresInput = createRecordInputPort(this, FEATURES_IN);
+        featuresInput.setDisplayName(FEATURES_IN_DISP);
+
         TypedIOPort ethicsInput = createRecordInputPort(this, ETHICS_IN);
+        ethicsInput.setDisplayName(ETHICS_IN_DISP);
+
         TypedIOPort affordancesInput = createRecordInputPort(this, AFFORDANCES_IN);
+        affordancesInput.setDisplayName(AFFORDANCES_IN_DISP);
 
         TypedIOPort valenceOutput = createRecordOutputPort(this, VALENCE_OUT);
+        valenceOutput.setDisplayName(VALENCE_OUT_DISP);
         TypedIOPort valenceOutputTotal = createRecordOutputPort(this, VALENCE_OUT_TOTAL);
+        valenceOutputTotal.setDisplayName(VALENCE_OUT_TOTAL_DISP);
 
         TypedIOPort relevanceOutput = createRecordOutputPort(this, RELEVANCE_OUT);
+        relevanceOutput.setDisplayName(RELEVANCE_OUT_DISP);
         TypedIOPort relevanceOutputTotal = createRecordOutputPort(this, RELEVANCE_OUT_TOTAL);
+        relevanceOutputTotal.setDisplayName(RELEVANCE_OUT_TOTAL_DISP);
 
-        DummyAppraisal relevance = new DummyAppraisal(this, RELEVANCE_ACTOR);
-        DummyAppraisal valence = new DummyAppraisal(this, VALENCE_ACTOR);
+        TypedIOPort maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
+        maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
-        TypedIORelation featuresInputConn = new TypedIORelation(this, FEATURES_IN_CONNECTION);
-        TypedIORelation ethicsInputConn = new TypedIORelation(this, ETHICS_IN_CONNECTION);
-        TypedIORelation affordancesInputConn = new TypedIORelation(this, AFFORDANCES_IN_CONNECTION);
+        AppraisalDataConnector dataConnector = new AppraisalDataConnector(this, CONNECTOR);
+        dataConnector.setDisplayName(CONNECTOR_DISP);
 
-        TypedIORelation valenceConn = new TypedIORelation(this, VALENCE_OUT_CONNECTION);
-        TypedIORelation totalValenceConn = new TypedIORelation(this, VALENCE_OUT_TOTAL_CONNECTION);
+        Utility utility = new Utility(this, UTILITY_ACTOR);
+        utility.setDisplayName(UTILITY_ACTOR_DISP);
+        Relevance relevance = new Relevance(this, RELEVANCE_ACTOR);
+        relevance.setDisplayName(RELEVANCE_ACTOR_DISP);
+        Valence valence = new Valence(this, VALENCE_ACTOR);
+        valence.setDisplayName(VALENCE_ACTOR_DISP);
 
-        TypedIORelation relevanceConn = new TypedIORelation(this, RELEVANCE_OUT_CONNECTION);
-        TypedIORelation totalRelevanceConn = new TypedIORelation(this, RELEVANCE_OUT_TOTAL_CONNECTION);
+        connect(featuresInput, dataConnector.featureInput);
+        connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
+        connect(dataConnector.actionOutput, utility.actionInput);
+        connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
+        connect(dataConnector.goalOutput, utility.goalInput);
 
-        featuresInput.link(featuresInputConn);
-        ethicsInput.link(ethicsInputConn);
-        affordancesInput.link(affordancesInputConn);
-        connectInputs(relevance, featuresInputConn, ethicsInputConn, affordancesInputConn);
-        connectInputs(valence, featuresInputConn, ethicsInputConn, affordancesInputConn);
+        ComponentRelation maxUtilityActionConn = connect(utility.maxUtilityActionOutput, valence.maxUtilityActionInput);
+        connect(affordancesInput, valence.affordancesInput);
+        connect(utility.transitionsOutput, valence.transitionsInput);
+        connect(valence.output, valenceOutput);
+        connect(valence.outputAggregate, valenceOutputTotal);
 
-        valence.getOutput().link(valenceConn);
-        valenceOutput.link(valenceConn);
+        connect(ethicsInput, relevance.ethicsInput);
+        connect(utility.actionTendenciesOutput, relevance.actionTendenciesInput);
+        connect(dataConnector.relevanceRowMappingOutput, relevance.rowMappingInput);
+        connect(dataConnector.relevanceWeightMatrixOutput, relevance.weightMatrixInput);
+        connect(relevance.output, relevanceOutput);
+        connect(relevance.outputAggregate, relevanceOutputTotal);
 
-        valence.getOutputTotal().link(totalValenceConn);
-        valenceOutputTotal.link(totalValenceConn);
-
-        relevance.getOutput().link(relevanceConn);
-        relevanceOutput.link(relevanceConn);
-
-        relevance.getOutputTotal().link(totalRelevanceConn);
-        relevanceOutputTotal.link(totalRelevanceConn);
-    }
-
-    private void connectInputs(AppraisalBase appraisalActor,
-            TypedIORelation featuresInputConn,
-            TypedIORelation ethicsInputConn,
-            TypedIORelation affordancesInputConn) throws IllegalActionException {
-        appraisalActor.getFeaturesInput().link(featuresInputConn);
-        appraisalActor.getEthicsInput().link(ethicsInputConn);
-        appraisalActor.getAffordancesInput().link(affordancesInputConn);
+        maxUtilityActionsOutput.link(maxUtilityActionConn);
     }
 }

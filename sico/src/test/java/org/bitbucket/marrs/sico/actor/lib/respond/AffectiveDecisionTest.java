@@ -18,9 +18,9 @@ public final class AffectiveDecisionTest extends ActorBaseTest {
 
         feedConstantInput(decisionContainer, decisionContainer.useIntentionsInput, "{ \"feature\" = 1.0 }");
         feedConstantInput(decisionContainer, decisionContainer.tradeoffInput, "{ \"feature\" = 1.0 }");
+        feedConstantInput(decisionContainer, decisionContainer.actionsInput, "{ \"feature\" = \"test\" }");
 
         feedConstantInput(decisionContainer.satisfaction, decisionContainer.satisfaction.weight, "0.5");
-        feedConstantInput(decisionContainer.decision, decisionContainer.decision.actionInput, "{ \"feature\" = \"test\" }");
 
         PortListener<Token> output = terminateOutput(decisionContainer, decisionContainer.actionOutput);
 

@@ -15,6 +15,8 @@ public final class AffectiveDecision extends TypedCompositeActor {
     private static final String USE_INTENTIONS_IN_DISP = "Use intentions";
     private static final String TRADEOFF_IN = "tradeoffInput";
     private static final String TRADEOFF_IN_DISP = "Tradeoff";
+    private static final String ACTIONS_IN = "actionsInput";
+    private static final String ACTIONS_IN_DISP = "Actions";
 
     private static final String ACTION_OUT = "actionOutput";
     private static final String ACTION_OUT_DISP = "Action";
@@ -36,6 +38,12 @@ public final class AffectiveDecision extends TypedCompositeActor {
     public TypedIOPort tradeoffInput;
 
     /**
+     * Input port for the actions for a feature. The input is a record
+     * with string values.
+     */
+    public TypedIOPort actionsInput;
+
+    /**
      * Output port for selected action. The output is of type
      * {@link BaseType#STRING}.
      */
@@ -52,6 +60,8 @@ public final class AffectiveDecision extends TypedCompositeActor {
         useIntentionsInput.setDisplayName(USE_INTENTIONS_IN_DISP);
         tradeoffInput = createRecordInputPort(this, TRADEOFF_IN);
         tradeoffInput.setDisplayName(TRADEOFF_IN_DISP);
+        actionsInput = createRecordInputPort(this, ACTIONS_IN);
+        actionsInput.setDisplayName(ACTIONS_IN_DISP);
 
         actionOutput = createTypedOutputPort(this, ACTION_OUT, BaseType.STRING);
         actionOutput.setDisplayName(ACTION_OUT_DISP);
@@ -62,6 +72,7 @@ public final class AffectiveDecision extends TypedCompositeActor {
         connect(useIntentionsInput, satisfaction.useIntentions);
         connect(tradeoffInput, satisfaction.tradeoff);
 
+        connect(actionsInput, decision.actionInput);
         connect(satisfaction.output, decision.satisfactionInput);
 
         connect(actionOutput, decision.actionOutput);
