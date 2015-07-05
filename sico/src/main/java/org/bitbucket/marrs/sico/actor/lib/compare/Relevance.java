@@ -1,0 +1,92 @@
+package org.bitbucket.marrs.sico.actor.lib.compare;
+
+import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
+import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+
+import java.util.List;
+import java.util.Map;
+
+import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
+import org.bitbucket.marrs.sico.actor.lib.base.LinearModel;
+import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
+
+import ptolemy.actor.TypedIOPort;
+import ptolemy.data.DoubleToken;
+import ptolemy.data.RecordToken;
+import ptolemy.data.Token;
+import ptolemy.data.expr.Parameter;
+import ptolemy.data.type.BaseType;
+import ptolemy.data.type.Type;
+import ptolemy.kernel.CompositeEntity;
+import ptolemy.kernel.util.IllegalActionException;
+import ptolemy.kernel.util.NameDuplicationException;
+
+import com.google.common.collect.ImmutableList;
+
+public final class Relevance extends LinearModel {
+
+    public static final int MODEL_DIM = 7;
+
+    private static final RecordToken EMPTY_RECORD = new RecordToken();
+
+    private static final String ACTION_TENDENCIES_IN = "actionTendenciesInput";
+    private static final String ACTION_TENDENCIES_IN_DISP = "Action Tendencies";
+
+    private static final List<String> INPUTS = ImmutableList.of(DomainPort.ETHICS.inputName, ACTION_TENDENCIES_IN);
+    private static final List<Type> INPUT_TYPES = ImmutableList.of(FUZZY_WEIGHT, BaseType.RECORD);
+
+    private static final String GOOD = "good";
+    private static final String BAD = "bad";
+
+    private static final String POSTFIX = "_id";
+
+    public Parameter goodParam;
+    public Parameter badParam;
+    /**
+     * Input port for the encoded values of the features in the ethics domain.
+     * The input port is of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType} containing the encoded weights of the ethics
+     * domains.
+     */
+    public TypedIOPort ethicsInput;
+
+    /**
+     * Input port for action tendencies of the features. The output is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are of type {@link BaseType#RECORD} containing the action tendencies by
+     * name of the action type.
+     */
+    public TypedIOPort actionTendenciesInput;
+
+    public Relevance(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        super(container, name, INPUTS, INPUT_TYPES, MODEL_DIM);
+
+        this.goodParam = createStringParameter(this, GOOD + POSTFIX, GOOD);
+        this.badParam = createStringParameter(this, BAD + POSTFIX, BAD);
+
+        this.ethicsInput = getInput(0);
+        this.ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);
+
+        this.actionTendenciesInput = getInput(1);
+        this.actionTendenciesInput.setDisplayName(ACTION_TENDENCIES_IN_DISP);
+    }
+
+    @Override
+    protected double[] parseArgumentsOrdered(List<Token> args, Map<String, Integer> rowMapping) throws IllegalActionException {
+        FuzzyWeightToken ethicsToken = FUZZY_WEIGHT.convert(args.get(0));
+        RecordToken actionTendenciesRecord = args.get(1).isNil() ? EMPTY_RECORD : (RecordToken) args.get(1);
+
+        double[] orderedArguments = new double[MODEL_DIM];
+
+        orderedArguments[rowMapping.get(stringValue(goodParam))] = ethicsToken.getPositiveWeight();
+        orderedArguments[rowMapping.get(stringValue(badParam))] = ethicsToken.getNegativeWeight();
+
+        for (String label : actionTendenciesRecord.labelSet()) {
+            orderedArguments[rowMapping.get(label)] = DoubleToken.convert(actionTendenciesRecord.get(label)).doubleValue();
+        }
+
+        return orderedArguments;
+    }
+}
