@@ -16,7 +16,7 @@ public final class AffectiveDecisionTest extends ActorBaseTest {
     public void actorExecutes() throws KernelException {
         AffectiveDecision decisionContainer = new AffectiveDecision(getContainer(), "testADContainer");
 
-        feedConstantInput(decisionContainer, decisionContainer.useIntentionsInput, "{ \"feature\" = 1.0 }");
+        feedConstantInput(decisionContainer, decisionContainer.useIntentionsInput, "{ \"feature\" = { \"indicative\" = 1.0, \"counter-indicative\" = 0.0 } }");
         feedConstantInput(decisionContainer, decisionContainer.tradeoffInput, "{ \"feature\" = 1.0 }");
         feedConstantInput(decisionContainer, decisionContainer.actionsInput, "{ \"feature\" = \"test\" }");
 

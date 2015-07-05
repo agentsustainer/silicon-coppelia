@@ -24,14 +24,14 @@ import com.google.common.collect.ImmutableList;
 
 public final class LinearModelUseIntentions extends LinearModel {
 
-    private static final int MODEL_DIM = 10;
+    public static final int MODEL_DIM = 10;
 
-    private static final String RELEVANCE_IN = "relevanceInput";
+    private static final String RELEVANCE_IN = "rrelevanceInput";
     private static final String RELEVANCE_IN_DISP = "Relevance";
     private static final String VALENCE_IN = "valenceInput";
     private static final String VALENCE_IN_DISP = "Valence";
-    private static final String SIMILARITY_IN = "valenceInput";
-    private static final String SIMILARITY_IN_DISP = "Valence";
+    private static final String SIMILARITY_IN = "similarityInput";
+    private static final String SIMILARITY_IN_DISP = "Similarity";
 
     private static final List<String> INPUTS = ImmutableList.of(
             RELEVANCE_IN,
@@ -94,13 +94,13 @@ public final class LinearModelUseIntentions extends LinearModel {
         this.relevanceInput = getInput(0);
         this.relevanceInput.setDisplayName(RELEVANCE_IN_DISP);
 
-        this.valenceInput = getInput(0);
+        this.valenceInput = getInput(1);
         this.valenceInput.setDisplayName(VALENCE_IN_DISP);
 
-        this.aestheticsInput = getInput(0);
+        this.aestheticsInput = getInput(2);
         this.aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
 
-        this.similarityInput = getInput(0);
+        this.similarityInput = getInput(3);
         this.similarityInput.setDisplayName(SIMILARITY_IN_DISP);
     }
 

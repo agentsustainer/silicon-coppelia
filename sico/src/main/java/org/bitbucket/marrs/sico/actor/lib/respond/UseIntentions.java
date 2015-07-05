@@ -1,13 +1,13 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
-import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
-import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AESTHETICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.actor.lib.Discard;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
@@ -27,19 +27,24 @@ public final class UseIntentions extends TypedCompositeActor {
     private static final String USE_INTENTIONS_OUT_TOTAL = "useIntentionsOutputTotal";
     private static final String USE_INTENTIONS_OUT_TOTAL_DISP = "Use Intentions total";
 
+    private static final String FEATURE_SINK = "featureSink";
+    private static final String FEATURE_SINK_DISP = "Discard";
+    private static final String USE_INTENTIONS_CONNECTOR_ACTOR = "useIntentionsConnector";
+    private static final String USE_INTENTIONS_CONNECTOR_ACTOR_DISP = "Use Intentions Connector";
     private static final String USE_INTENTIONS_ACTOR = "useIntentions";
     private static final String USE_INTENTIONS_ACTOR_DISP = "Use intentions";
 
     public TypedIOPort featuresInput;
-    public TypedIOPort ethicsInput;
-    public TypedIOPort affordancesInput;
+    public TypedIOPort aestheticsInput;
     public TypedIOPort relevanceInput;
     public TypedIOPort valenceInput;
     public TypedIOPort similarityInput;
     public TypedIOPort useIntentionsOutput;
     public TypedIOPort useIntentionsOutputTotal;
 
-    public DummyUseIntentions useIntentions;
+    public Discard featureSink;
+    public UseIntentionsDataConnector useIntentionsConnector;
+    public LinearModelUseIntentions useIntentions;
 
     public UseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
@@ -47,10 +52,8 @@ public final class UseIntentions extends TypedCompositeActor {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        ethicsInput = createRecordInputPort(this, ETHICS.inputName);
-        ethicsInput.setDisplayName(ETHICS.inputDisplayName);
-        affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
-        affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
+        aestheticsInput = createRecordInputPort(this, AESTHETICS.inputName);
+        aestheticsInput.setDisplayName(AESTHETICS.inputDisplayName);
 
         relevanceInput = createRecordInputPort(this, RELEVANCE_IN);
         relevanceInput.setDisplayName(RELEVANCE_IN_DISP);
@@ -65,16 +68,23 @@ public final class UseIntentions extends TypedCompositeActor {
         useIntentionsOutputTotal = createTypedOutputPort(this, USE_INTENTIONS_OUT_TOTAL, FUZZY_WEIGHT);
         useIntentionsOutputTotal.setDisplayName(USE_INTENTIONS_OUT_TOTAL_DISP);
 
-        useIntentions = new DummyUseIntentions(this, USE_INTENTIONS_ACTOR);
+        featureSink = new Discard(this, FEATURE_SINK);
+        featureSink.setDisplayName(FEATURE_SINK_DISP);
+
+        useIntentionsConnector = new UseIntentionsDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
+        useIntentionsConnector.setDisplayName(USE_INTENTIONS_CONNECTOR_ACTOR_DISP);
+
+        useIntentions = new LinearModelUseIntentions(this, USE_INTENTIONS_ACTOR);
         useIntentions.setDisplayName(USE_INTENTIONS_ACTOR_DISP);
 
-        connect(featuresInput, useIntentions.featuresInput);
-        connect(ethicsInput, useIntentions.ethicsInput);
-        connect(affordancesInput, useIntentions.affordancesInput);
+        connect(featuresInput, featureSink.input);
+        connect(aestheticsInput, useIntentions.aestheticsInput);
         connect(relevanceInput, useIntentions.relevanceInput);
         connect(valenceInput, useIntentions.valenceInput);
         connect(similarityInput, useIntentions.similarityInput);
-        connect(useIntentionsOutput, useIntentions.useIntentionsOutput);
-        connect(useIntentionsOutputTotal, useIntentions.useIntentionsOutputTotal);
+        connect(useIntentionsConnector.weightMatrixOutput, useIntentions.weightMatrixInput);
+        connect(useIntentionsConnector.rowMappingOutput, useIntentions.rowMappingInput);
+        connect(useIntentionsOutput, useIntentions.output);
+        connect(useIntentionsOutputTotal, useIntentions.outputAggregate);
     }
 }

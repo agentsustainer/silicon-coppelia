@@ -1,23 +1,26 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
-import static java.util.Arrays.asList;
-import static java.util.stream.Collectors.toList;
 import static org.bitbucket.marrs.sico.actor.lib.util.DoubleWeightCalculator.calulateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
 import java.util.List;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.algo.respond.SatisfactionFunction;
+import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.Token;
 import ptolemy.data.type.BaseType;
+import ptolemy.data.type.Type;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+
+import com.google.common.collect.ImmutableList;
 
 /**
  * Calculates the satisfaction value for features.
@@ -36,6 +39,8 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
     private static final String TRADEOFF_IN = "tradeoff";
     private static final String TRADEOFF_IN_DISP = "Tradeoff";
     private static final String WEIGHT_IN = "weight";
+    private static final List<String> INPUTS = ImmutableList.of(USE_INTENTIONS_IN, TRADEOFF_IN);
+    private static final List<Type> INPUT_TYPES = ImmutableList.of(FUZZY_WEIGHT, BaseType.DOUBLE);
 
     private static final String STATISFACTION_OUT_DISP = "Satisfaction";
     private static final String STATISFACTION_OUT_TOTAL_DISP = "Satisfaction total";
@@ -60,7 +65,7 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
     public final TypedIOPort weight;
 
     public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name, asList(USE_INTENTIONS_IN, TRADEOFF_IN), BaseType.DOUBLE, BaseType.DOUBLE);
+        super(container, name, INPUTS, BaseType.DOUBLE, INPUT_TYPES);
 
         this.useIntentions = getInput(0);
         this.useIntentions.setDisplayName(USE_INTENTIONS_IN_DISP);
@@ -79,11 +84,12 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
         SatisfactionFunction satisfaction = new SatisfactionFunction(weightToken.doubleValue());
 
         return (label, values) -> {
-            List<Double> args = values.stream()
-                    .map(t -> t.isNil() ? 0.0 : ((DoubleToken) t).doubleValue())
-                    .collect(toList());
+            FuzzyWeightToken useIntentionsToken = FUZZY_WEIGHT.convert(values.get(0));
+            double avgUseIntentions = 0.5 * (useIntentionsToken.getPositiveWeight() - useIntentionsToken.getNegativeWeight());
+            Token idtToken = values.get(1);
+            double idt = idtToken.isNil() ? 0.0 : DoubleToken.convert(values.get(1)).doubleValue();
 
-            return new DoubleToken(satisfaction.apply(args.get(0), args.get(1)));
+            return new DoubleToken(satisfaction.apply(avgUseIntentions, idt));
         };
     }
 

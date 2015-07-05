@@ -1,6 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
-import static org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement.MODEL_DIM;
+import static org.bitbucket.marrs.sico.actor.lib.respond.LinearModelUseIntentions.MODEL_DIM;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import ptolemy.actor.TypedCompositeActor;
@@ -34,18 +34,22 @@ class UseIntentionsDataConnector extends TypedCompositeActor {
     public UseIntentionsDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        rowMappingOutput = createRecordOutputPort(this, "relevanceRowMappingOutput");
         weightMatrixOutput = createTypedOutputPort(this, "relevanceWeightMatrixOutput", BaseType.DOUBLE_MATRIX);
+        rowMappingOutput = createRecordOutputPort(this, "relevanceRowMappingOutput");
 
         Const empty1 = new Const(this, "empty5");
         empty1.value.setExpression("{"
-            + "\"good\" = 1,"
-            + "\"bad\" = 1,"
-            + "\"positive\" = 1,"
-            + "\"negative\" = 1,"
-            + "\"change\" = 1,"
-            + "\"avoid\" = 1,"
-            + "\"nil\" = 1}");
+            + "\"ui_pos\" = 1,"
+            + "\"ui_neg\" = 1,"
+            + "\"sim_ui_pos\" = 1,"
+            + "\"sim_ui_neg\" = 1,"
+            + "\"dis_ui_pos\" = 1,"
+            + "\"dis_ui_neg\" = 1,"
+            + "\"bea_ui_pos\" = 1,"
+            + "\"bea_ui_neg\" = 1,"
+            + "\"ugl_ui_pos\" = 1,"
+            + "\"ugl_ui_neg\" = 1"
+            + "}");
         connect(empty1.output, rowMappingOutput);
 
         Const empty2 = new Const(this, "empty6");
