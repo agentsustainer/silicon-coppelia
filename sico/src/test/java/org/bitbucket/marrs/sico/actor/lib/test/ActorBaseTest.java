@@ -127,6 +127,10 @@ public abstract class ActorBaseTest {
         return manager;
     }
 
+    protected Workspace getWorkspace() {
+        return workspace;
+    }
+
     protected CompositeActor getContainer() {
         return container;
     }
