@@ -2,6 +2,7 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
@@ -33,13 +34,11 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
 
     private static final ValenceFunction VALENCE_FUNCTION = new ValenceFunction();
 
-    private static final String AFFORDANCES_IN = "affordancesInput";
-    private static final String AFFORDANCES_IN_DISP = "Affordances";
     private static final String TRANSITIONS_IN = "transitionsInput";
     private static final String TRANSITIONS_IN_DISP = "Transitions";
     private static final String MAX_UTIL_ACTION_IN = "maxUtilityActionInput";
     private static final String MAX_UTIL_ACTION_IN_DISP = "Max Utility Actions";
-    private static final List<String> INPUTS = ImmutableList.of(AFFORDANCES_IN);
+    private static final List<String> INPUTS = ImmutableList.of(AFFORDANCES.inputName);
 
     /**
      * Input port for transitions from actions to goals. The input is of type
@@ -71,7 +70,7 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
         super(container, name, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
 
         affordancesInput = getInput(0);
-        affordancesInput.setDisplayName(AFFORDANCES_IN_DISP);
+        affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
         transitionsInput = createRecordInputPort(this, TRANSITIONS_IN);
         transitionsInput.setDisplayName(TRANSITIONS_IN_DISP);

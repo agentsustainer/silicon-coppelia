@@ -1,5 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import ptolemy.actor.TypedCompositeActor;
@@ -13,11 +15,6 @@ public final class Appraisal extends TypedCompositeActor {
 
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
-
-    private static final String ETHICS_IN = "ethicsInput";
-    private static final String ETHICS_IN_DISP = "Ethics";
-    private static final String AFFORDANCES_IN = "affordancesInput";
-    private static final String AFFORDANCES_IN_DISP = "Affordances";
 
     private static final String VALENCE_OUT_TOTAL = "valenceOutputTotal";
     private static final String VALENCE_OUT_TOTAL_DISP = "Valence total";
@@ -50,11 +47,11 @@ public final class Appraisal extends TypedCompositeActor {
         TypedIOPort featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        TypedIOPort ethicsInput = createRecordInputPort(this, ETHICS_IN);
-        ethicsInput.setDisplayName(ETHICS_IN_DISP);
+        TypedIOPort ethicsInput = createRecordInputPort(this, ETHICS.inputName);
+        ethicsInput.setDisplayName(ETHICS.inputDisplayName);
 
-        TypedIOPort affordancesInput = createRecordInputPort(this, AFFORDANCES_IN);
-        affordancesInput.setDisplayName(AFFORDANCES_IN_DISP);
+        TypedIOPort affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
+        affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
         TypedIOPort valenceOutput = createRecordOutputPort(this, VALENCE_OUT);
         valenceOutput.setDisplayName(VALENCE_OUT_DISP);
