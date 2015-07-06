@@ -14,7 +14,7 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-class AppraisalDataConnector extends TypedCompositeActor {
+public class AppraisalDataConnector extends TypedCompositeActor {
 
     /**
      * Input for the features. The type of the port is {@link BaseType#RECORD}

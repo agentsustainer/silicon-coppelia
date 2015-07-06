@@ -12,7 +12,7 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-class UseIntentionsDataConnector extends TypedCompositeActor {
+public class UseIntentionsDataConnector extends TypedCompositeActor {
 
     /**
      * Output port for the mapping of the row indexes of the weight matrix
