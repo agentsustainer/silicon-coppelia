@@ -1,5 +1,8 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AESTHETICS;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.EPISTEMICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
@@ -30,8 +33,8 @@ public final class LinearModelEngagement extends LinearModel {
     private static final String RELEVANCE_IN_DISP = "Relevance";
     private static final String VALENCE_IN = "valenceInput";
     private static final String VALENCE_IN_DISP = "Valence";
-    private static final String SIMILARITY_IN = "valenceInput";
-    private static final String SIMILARITY_IN_DISP = "Valence";
+    private static final String SIMILARITY_IN = "similarityInput";
+    private static final String SIMILARITY_IN_DISP = "Similarity";
 
     private static final List<String> INPUTS = ImmutableList.of(
             DomainPort.AFFORDANCES.inputName,
@@ -97,18 +100,17 @@ public final class LinearModelEngagement extends LinearModel {
     public Parameter uglRelParam;
     public Parameter uglIrrParam;
 
-    public TypedIOPort relevanceInput;
-
-    public TypedIOPort valenceInput;
-
     /**
      * Input port for the encoded values of the features in the aesthetics domain.
      * The input port is of type {@link BaseType#RECORD} with values of type
      * {@link FuzzyWeightType} containing the encoded weights of the ethics
      * domains.
      */
+    public TypedIOPort affordancesInput;
     public TypedIOPort aestheticsInput;
-
+    public TypedIOPort epistemicsInput;
+    public TypedIOPort relevanceInput;
+    public TypedIOPort valenceInput;
     public TypedIOPort similarityInput;
 
     public LinearModelEngagement(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -143,16 +145,22 @@ public final class LinearModelEngagement extends LinearModel {
         this.uglRelParam = createStringParameter(this, UGL_REL + POSTFIX, UGL_REL);
         this.uglIrrParam = createStringParameter(this, UGL_IRR + POSTFIX, UGL_IRR);
 
-        this.relevanceInput = getInput(0);
+        this.affordancesInput = getInput(0);
+        this.affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
+
+        this.aestheticsInput = getInput(1);
+        this.aestheticsInput.setDisplayName(AESTHETICS.inputDisplayName);
+
+        this.epistemicsInput = getInput(2);
+        this.epistemicsInput.setDisplayName(EPISTEMICS.inputDisplayName);
+
+        this.relevanceInput = getInput(3);
         this.relevanceInput.setDisplayName(RELEVANCE_IN_DISP);
 
-        this.valenceInput = getInput(0);
+        this.valenceInput = getInput(4);
         this.valenceInput.setDisplayName(VALENCE_IN_DISP);
 
-        this.aestheticsInput = getInput(0);
-        this.aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
-
-        this.similarityInput = getInput(0);
+        this.similarityInput = getInput(5);
         this.similarityInput.setDisplayName(SIMILARITY_IN_DISP);
     }
 

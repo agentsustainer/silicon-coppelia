@@ -9,6 +9,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.actor.lib.Discard;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
@@ -36,6 +37,10 @@ public final class Engagement extends TypedCompositeActor {
     private static final String TRADEOFF_OUT_TOTAL = "tradeoffOutputTotal";
     private static final String TRADEOFF_OUT_TOTAL_DISP = "Tradeoff total";
 
+    private static final String FEATURE_SINK = "featureSink";
+    private static final String FEATURE_SINK_DISP = "Discard";
+    private static final String ENGAGEMENT_CONNECTOR = "engagementConnector";
+    private static final String ENGAGEMENT_CONNECTOR_DISP = "Engagement Connector";
     private static final String ENGAGEMENT_ACTOR = "engagement";
     private static final String ENGAGEMENT_ACTOR_DISP = "Engagement";
     private static final String IDT_ACTOR = "tradeoff";
@@ -52,6 +57,11 @@ public final class Engagement extends TypedCompositeActor {
     public TypedIOPort engagementOutputTotal;
     public TypedIOPort tradeoffOutput;
     public TypedIOPort tradeoffOutputTotal;
+
+    public Discard featureSink;
+    public EngagementDataConnector engagementConnector;
+    public LinearModelEngagement engagement;
+    public IDT tradeoff;
 
     public Engagement(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
@@ -83,23 +93,32 @@ public final class Engagement extends TypedCompositeActor {
         tradeoffOutputTotal = createTypedOutputPort(this, TRADEOFF_OUT_TOTAL, BaseType.DOUBLE);
         tradeoffOutputTotal.setDisplayName(TRADEOFF_OUT_TOTAL_DISP);
 
-        DummyEngagement engagement = new DummyEngagement(this, ENGAGEMENT_ACTOR);
+        featureSink = new Discard(this, FEATURE_SINK);
+        featureSink.setDisplayName(FEATURE_SINK_DISP);
+
+        engagementConnector = new EngagementDataConnector(this, ENGAGEMENT_CONNECTOR);
+        engagementConnector.setDisplayName(ENGAGEMENT_CONNECTOR_DISP);
+        engagement = new LinearModelEngagement(this, ENGAGEMENT_ACTOR);
         engagement.setDisplayName(ENGAGEMENT_ACTOR_DISP);
-        IDT tradeoff = new IDT(this, IDT_ACTOR);
+        tradeoff = new IDT(this, IDT_ACTOR);
         tradeoff.setDisplayName(IDT_ACTOR_DISP);
 
-        connect(featuresInput, engagement.getFeaturesInput());
-        connect(affordancesInput, engagement.getAffordancesInput());
-        connect(aestheticsInput, engagement.getAestheticsInput());
-        connect(epistemicsInput, engagement.getEpistemicsInput());
-        connect(relevanceInput, engagement.getRelevanceInput());
-        connect(valenceInput, engagement.getValenceInput());
-        connect(similarityInput, engagement.getSimilarityInput());
+        connect(featuresInput, featureSink.input);
 
-        ComponentRelation connect = connect(engagement.getEngagementOutput(), tradeoff.getEngagementInput());
+        connect(affordancesInput, engagement.affordancesInput);
+        connect(aestheticsInput, engagement.aestheticsInput);
+        connect(epistemicsInput, engagement.epistemicsInput);
+        connect(relevanceInput, engagement.relevanceInput);
+        connect(valenceInput, engagement.valenceInput);
+        connect(similarityInput, engagement.similarityInput);
+
+        connect(engagementConnector.weightMatrixOutput, engagement.weightMatrixInput);
+        connect(engagementConnector.rowMappingOutput, engagement.rowMappingInput);
+
+        ComponentRelation connect = connect(engagement.output, tradeoff.getEngagementInput());
         engagementOutput.link(connect);
 
-        connect(engagement.getEngagementOutputTotal(), engagementOutputTotal);
+        connect(engagement.outputAggregate, engagementOutputTotal);
         connect(tradeoff.getTradeoffOutput(), tradeoffOutput);
         connect(tradeoff.getTradeoffOutputTotal(), tradeoffOutputTotal);
     }
