@@ -16,8 +16,8 @@ public class UseIntentionsDataConnector extends TypedCompositeActor {
 
     /**
      * Output port for the mapping of the row indexes of the weight matrix
-     * provided on the {{@link #weightMatrixInput} port to the parameter names
-     * in the linear model. The port is of type {@link BaseType#Record} where
+     * provided on the {@link #weightMatrixOutput} port to the parameter names
+     * in the linear model. The port is of type {@link BaseType#RECORD} where
      * the keys represent the parameter names and the values are the row indices
      * in the weight matrix.
      */
@@ -27,7 +27,7 @@ public class UseIntentionsDataConnector extends TypedCompositeActor {
      * Output port for the weight matrix of the linear model. The port is of
      * type {@link BaseType#DOUBLE_MATRIX}. The parameter mapping for the row
      * indices of the matrix is provided separately on the
-     * {@link #rowMappingInput} port.
+     * {@link #rowMappingOutput} port.
      */
     public TypedIOPort weightMatrixOutput;
 

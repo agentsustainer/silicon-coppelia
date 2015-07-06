@@ -39,15 +39,15 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
      * Input port for the weight matrix of the linear model. The input port is
      * of type {@link BaseType#DOUBLE_MATRIX}. The parameter mapping for the
      * row indices of the matrix is provided separately on the
-     * {{@link #rowMappingInput} port.
+     * {@link #rowMappingInput} port.
      */
     public TypedIOPort weightMatrixInput;
 
     /**
      * Input port for the mapping of the row indexes of the weight matrix
-     * provided on the {{@link #weightMatrixInput} port to the parameter names
+     * provided on the {@link #weightMatrixInput} port to the parameter names
      * in the linear model. The input port is
-     * of type {@link BaseType#Record} where the keys represent the parameter
+     * of type {@link BaseType#RECORD} where the keys represent the parameter
      * names and the values are the row indices in the weight matrix.
      */
     public TypedIOPort rowMappingInput;

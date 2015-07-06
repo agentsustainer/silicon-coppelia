@@ -94,7 +94,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      * @param name the name of this actor
      * @param inputNames the names of the input ports
      * @param aggregateOutputType the type of the aggregate output port
-     * @param valueType the type of the values in the records in the input port
+     * @param valueTypes the type of the values in the records in the input port
      *
      * @throws IllegalActionException if the actor cannot be contained
      *  by the proposed container
