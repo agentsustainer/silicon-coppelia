@@ -1,0 +1,24 @@
+{
+"self" : [ {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+            },
+        "relation": "relevance_weight_matrix",
+        "value": "[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+            },
+        "relation": "relevance_row_mapping",
+        "value": "{\"good\" : 1,
+                \"bad\" : 2,
+                \"positive\" : 3,
+                \"negative\" : 4,
+                \"change\" : 5,
+                \"avoid\" : 6,
+                \"nil\" : 0
+            }"
+    } ]
+}

@@ -1,7 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.util;
 
 import static com.google.common.base.Preconditions.checkNotNull;
-import static java.util.function.Function.identity;
+import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 
 import java.io.File;
@@ -9,14 +9,13 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import ptolemy.data.expr.Parameter;
 
 import com.google.common.base.Charsets;
 import com.google.common.io.Files;
-import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 
 public final class JsonFileLookup<T, A> {
@@ -29,28 +28,26 @@ public final class JsonFileLookup<T, A> {
 
     private Map<String, T> lookupMap;
 
-    private JsonFileLookup(Parameter fileNameParameter, Function<A, T> valueTransformation) {
+    private JsonFileLookup(Parameter fileNameParameter, Function<A, T> valueTransformation, Type valueType) {
         this.fileNameParameter = fileNameParameter;
-        this.valueType = new TypeToken<Map<String, A>>() {/**/}.getType();;
+        this.valueType = valueType;
         this.valueTransformation = valueTransformation;
     }
 
-    public static <T, A> JsonFileLookup<T, A> create(Parameter fileNameParameter, Function<A, T> valueTransformation) {
+    public static <T, A> JsonFileLookup<T, A> create(Parameter fileNameParameter,
+            Function<A, T> valueTransformation,
+            Type conversionType) {
         Function<A, T> transformation = checkNotNull(valueTransformation, "valueTransformation must not be null");
 
-        return new JsonFileLookup<>(fileNameParameter, transformation);
+        return new JsonFileLookup<>(fileNameParameter, transformation, conversionType);
     }
 
-    public static <T> JsonFileLookup<T, T> create(Parameter fileNameParameter) {
-        return new JsonFileLookup<>(fileNameParameter, identity());
+    public static <T> JsonFileLookup<T, T> create(Parameter fileNameParameter, Type type) {
+        return new JsonFileLookup<>(fileNameParameter, null, type);
     }
 
-    public T get(String key) {
-        return getLookupMap().get(key);
-    }
-
-    public boolean containsKey(String key) {
-        return getLookupMap().containsKey(key);
+    public Optional<T> get(String key) {
+        return Optional.ofNullable(getLookupMap().get(key));
     }
 
     private Map<String, T> getLookupMap() {
@@ -75,7 +72,7 @@ public final class JsonFileLookup<T, A> {
         Map<String, A> rawLookupMap = GSON.fromJson(lookupJSON, valueType);
         if (valueTransformation != null) {
             lookupMap = rawLookupMap.entrySet().stream()
-                    .collect(Collectors.toMap(Entry::getKey, this::transformValue));
+                    .collect(toMap(Entry::getKey, this::transformValue));
         } else {
             // No value transformation implies A = T
             lookupMap = (Map<String, T>) rawLookupMap;

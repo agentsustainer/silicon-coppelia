@@ -66,7 +66,10 @@ public final class Appraisal extends TypedCompositeActor {
         TypedIOPort maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
-        AppraisalDataConnector dataConnector = new AppraisalDataConnector(this, CONNECTOR);
+        FileAppraisalDataConnector dataConnector = new FileAppraisalDataConnector(this, CONNECTOR);
+        dataConnector.setRows(7);
+        dataConnector.setMatrixRelation("relevance_weight_matrix");
+        dataConnector.setRowMappingRelation("relevance_row_mapping");
         dataConnector.setDisplayName(CONNECTOR_DISP);
 
         Utility utility = new Utility(this, UTILITY_ACTOR);
@@ -90,8 +93,8 @@ public final class Appraisal extends TypedCompositeActor {
 
         connect(ethicsInput, relevance.ethicsInput);
         connect(utility.actionTendenciesOutput, relevance.actionTendenciesInput);
-        connect(dataConnector.relevanceRowMappingOutput, relevance.rowMappingInput);
-        connect(dataConnector.relevanceWeightMatrixOutput, relevance.weightMatrixInput);
+        connect(dataConnector.rowMappingOutput, relevance.rowMappingInput);
+        connect(dataConnector.weightMatrixOutput, relevance.weightMatrixInput);
         connect(relevance.output, relevanceOutput);
         connect(relevance.outputAggregate, relevanceOutputTotal);
 

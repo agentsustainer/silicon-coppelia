@@ -174,12 +174,12 @@
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
             </port>
-            <port name="relevanceRowMappingOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
             </port>
-            <port name="relevanceWeightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
@@ -695,12 +695,12 @@
             <display name="Engagement Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 380.0]">
             </property>
-            <port name="relevanceWeightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
                 </property>
             </port>
-            <port name="relevanceRowMappingOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 240.0}">
                 </property>

@@ -4,8 +4,11 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
 
+import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import org.bitbucket.marrs.sico.actor.lib.util.JsonFileLookup;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
@@ -17,18 +20,22 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
+import com.google.gson.reflect.TypeToken;
+
 public final class LookupDomainEncoder extends DomainEncoder {
+
+    private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, List<Double>>>() {/**/}.getType();
 
     private static final String LOOKUP_FILE = "lookupFile";
 
     private JsonFileLookup<List<Double>, ?> lookup;
 
-    public Parameter fileNameParmeter;
+    public Parameter fileNameParameter;
 
     public LookupDomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
-        fileNameParmeter = createStringParameter(this, LOOKUP_FILE);
-        lookup = JsonFileLookup.create(fileNameParmeter, LookupDomainEncoder::createFuzzyWeightFromValue);
+        fileNameParameter = createStringParameter(this, LOOKUP_FILE);
+        lookup = JsonFileLookup.create(fileNameParameter, LookupDomainEncoder::createFuzzyWeightFromValue, DOUBLE_MAP_TYPE);
     }
 
     private static List<Double> createFuzzyWeightFromValue(List<Double> values) {
@@ -46,14 +53,14 @@ public final class LookupDomainEncoder extends DomainEncoder {
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
         return (label, args) -> {
-            if (!lookup.containsKey(label)) {
+            Optional<List<Double>> weightsList = lookup.get(label);
+            if (!weightsList.isPresent()) {
                 return FuzzyWeightToken.NIL;
             }
 
-            List<Double> values = lookup.get(label);
             double featureWeight = DoubleToken.convert(args.get(0)).doubleValue();
 
-            return new FuzzyWeightToken(featureWeight * values.get(0), featureWeight * values.get(1));
+            return new FuzzyWeightToken(featureWeight * weightsList.get().get(0), featureWeight * weightsList.get().get(1));
         };
     }
 
