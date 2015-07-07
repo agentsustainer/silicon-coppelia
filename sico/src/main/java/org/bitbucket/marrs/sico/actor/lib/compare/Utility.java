@@ -188,6 +188,10 @@ public class Utility extends TypedAtomicActor {
             List<ActionGoalTransition> transitions = featureActionAssociations.get(featureName).stream()
                     .flatMap(resolveTransitions(actionGoalTransitions, actionMeta, goalMeta))
                     .collect(toList());
+            if (transitions.isEmpty()) {
+                continue;
+            }
+
             allTransitions.addAll(transitions);
 
             UtilityResult utilityResult = UTILITY_FUNCTION.calculate(transitions);

@@ -17,6 +17,10 @@ public final class UtilityFunction {
     private static final Function<Map.Entry<ActionType, Double>, Double> GET_VALUE = e -> e.getValue();
 
     public UtilityResult calculate(List<ActionGoalTransition> transitions) {
+        if (transitions.isEmpty()) {
+            return null;
+        }
+
         Map<ActionType, Double> utilitesByAction = transitions.stream()
                 .collect(groupingBy(ActionGoalTransition::getActionType)).entrySet().stream()
                 .collect(toMap(Entry::getKey, this::calculateUtility));

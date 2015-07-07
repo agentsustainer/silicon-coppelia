@@ -103,9 +103,10 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
         }
 
         String actionName = StringToken.convert(maxUtilityActionRecord.get(label)).stringValue();
-        ObjectToken[] transitionTokens = (ObjectToken[]) ((ArrayToken) transitionsRecord.get(actionName)).arrayValue();
+        Token[] transitionTokens = ((ArrayToken) transitionsRecord.get(actionName)).arrayValue();
 
         return stream(transitionTokens)
+                .map(t -> (ObjectToken) t)
                 .map(ObjectToken::getValue)
                 .map(obj -> (ActionGoalTransition) obj)
                 .collect(toList());
