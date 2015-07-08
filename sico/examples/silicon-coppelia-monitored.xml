@@ -36,9 +36,9 @@
     </property>
     <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1202, 767]">
     </property>
-    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.9766649187205034">
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.6250655479811221">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{496.4255813953489, 288.88010537790706}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{900.0000000000001, 379.97008703859063}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -69,14 +69,14 @@
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1202, 767]">
         </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.6230757634131225">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{543.0, 340.203125}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{327.20405383091145, 210.80078125000003}">
         </property>
         <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <display name="Features"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 200.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-16.5, 150.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -84,7 +84,7 @@
         <port name="ethicsInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <display name="Ethics"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 240.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 0.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -94,7 +94,7 @@
         <port name="affordancesInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <display name="Affordances"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 280.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-15.0, 350.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -145,33 +145,13 @@
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <entity name="connector" class="ptolemy.actor.TypedCompositeActor">
+        <entity name="connector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileAppraisalDataConnector">
             <display name="Connector"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[85.0, 200.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[93.5, 150.0]">
             </property>
-            <port name="featureInput" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
-            <port name="featureToActionOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="actionToGoalOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="goalOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
             </port>
             <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
@@ -179,9 +159,24 @@
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
             </port>
-            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="featureToActionOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+            <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+            <port name="actionToGoalOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+            <port name="goalOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
             </port>
         </entity>
@@ -701,38 +696,8 @@
         </entity>
         <entity name="engagementConnector" class="ptolemy.actor.TypedCompositeActor">
             <display name="Engagement Connector"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 380.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 380.0]">
             </property>
-            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
-                </property>
-            </port>
-            <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 240.0}">
-                </property>
-            </port>
-            <entity name="empty5" class="ptolemy.actor.lib.Const">
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{0.0, 0.0}">
-                </property>
-                <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                    <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                    </property>
-                    <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
-                    </property>
-                </property>
-            </entity>
-            <entity name="empty6" class="ptolemy.actor.lib.Const">
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{0.0, 0.0}">
-                </property>
-                <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                    <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                    </property>
-                    <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
-                    </property>
-                </property>
-            </entity>
         </entity>
         <entity name="engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement">
             <display name="Engagement"/>
@@ -954,18 +919,18 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[250.0, -5.0]">
             </property>
         </entity>
-        <entity name="useIntentionsConnector" class="ptolemy.actor.TypedCompositeActor">
+        <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
             <display name="Use Intentions Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[380.0, 375.0]">
             </property>
-            <port name="relevanceWeightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
                 </property>
             </port>
-            <port name="relevanceRowMappingOutput" class="ptolemy.actor.TypedIOPort">
+            <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>

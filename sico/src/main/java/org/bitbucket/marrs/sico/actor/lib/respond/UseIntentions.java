@@ -5,6 +5,9 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+
+import org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector;
+
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.actor.lib.Discard;
@@ -13,6 +16,9 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 public final class UseIntentions extends TypedCompositeActor {
+
+    public static final int MODEL_DIM = 10;
+
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
     private static final String SIMILARITY_IN = "similarityInput";
@@ -43,7 +49,7 @@ public final class UseIntentions extends TypedCompositeActor {
     public TypedIOPort useIntentionsOutputTotal;
 
     public Discard featureSink;
-    public UseIntentionsDataConnector useIntentionsConnector;
+    public FileParameterDataConnector useIntentionsConnector;
     public LinearModelUseIntentions useIntentions;
 
     public UseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -71,7 +77,10 @@ public final class UseIntentions extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        useIntentionsConnector = new UseIntentionsDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
+        useIntentionsConnector = new FileParameterDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
+        useIntentionsConnector.setRows(MODEL_DIM);
+        useIntentionsConnector.setMatrixRelation("use_intentions_weight_matrix");
+        useIntentionsConnector.setRowMappingRelation("use_intentions_row_mapping");
         useIntentionsConnector.setDisplayName(USE_INTENTIONS_CONNECTOR_ACTOR_DISP);
 
         useIntentions = new LinearModelUseIntentions(this, USE_INTENTIONS_ACTOR);

@@ -12,6 +12,25 @@
     </property>
     <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{222.421875, 258.375}">
     </property>
+    <property name="baseUrl" class="ptolemy.data.expr.Parameter" value="&quot;http://localhost:8080/endpoint&quot;">
+        <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+            <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{0.0, 0.0, 1.0, 1.0}">
+            </property>
+        </property>
+        <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+            <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:blue" y="20">-P-</text>
+      </svg>
+    </configure>
+        </property>
+        <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[-65.0, 405.0]">
+        </property>
+    </property>
     <port name="Response" class="ptolemy.actor.TypedIOPort">
         <property name="output"/>
         <property name="_location" class="ptolemy.kernel.util.Location" value="[515.0, 265.0]">
@@ -83,25 +102,18 @@
             </property>
         </port>
     </entity>
-    <entity name="Base Url" class="ptolemy.actor.lib.StringConst">
-        <property name="value" class="ptolemy.data.expr.Parameter" value="http://localhost:8080/demo?">
+    <entity name="Url" class="ptolemy.actor.lib.Const">
+        <property name="value" class="ptolemy.data.expr.Parameter" value="baseUrl + &quot;?&quot;">
         </property>
-        <doc>Create a constant sequence with a string value.</doc>
+        <doc>Create a constant sequence.</doc>
         <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
             <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
             </property>
-            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-            </property>
-            <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[0.0, 360.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 360.0]">
         </property>
-        <port name="output" class="ptolemy.actor.TypedIOPort">
-            <property name="output"/>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-            </property>
-        </port>
     </entity>
     <entity name="Add Query" class="ptolemy.actor.lib.AddSubtract">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[145.0, 265.0]">
@@ -224,7 +236,7 @@
     <link port="HttpGet.output" relation="relation"/>
     <link port="HttpGet.url" relation="relation13"/>
     <link port="HttpGet.status" relation="relation4"/>
-    <link port="Base Url.output" relation="relation12"/>
+    <link port="Url.output" relation="relation12"/>
     <link port="Add Query.plus" relation="relation12"/>
     <link port="Add Query.plus" relation="relation7"/>
     <link port="Add Query.output" relation="relation13"/>

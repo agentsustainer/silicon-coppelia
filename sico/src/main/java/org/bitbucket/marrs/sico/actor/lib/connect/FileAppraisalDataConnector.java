@@ -1,4 +1,4 @@
-package org.bitbucket.marrs.sico.actor.lib.compare;
+package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static java.util.Collections.emptyList;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 
+import org.bitbucket.marrs.sico.actor.lib.compare.Relevance;
 import org.bitbucket.marrs.sico.actor.lib.util.JsonFileLookup;
 import org.bitbucket.marrs.sico.selemca.entity.Association;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationMeta;
@@ -21,11 +22,30 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 import com.google.common.reflect.TypeToken;
 
-public class FileAppraisalDataConnector extends BaseAppraisalDataConnector {
+/**
+ * FileAppraisalDataConnector provides data external data from files to the model.
+ * <p>
+ * The data in the files needs to be provided in JSON format. The data expected
+ * includes:
+ * <ul>
+ *      <li>Actions associated with a feature</li>
+ *      <li>The type of the actions</li>
+ *      <li>Goals associated with actions</li>
+ *      <li>Transition weights for the action - goal associations</li>
+ *      <li>Ambitions weights for the goals</li>
+ *      <li>Ambitions weights for the goals</li>
+ *      <li>A weight matrix for the {@link Relevance} actor</li>
+ *      <li>A row mapping associated with the weight matrix</li>
+ * </ul>
+ * Example files can be found in the <a href="file://data/">data folder</a>.
+ */
+public final class FileAppraisalDataConnector extends BaseAppraisalDataConnector {
 
     private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
     private static final Type ASSOCIATION_MAP_TYPE = new TypeToken<Map<String, List<Association>>>() {/**/}.getType();
     private static final Type ASSOCIATION_META_MAP_TYPE = new TypeToken<Map<String, List<AssociationMeta>>>() {/**/}.getType();
+
+    private static final String ASSOCIATRION_KEY_FORMAT = "[%s,%s]";
 
     private static final String ACTION_TYPE_RELATION = "action_type";
     private static final String GOAL_TYPE_RELATION = "goal_ambition";
@@ -52,11 +72,40 @@ public class FileAppraisalDataConnector extends BaseAppraisalDataConnector {
     private final JsonFileLookup<List<ConceptMeta>, ?> goalMetaLookup;
     private final JsonFileLookup<List<ConceptMeta>, ?> selfLookup;
 
+    /**
+     * Parameter for the path to the file containing data for the associations
+     * of actions with features.
+     */
     public Parameter actionsFileNameParameter;
+
+    /**
+     * Parameter for the path to the file containing data for the types of
+     * the actions.
+     */
     public Parameter actionMetaFileNameParameter;
+
+    /**
+     * Parameter for the path to the file containing data for the associations
+     * of goals with actions.
+     */
     public Parameter actionGoalsFileNameParameter;
+
+    /**
+     * Parameter for the path to the file containing data for the transition
+     * weights of the action - goal associations.
+     */
     public Parameter actionGoalsMetaFileNameParameter;
+
+    /**
+     * Parameter for the path to the file containing data for the ambitions
+     * of the goals.
+     */
     public Parameter goalMetaFileNameParameter;
+
+    /**
+     * Parameter for the path to the file containing data for the weight matrix
+     * and row mapping used by the {@link Relevance} actor.
+     */
     public Parameter selfFileNameParameter;
 
     public FileAppraisalDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -105,7 +154,7 @@ public class FileAppraisalDataConnector extends BaseAppraisalDataConnector {
 
     @Override
     protected AssociationMeta queryActionGoalMeta(String actionName, String goalName) throws IllegalActionException {
-        String key = "[" + actionName + "," + goalName + "]";
+        String key = String.format(ASSOCIATRION_KEY_FORMAT, actionName, goalName);
 
         return actionGoalsMetaLookup.get(key)
                 .orElseThrow(() -> new IllegalActionException(this, "No metadata for " + actionName + ", " + goalName))

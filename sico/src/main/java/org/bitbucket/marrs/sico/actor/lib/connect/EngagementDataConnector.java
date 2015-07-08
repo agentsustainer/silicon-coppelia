@@ -1,8 +1,11 @@
-package org.bitbucket.marrs.sico.actor.lib.respond;
+package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement.MODEL_DIM;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
+
+import java.util.Arrays;
+
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.actor.lib.Const;
@@ -38,41 +41,43 @@ public class EngagementDataConnector extends TypedCompositeActor {
     public EngagementDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        weightMatrixOutput = createTypedOutputPort(this, "relevanceWeightMatrixOutput", BaseType.DOUBLE_MATRIX);
-        rowMappingOutput = createRecordOutputPort(this, "relevanceRowMappingOutput");
+        weightMatrixOutput = createTypedOutputPort(this, "weightMatrixOutput", BaseType.DOUBLE_MATRIX);
+        rowMappingOutput = createRecordOutputPort(this, "rowMappingOutput");
 
         Const empty1 = new Const(this, "empty5");
         empty1.value.setExpression("{"
             + "\"aid\" = 1,"
-            + "\"obstacle\" = 1,"
-            + "\"beautiful\" = 1,"
-            + "\"ugly\" = 1,"
-            + "\"realistic\" = 1,"
-            + "\"unrealistic\" = 1,"
-            + "\"relevant\" = 1,"
-            + "\"irrelevant\" = 1,"
-            + "\"valence_pos\" = 1,"
-            + "\"valence_neg\" = 1,"
-            + "\"sim_val_pos\" = 1,"
-            + "\"sim_val_neg\" = 1,"
-            + "\"dis_val_pos\" = 1,"
-            + "\"dis_val_neg\" = 1,"
-            + "\"sim_rel\" = 1,"
-            + "\"sim_irr\" = 1,"
-            + "\"dis_rel\" = 1,"
-            + "\"dis_irr\" = 1,"
-            + "\"bea_val_pos\" = 1,"
-            + "\"bea_val_neg\" = 1,"
-            + "\"ugl_val_pos\" = 1,"
-            + "\"ugl_val_neg\" = 1,"
-            + "\"bea_rel\" = 1,"
-            + "\"bea_irr\" = 1,"
-            + "\"ugl_rel\" = 1,"
-            + "\"ugl_irr\" = 1 }");
+            + "\"obstacle\" = 2,"
+            + "\"beautiful\" = 3,"
+            + "\"ugly\" = 4,"
+            + "\"realistic\" = 5,"
+            + "\"unrealistic\" = 6,"
+            + "\"relevant\" = 7,"
+            + "\"irrelevant\" = 8,"
+            + "\"valence_pos\" = 9,"
+            + "\"valence_neg\" = 10,"
+            + "\"sim_val_pos\" = 11,"
+            + "\"sim_val_neg\" = 12,"
+            + "\"dis_val_pos\" = 13,"
+            + "\"dis_val_neg\" = 14,"
+            + "\"sim_rel\" = 15,"
+            + "\"sim_irr\" = 16,"
+            + "\"dis_rel\" = 17,"
+            + "\"dis_irr\" = 18,"
+            + "\"bea_val_pos\" = 19,"
+            + "\"bea_val_neg\" = 20,"
+            + "\"ugl_val_pos\" = 21,"
+            + "\"ugl_val_neg\" = 22,"
+            + "\"bea_rel\" = 23,"
+            + "\"bea_irr\" = 24,"
+            + "\"ugl_rel\" = 25,"
+            + "\"ugl_irr\" = 0 }");
         connect(empty1.output, rowMappingOutput);
 
         Const empty2 = new Const(this, "empty6");
-        empty2.value.setToken(new DoubleMatrixToken(new double[2 * MODEL_DIM], MODEL_DIM, 2));
+        double[] matrixValues = new double[2 * MODEL_DIM];
+        Arrays.fill(matrixValues, 1.0 / MODEL_DIM);
+        empty2.value.setToken(new DoubleMatrixToken(matrixValues, MODEL_DIM, 2));
         connect(empty2.output, weightMatrixOutput);
     }
 }

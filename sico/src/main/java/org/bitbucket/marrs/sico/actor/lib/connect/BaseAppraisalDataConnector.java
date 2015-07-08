@@ -1,4 +1,4 @@
-package org.bitbucket.marrs.sico.actor.lib.compare;
+package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static java.util.stream.Collectors.toList;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
@@ -12,7 +12,6 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.ParameterDataConnector;
 import org.bitbucket.marrs.sico.selemca.entity.Association;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationMeta;
