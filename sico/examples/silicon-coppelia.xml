@@ -1201,7 +1201,7 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[23.5, 90.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 135.0]">
             </property>
         </port>
         <port name="tradeoffInput" class="ptolemy.actor.TypedIOPort">
@@ -1211,7 +1211,7 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 195.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[46.5, 240.0]">
             </property>
         </port>
         <port name="actionsInput" class="ptolemy.actor.TypedIOPort">
@@ -1221,7 +1221,7 @@
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[25.0, 5.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[46.5, 50.0]">
             </property>
         </port>
         <port name="actionOutput" class="ptolemy.actor.TypedIOPort">
@@ -1231,16 +1231,17 @@
             </property>
             <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[548.5, 140.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[570.0, 185.0]">
             </property>
         </port>
         <entity name="satisfactionConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector">
             <display name="Epistemics Connector"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[40.0, 305.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[61.5, 350.0]">
             </property>
         </entity>
-        <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[163.5, 150.0]">
+        <entity name="satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
+            <display name="Satisfaction"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[185.0, 195.0]">
             </property>
             <port name="weight" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -1248,8 +1249,9 @@
                 </property>
             </port>
         </entity>
-        <entity name="Decision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[328.5, 140.0]">
+        <entity name="decision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision">
+            <display name="Decision"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[350.0, 185.0]">
             </property>
             <port name="satisfactionInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>

@@ -27,8 +27,10 @@ public final class AffectiveDecision extends TypedCompositeActor {
 
     private static final String SATISFACTION_CONNECTOR = "satisfactionConnector";
     private static final String SATISFACTION_CONNECTOR_DISP = "Epistemics Connector";
-    private static final String SATISFACTION_ACTOR = "Satisfaction";
-    private static final String DECISION_ACTOR = "Decision";
+    private static final String SATISFACTION_ACTOR = "satisfaction";
+    private static final String SATISFACTION_ACTOR_DISP = "Satisfaction";
+    private static final String DECISION_ACTOR = "decision";
+    private static final String DECISION_ACTOR_DISP = "Decision";
 
     private static final String SATISFACTION_WEIGHT_PROPERTY = "satisfaction_weight";
 
@@ -77,9 +79,12 @@ public final class AffectiveDecision extends TypedCompositeActor {
         satisfactionConnector = new FileWeightDataConnector(this, SATISFACTION_CONNECTOR);
         satisfactionConnector.setDisplayName(SATISFACTION_CONNECTOR_DISP);
         satisfactionConnector.setWeightRelation(SATISFACTION_WEIGHT_PROPERTY);
+
         satisfaction = new Satisfaction(this, SATISFACTION_ACTOR);
+        satisfaction.setDisplayName(SATISFACTION_ACTOR_DISP);
 
         decision = new MaxSatisfactionDecision(this, DECISION_ACTOR);
+        decision.setDisplayName(DECISION_ACTOR_DISP);
 
         connect(satisfactionConnector.weightOutput, satisfaction.weight);
         connect(useIntentionsInput, satisfaction.useIntentions);
