@@ -6,14 +6,13 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
+import org.bitbucket.marrs.sico.actor.lib.connect.FileSimilarityDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.encode.Encoding;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
-import ptolemy.actor.TypedIORelation;
 import ptolemy.actor.lib.Discard;
-import ptolemy.actor.lib.Expression;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
@@ -26,12 +25,10 @@ public final class Similarity extends TypedCompositeActor {
     private static final String SIMILARITY_TOTAL_OUT = "Similarity total";
 
     private static final String FEATURE_SINK = "featureSink";
+    private static final String SIMILARITY_DATA_CONNECTOR = "similarityDataConnector";
+    private static final String SIMILARITY_DATA_CONNECTOR_DISP = "Epistemics Connector";
     private static final String SELF_ENCODER_ACTOR = "Encoder Self";
     private static final String DISTANCE_ACTOR = "Similarity Distance";
-    private static final String SELF_SOURCE = "Features self";
-    private static final String WEIGHTS_SOURCE = "Weights";
-
-    private static final String WEIGHTS_CONNECTION = "weightsConnection";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}.
@@ -77,8 +74,10 @@ public final class Similarity extends TypedCompositeActor {
      */
     public TypedIOPort similarityOutputTotal;
 
-    private final Expression selfSource;
-    private final Expression weightsSource;
+    public FileSimilarityDataConnector similarityDataConnector;
+    public Discard featureSink;
+    public Encoding selfEncoding;
+    public SimilarityDistance similarityDistance;
 
     public Similarity(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
@@ -93,17 +92,19 @@ public final class Similarity extends TypedCompositeActor {
         similarityOutput = createRecordOutputPort(this, SIMILARITY_OUT);
         similarityOutputTotal = createTypedOutputPort(this, SIMILARITY_TOTAL_OUT, FUZZY_WEIGHT);
 
-        Discard featureSink = new Discard(this, FEATURE_SINK);
+        featureSink = new Discard(this, FEATURE_SINK);
 
-        selfSource = new Expression(this, SELF_SOURCE);
-        weightsSource = new Expression(this, WEIGHTS_SOURCE);
+        similarityDataConnector = new FileSimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
+        similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
 
-        Encoding selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
-        SimilarityDistance similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
+        selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
+        similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
 
         connect(featuresInput, featureSink.input);
 
-        connect(selfSource.output, selfEncoding.featureInput);
+        connect(similarityDataConnector.featuresSelfOutput, selfEncoding.featureInput);
+        connect(similarityDataConnector.similarityWeightsOutput, similarityDistance.simmilarityWeightInput);
+        connect(similarityDataConnector.dissimilarityWeightsOutput, similarityDistance.dissimmilarityWeightInput);
 
         connect(selfEncoding.ethicsOutput, similarityDistance.ethicsInputSelf);
         connect(selfEncoding.affordancesOutput, similarityDistance.affordancesInputSelf);
@@ -115,20 +116,7 @@ public final class Similarity extends TypedCompositeActor {
         connect(aestheticsInput, similarityDistance.aestheticsInput);
         connect(epistemicsInput, similarityDistance.epistemicsInput);
 
-        TypedIORelation weightsConn = new TypedIORelation(this, WEIGHTS_CONNECTION);
-        weightsSource.output.link(weightsConn);
-        similarityDistance.simmilarityWeightInput.link(weightsConn);
-        similarityDistance.dissimmilarityWeightInput.link(weightsConn);
-
         connect(similarityDistance.getSimilarityOutput(), similarityOutput);
         connect(similarityDistance.getSimilarityOutputTotal(), similarityOutputTotal);
-    }
-
-    public Expression getSelfSource() {
-        return selfSource;
-    }
-
-    public Expression getWeightsSource() {
-        return weightsSource;
     }
 }

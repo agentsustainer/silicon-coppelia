@@ -100,13 +100,20 @@ public final class Encoding extends TypedCompositeActor {
      */
     public TypedIOPort epistemicsOutputTotal;
 
+    public TypedIORelation featureRelation;
+
+    public DomainEncoder ethicsEncoder;
+    public DomainEncoder affordancesEncoder;
+    public DomainEncoder aestheticsEncoder;
+    public DomainEncoder epistemicsEncoder;
+
     public Encoding(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
 
         featureInput = createRecordInputPort(this, FEATURES_IN);
         featureInput.setDisplayName(FEATURES_IN_DISP);
 
-        TypedIORelation featureRelation = new TypedIORelation(this, FEATURE_RELATION);
+        featureRelation = new TypedIORelation(this, FEATURE_RELATION);
         featureInput.link(featureRelation);
 
         ethicsOutput = createRecordOutputPort(this, DomainPort.ETHICS.outputName);
@@ -129,23 +136,21 @@ public final class Encoding extends TypedCompositeActor {
         epistemicsOutputTotal = createTypedOutputPort(this, DomainPort.EPISTEMICS.outputNameTotal, FUZZY_WEIGHT);
         epistemicsOutputTotal.setDisplayName(DomainPort.EPISTEMICS.outputDisplayNameTotal);
 
-        DomainEncoder ethicsEncoder = new LookupDomainEncoder(this, ETHICS_ENCODER);
+        ethicsEncoder = new LookupDomainEncoder(this, ETHICS_ENCODER);
         ethicsEncoder.getFeatureInput().link(featureRelation);
+        affordancesEncoder = new LookupDomainEncoder(this, AFFORDANCES_ENCODER);
+        affordancesEncoder.getFeatureInput().link(featureRelation);
+        aestheticsEncoder = new LookupDomainEncoder(this, AESTHETICS_ENCODER);
+        aestheticsEncoder.getFeatureInput().link(featureRelation);
+        epistemicsEncoder = new LookupDomainEncoder(this, EPISTEMICS_ENCODER);
+        epistemicsEncoder.getFeatureInput().link(featureRelation);
+
         connect(ethicsOutput, ethicsEncoder.getOutput());
         connect(ethicsOutputTotal, ethicsEncoder.getOutputAggregate());
-
-        DomainEncoder affordancesEncoder = new LookupDomainEncoder(this, AFFORDANCES_ENCODER);
-        affordancesEncoder.getFeatureInput().link(featureRelation);
         connect(affordancesOutput, affordancesEncoder.getOutput());
         connect(affordancesOutputTotal, affordancesEncoder.getOutputAggregate());
-
-        DomainEncoder aestheticsEncoder = new LookupDomainEncoder(this, AESTHETICS_ENCODER);
-        aestheticsEncoder.getFeatureInput().link(featureRelation);
         connect(aestheticsOutput, aestheticsEncoder.getOutput());
         connect(aestheticsOutputTotal, aestheticsEncoder.getOutputAggregate());
-
-        DomainEncoder epistemicsEncoder = new LookupDomainEncoder(this, EPISTEMICS_ENCODER);
-        epistemicsEncoder.getFeatureInput().link(featureRelation);
         connect(epistemicsOutput, epistemicsEncoder.getOutput());
         connect(epistemicsOutputTotal, epistemicsEncoder.getOutputAggregate());
     }

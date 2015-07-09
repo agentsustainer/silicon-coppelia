@@ -106,5 +106,46 @@
         },
         "relation": "satisfaction_weight",
         "value": "0.5"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+        },
+        "relation": "features",
+        "value": "{
+                \"Money\" : 0.0
+            }"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+        },
+        "relation": "similarity_weights",
+        "value": "{
+                \"ethicsIndicative\" = 0.1,
+                \"ethicsCounter\" = 0.1,
+                \"affordancesIndicative\" = 0.1,
+                \"affordancesCounter\" = 0.1,
+                \"aestheticsIndicative\" = 0.1,
+                \"aestheticsCounter\" = 0.1,
+                \"epistemicsIndicative\" = 0.1,
+                \"epistemicsCounter\" = 0.1
+            }"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+        },
+        "relation": "dissimilarity_weights",
+        "value": "{
+                \"ethicsIndicative\" = 0.1,
+                \"ethicsCounter\" = 0.1,
+                \"affordancesIndicative\" = 0.1,
+                \"affordancesCounter\" = 0.1,
+                \"aestheticsIndicative\" = 0.1,
+                \"aestheticsCounter\" = 0.1,
+                \"epistemicsIndicative\" = 0.1,
+                \"epistemicsCounter\" = 0.1
+            }"
     } ]
 }

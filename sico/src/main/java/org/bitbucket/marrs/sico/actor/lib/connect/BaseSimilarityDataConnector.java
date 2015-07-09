@@ -13,8 +13,8 @@ import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
-import ptolemy.data.StringToken;
 import ptolemy.data.Token;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
@@ -29,9 +29,16 @@ public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
     private static final Gson GSON = new Gson();
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();
 
+    private static final String FEATURES_OUTPUT = "featuresOutput";
+    private static final String FEATURES_OUTPUT_DISP = "Features";
+    private static final String SIMILARITY_WEIGHTS_OUTPUT = "similarityWeightsOutput";
+    private static final String SIMILARITY_WEIGHTS_OUTPUT_DISP = "Similarity Weights";
+    private static final String DISSIMILARITY_WEIGHTS_OUTPUT = "dissimilarityWeightsOutput";
+    private static final String DISSIMILARITY_WEIGHTS_OUTPUT_DISP = "Dissimilarity Weights";
+
     private static final String FEATURES_RELATION = "features";
-    private static final String SIMILARITY_WEIGHTS_RELATION = "similarityWeights";
-    private static final String DISSIMILARITY_WEIGHTS_RELATION = "dissimilarityWeights";
+    private static final String SIMILARITY_WEIGHTS_RELATION = "similarity_weights";
+    private static final String DISSIMILARITY_WEIGHTS_RELATION = "dissimilarity_weights";
 
     /**
      * Output port for feature - action associations. The output is of type
@@ -77,9 +84,12 @@ public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
     public BaseSimilarityDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        featuresSelfOutput = createRecordOutputPort(this, "featureToActionOutput");
-        similarityWeightsOutput = createRecordOutputPort(this, "actionOutput");
-        dissimilarityWeightsOutput = createRecordOutputPort(this, "actionToGoalOutput");
+        featuresSelfOutput = createRecordOutputPort(this, FEATURES_OUTPUT);
+        featuresSelfOutput.setDisplayName(FEATURES_OUTPUT_DISP);
+        similarityWeightsOutput = createRecordOutputPort(this, SIMILARITY_WEIGHTS_OUTPUT);
+        similarityWeightsOutput.setDisplayName(SIMILARITY_WEIGHTS_OUTPUT_DISP);
+        dissimilarityWeightsOutput = createRecordOutputPort(this, DISSIMILARITY_WEIGHTS_OUTPUT);
+        dissimilarityWeightsOutput.setDisplayName(DISSIMILARITY_WEIGHTS_OUTPUT_DISP);
     }
 
     @Override
@@ -102,19 +112,18 @@ public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
         dissimilarityWeightsOutput.send(0, toRecord(dissimilarityWeightsMap));
     }
 
-    protected abstract List<ConceptMeta> querySelf();
+    protected abstract List<ConceptMeta> querySelf() throws IllegalActionException;
 
-    private RecordToken toRecord(Map<String, ?> map) throws IllegalActionException {
+    private RecordToken toRecord(Map<String, Double> map) throws IllegalActionException {
         Map<String, Token> recordMap = map.entrySet().stream()
                 .collect(Collectors.toMap(Entry::getKey, this::valueToToken));
 
         return new RecordToken(recordMap);
     }
 
-    private Token valueToToken(Entry<String, ?> entry) {
-        Gson gson = GSON;
-        Object value = entry.getValue();
+    private Token valueToToken(Entry<String, Double> entry) {
+        Double value = entry.getValue();
 
-        return new StringToken(gson.toJson(value));
+        return new DoubleToken(value);
     }
 }

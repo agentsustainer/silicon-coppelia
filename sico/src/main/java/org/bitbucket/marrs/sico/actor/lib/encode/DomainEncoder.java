@@ -5,10 +5,7 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
-import ptolemy.actor.NoRoomException;
-import ptolemy.actor.NoTokenException;
 import ptolemy.actor.TypedIOPort;
-import ptolemy.data.RecordToken;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
@@ -27,14 +24,6 @@ public abstract class DomainEncoder extends MultiRecordTransformation<FuzzyWeigh
 
         featureInput = getInput(0);
         featureInput.setTypeAtMost(BaseType.RECORD);
-    }
-
-    protected RecordToken readInput() throws NoTokenException, IllegalActionException {
-        return (RecordToken) featureInput.get(0);
-    }
-
-    protected void sendOutput(RecordToken token) throws NoRoomException, IllegalActionException {
-        output.send(0, token);
     }
 
     public TypedIOPort getFeatureInput() {
