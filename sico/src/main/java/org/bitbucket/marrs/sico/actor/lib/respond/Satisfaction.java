@@ -42,8 +42,8 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
     private static final List<String> INPUTS = ImmutableList.of(USE_INTENTIONS_IN, TRADEOFF_IN);
     private static final List<Type> INPUT_TYPES = ImmutableList.of(FUZZY_WEIGHT, BaseType.DOUBLE);
 
-    private static final String STATISFACTION_OUT_DISP = "Satisfaction";
-    private static final String STATISFACTION_OUT_TOTAL_DISP = "Satisfaction total";
+    private static final String SATISFACTION_OUT_DISP = "Satisfaction";
+    private static final String SATISFACTION_OUT_TOTAL_DISP = "Satisfaction total";
 
     /**
      * Input port for the use intentions. The input is a record with fuzzy
@@ -74,8 +74,8 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
 
         this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
 
-        getOutput().setDisplayName(STATISFACTION_OUT_DISP);
-        getOutputAggregate().setDisplayName(STATISFACTION_OUT_TOTAL_DISP);
+        getOutput().setDisplayName(SATISFACTION_OUT_DISP);
+        getOutputAggregate().setDisplayName(SATISFACTION_OUT_TOTAL_DISP);
     }
 
     @Override
