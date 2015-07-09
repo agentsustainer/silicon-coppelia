@@ -20,15 +20,21 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 public final class Similarity extends TypedCompositeActor {
 
-    private static final String FEATURES_IN = "Features";
-    private static final String SIMILARITY_OUT = "Similarity";
-    private static final String SIMILARITY_TOTAL_OUT = "Similarity total";
+    private static final String FEATURES_IN = "featuresInput";
+    private static final String FEATURES_IN_DISP = "Features";
+    private static final String SIMILARITY_OUT = "similarityOutput";
+    private static final String SIMILARITY_OUT_DISP = "Similarity";
+    private static final String SIMILARITY_TOTAL_OUT = "similarityOutputTotal";
+    private static final String SIMILARITY_TOTAL_OUT_DISP = "Similarity Total";
 
     private static final String FEATURE_SINK = "featureSink";
+    private static final String FEATURE_SINK_DISP = "Discard";
     private static final String SIMILARITY_DATA_CONNECTOR = "similarityDataConnector";
     private static final String SIMILARITY_DATA_CONNECTOR_DISP = "Epistemics Connector";
-    private static final String SELF_ENCODER_ACTOR = "Encoder Self";
-    private static final String DISTANCE_ACTOR = "Similarity Distance";
+    private static final String SELF_ENCODER_ACTOR = "selfEncoding";
+    private static final String SELF_ENCODER_ACTOR_DISP = "Encoding Self";
+    private static final String DISTANCE_ACTOR = "similarityDistance";
+    private static final String DISTANCE_ACTOR_DISP = "Similarity Distance";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}.
@@ -83,22 +89,32 @@ public final class Similarity extends TypedCompositeActor {
         super(container, name);
 
         featuresInput = createRecordInputPort(this, FEATURES_IN);
+        featuresInput.setDisplayName(FEATURES_IN_DISP);
 
         ethicsInput = createRecordInputPort(this, DomainPort.ETHICS.inputName);
+        ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);
         affordancesInput = createRecordInputPort(this, DomainPort.AFFORDANCES.inputName);
+        affordancesInput.setDisplayName(DomainPort.AFFORDANCES.inputDisplayName);
         aestheticsInput = createRecordInputPort(this, DomainPort.AESTHETICS.inputName);
+        aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
         epistemicsInput = createRecordInputPort(this, DomainPort.EPISTEMICS.inputName);
+        epistemicsInput.setDisplayName(DomainPort.EPISTEMICS.inputDisplayName);
 
         similarityOutput = createRecordOutputPort(this, SIMILARITY_OUT);
+        similarityOutput.setDisplayName(SIMILARITY_OUT_DISP);
         similarityOutputTotal = createTypedOutputPort(this, SIMILARITY_TOTAL_OUT, FUZZY_WEIGHT);
+        similarityOutputTotal.setDisplayName(SIMILARITY_TOTAL_OUT_DISP);
 
         featureSink = new Discard(this, FEATURE_SINK);
+        featureSink.setDisplayName(FEATURE_SINK_DISP);
 
         similarityDataConnector = new FileSimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
         similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
 
         selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
+        selfEncoding.setDisplayName(SELF_ENCODER_ACTOR_DISP);
         similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
+        similarityDistance.setDisplayName(DISTANCE_ACTOR_DISP);
 
         connect(featuresInput, featureSink.input);
 
