@@ -28,7 +28,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 import com.google.gson.Gson;
 
-public abstract class BaseAppraisalDataConnector extends ParameterDataConnector {
+public abstract class BaseAppraisalDataConnector extends LinearModelDataConnector {
 
     private static final AssociationMeta EMPTY_METADATA = new AssociationMeta(null, null, "0.0", "0.0");
 

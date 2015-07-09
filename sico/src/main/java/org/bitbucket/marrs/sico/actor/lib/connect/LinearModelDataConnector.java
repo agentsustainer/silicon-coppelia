@@ -26,7 +26,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public abstract class ParameterDataConnector extends TypedAtomicActor {
+public abstract class LinearModelDataConnector extends TypedAtomicActor {
 
     private static final Type DOUBLE_LIST_TYPE = new TypeToken<List<Double>>() {/**/}.getType();
     private static final Type STRING_TO_INT_MAP_TYPE = new TypeToken<Map<String, Integer>>() {/**/}.getType();
@@ -54,7 +54,7 @@ public abstract class ParameterDataConnector extends TypedAtomicActor {
     private String matrixRelation;
     private String rowMappingRelation;
 
-    public ParameterDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+    public LinearModelDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
         weightMatrixOutput = createTypedOutputPort(this, "weightMatrixOutput", BaseType.DOUBLE_MATRIX);

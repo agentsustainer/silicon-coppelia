@@ -16,7 +16,7 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-public class FileParameterDataConnector extends ParameterDataConnector {
+public class FileParameterDataConnector extends LinearModelDataConnector {
 
     private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
 
