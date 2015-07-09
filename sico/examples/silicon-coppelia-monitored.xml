@@ -691,12 +691,12 @@
         </port>
         <entity name="featureSink" class="ptolemy.actor.lib.Discard">
             <display name="Discard"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[110.0, 380.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[100.0, 380.0]">
             </property>
         </entity>
-        <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
+        <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileLinearModelDataConnector">
             <display name="Epistemics Connector"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 380.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 380.0]">
             </property>
         </entity>
         <entity name="engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement">
@@ -774,6 +774,16 @@
                 </property>
             </port>
         </entity>
+        <entity name="idtConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector">
+            <display name="Epistemics Connector"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[660.0, 220.0]">
+            </property>
+            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+                </property>
+            </port>
+        </entity>
         <entity name="tradeoff" class="org.bitbucket.marrs.sico.actor.lib.respond.IDT">
             <display name="IDT"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[660.0, 370.0]">
@@ -804,40 +814,10 @@
                 </property>
             </port>
         </entity>
-        <entity name="Weight" class="ptolemy.actor.lib.Const">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="0.5">
-            </property>
-            <doc>Create a constant sequence.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[660.0, 270.0]">
-            </property>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
-                </property>
-            </port>
-            <port name="trigger" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
-                </property>
-            </port>
-        </entity>
-        <relation name="_R10" class="ptolemy.actor.TypedIORelation">
-            <vertex name="vertex" value="[535.0, 370.0]">
+        <relation name="_R11" class="ptolemy.actor.TypedIORelation">
+            <vertex name="vertex" value="[540.0, 370.0]">
             </vertex>
         </relation>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="tradeoff.weight" relation="relation"/>
-        <link port="Weight.output" relation="relation"/>
     </entity>
     <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentions">
         <property name="_location" class="ptolemy.kernel.util.Location" value="[745.0, 265.0]">
@@ -919,7 +899,7 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[250.0, -5.0]">
             </property>
         </entity>
-        <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
+        <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileLinearModelDataConnector">
             <display name="Epistemics Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[380.0, 375.0]">
             </property>
@@ -1259,6 +1239,11 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[548.5, 140.0]">
             </property>
         </port>
+        <entity name="satisfactionConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector">
+            <display name="Epistemics Connector"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 295.0]">
+            </property>
+        </entity>
         <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction">
             <property name="_location" class="ptolemy.kernel.util.Location" value="[163.5, 150.0]">
             </property>
@@ -1292,32 +1277,6 @@
                 </property>
             </port>
         </entity>
-        <entity name="Weight" class="ptolemy.actor.lib.Const">
-            <doc>Create a constant sequence.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[128.5, 240.0]">
-            </property>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="trigger" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="Satisfaction.weight" relation="relation"/>
-        <link port="Weight.output" relation="relation"/>
     </entity>
     <entity name="Features" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>

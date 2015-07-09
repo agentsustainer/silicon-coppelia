@@ -1,0 +1,120 @@
+package org.bitbucket.marrs.sico.actor.lib.connect;
+
+import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+
+import java.lang.reflect.Type;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.stream.Collectors;
+
+import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+
+import ptolemy.actor.TypedAtomicActor;
+import ptolemy.actor.TypedIOPort;
+import ptolemy.data.RecordToken;
+import ptolemy.data.StringToken;
+import ptolemy.data.Token;
+import ptolemy.data.type.BaseType;
+import ptolemy.kernel.CompositeEntity;
+import ptolemy.kernel.util.IllegalActionException;
+import ptolemy.kernel.util.NameDuplicationException;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
+
+    private static final Gson GSON = new Gson();
+    private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();
+
+    private static final String FEATURES_RELATION = "features";
+    private static final String SIMILARITY_WEIGHTS_RELATION = "similarityWeights";
+    private static final String DISSIMILARITY_WEIGHTS_RELATION = "dissimilarityWeights";
+
+    /**
+     * Output port for feature - action associations. The output is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
+     */
+    public TypedIOPort featuresSelfOutput;
+
+    /**
+     * Output port for data about the actions. The output is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are JSON strings that hold data about the actions. The JSON strings
+     * contain a JSON object describing the action in the property "concept",
+     * the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort similarityWeightsOutput;
+
+    /**
+     * Output port for action - goal associations. The output is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are arrays of JSON string tuples that describe the associations of
+     * actions with the goals.
+     * <p>
+     * The first entry in the tuple is a JSON object that contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2" and the truth value of
+     * the association in the property "truthValue".
+     * <p>
+     * The second entry in the tuple is a JSON object that contains a JSON
+     * object describing data related to the association. It contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2", the name of the data in
+     * the property "relation" and a string representation of the value of the
+     * data in the property "value".
+     */
+    public TypedIOPort dissimilarityWeightsOutput;
+
+    public BaseSimilarityDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        super(container, name);
+
+        featuresSelfOutput = createRecordOutputPort(this, "featureToActionOutput");
+        similarityWeightsOutput = createRecordOutputPort(this, "actionOutput");
+        dissimilarityWeightsOutput = createRecordOutputPort(this, "actionToGoalOutput");
+    }
+
+    @Override
+    public void fire() throws IllegalActionException {
+        super.fire();
+
+        List<ConceptMeta> selfMeta = querySelf();
+
+        String featuresJson = find(FEATURES_RELATION, selfMeta).getValue();
+        Map<String, Double> featuresMap = GSON.fromJson(featuresJson, DOUBLE_MAP_TYPE);
+
+        String similarityWeightsJson = find(SIMILARITY_WEIGHTS_RELATION, selfMeta).getValue();
+        Map<String, Double> similarityWeightsMap = GSON.fromJson(similarityWeightsJson, DOUBLE_MAP_TYPE);
+
+        String dissimilarityWeightsJson = find(DISSIMILARITY_WEIGHTS_RELATION, selfMeta).getValue();
+        Map<String, Double> dissimilarityWeightsMap = GSON.fromJson(dissimilarityWeightsJson, DOUBLE_MAP_TYPE);
+
+        featuresSelfOutput.send(0, toRecord(featuresMap));
+        similarityWeightsOutput.send(0, toRecord(similarityWeightsMap));
+        dissimilarityWeightsOutput.send(0, toRecord(dissimilarityWeightsMap));
+    }
+
+    protected abstract List<ConceptMeta> querySelf();
+
+    private RecordToken toRecord(Map<String, ?> map) throws IllegalActionException {
+        Map<String, Token> recordMap = map.entrySet().stream()
+                .collect(Collectors.toMap(Entry::getKey, this::valueToToken));
+
+        return new RecordToken(recordMap);
+    }
+
+    private Token valueToToken(Entry<String, ?> entry) {
+        Gson gson = GSON;
+        Object value = entry.getValue();
+
+        return new StringToken(gson.toJson(value));
+    }
+}

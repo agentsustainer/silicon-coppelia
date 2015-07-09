@@ -9,14 +9,14 @@ import java.util.Map;
 import org.bitbucket.marrs.sico.actor.lib.util.JsonFileLookup;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import com.google.common.reflect.TypeToken;
-
 import ptolemy.data.expr.Parameter;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
-public class FileParameterDataConnector extends LinearModelDataConnector {
+import com.google.common.reflect.TypeToken;
+
+public class FileWeightDataConnector extends WeightDataConnector {
 
     private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
 
@@ -27,7 +27,7 @@ public class FileParameterDataConnector extends LinearModelDataConnector {
 
     public Parameter selfFileNameParameter;
 
-    public FileParameterDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+    public FileWeightDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
         this.selfFileNameParameter = createStringParameter(this, SELF_LOOKUP_FILE, SELF_LOOKUP_PATH);

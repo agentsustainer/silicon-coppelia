@@ -2,6 +2,10 @@ package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
+
+import org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
+
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.type.BaseType;
@@ -21,8 +25,12 @@ public final class AffectiveDecision extends TypedCompositeActor {
     private static final String ACTION_OUT = "actionOutput";
     private static final String ACTION_OUT_DISP = "Action";
 
+    private static final String SATISFACTION_CONNECTOR = "satisfactionConnector";
+    private static final String SATISFACTION_CONNECTOR_DISP = "Epistemics Connector";
     private static final String SATISFACTION_ACTOR = "Satisfaction";
     private static final String DECISION_ACTOR = "Decision";
+
+    private static final String SATISFACTION_WEIGHT_PROPERTY = "satisfaction_weight";
 
     /**
      * Input port for the use intentions. The input is a record with fuzzy
@@ -49,8 +57,8 @@ public final class AffectiveDecision extends TypedCompositeActor {
      */
     public TypedIOPort actionOutput;
 
+    public WeightDataConnector satisfactionConnector;
     public Satisfaction satisfaction;
-
     public MaxSatisfactionDecision decision;
 
     public AffectiveDecision(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -66,9 +74,14 @@ public final class AffectiveDecision extends TypedCompositeActor {
         actionOutput = createTypedOutputPort(this, ACTION_OUT, BaseType.STRING);
         actionOutput.setDisplayName(ACTION_OUT_DISP);
 
+        satisfactionConnector = new FileWeightDataConnector(this, SATISFACTION_CONNECTOR);
+        satisfactionConnector.setDisplayName(SATISFACTION_CONNECTOR_DISP);
+        satisfactionConnector.setWeightRelation(SATISFACTION_WEIGHT_PROPERTY);
         satisfaction = new Satisfaction(this, SATISFACTION_ACTOR);
+
         decision = new MaxSatisfactionDecision(this, DECISION_ACTOR);
 
+        connect(satisfactionConnector.weightOutput, satisfaction.weight);
         connect(useIntentionsInput, satisfaction.useIntentions);
         connect(tradeoffInput, satisfaction.tradeoff);
 

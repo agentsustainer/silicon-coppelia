@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static com.google.common.base.Preconditions.checkState;
+import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
@@ -83,13 +84,6 @@ public abstract class LinearModelDataConnector extends TypedAtomicActor {
     }
 
     protected abstract List<ConceptMeta> querySelf() throws IllegalActionException;
-
-    private ConceptMeta find(String relation, List<ConceptMeta> selfMeta) throws IllegalActionException {
-        return selfMeta.stream()
-                .filter(m -> m.getRelation().equals(relation))
-                .findFirst()
-                .orElseThrow(() -> new IllegalActionException(this, "No metadata with relation " + relation + " for self"));
-    }
 
     public void setRows(int rows) {
         this.rows = rows;

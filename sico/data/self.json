@@ -92,5 +92,19 @@
                 \"bea_irr\" = 23,
                 \"ugl_rel\" = 24,
                 \"ugl_irr\" = 25 }"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+        },
+        "relation": "idt_weight",
+        "value": "0.5"
+    }, {
+        "concept": {
+            "name" : "self",
+            "truthValue" : 1.0
+        },
+        "relation": "satisfaction_weight",
+        "value": "0.5"
     } ]
 }
