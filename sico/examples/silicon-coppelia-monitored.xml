@@ -38,7 +38,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.6250655479811221">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{900.0000000000001, 379.97008703859063}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{900.0, 379.97008703859063}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -146,7 +146,7 @@
             </property>
         </port>
         <entity name="connector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileAppraisalDataConnector">
-            <display name="Connector"/>
+            <display name="Epistemics connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[93.5, 150.0]">
             </property>
             <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
@@ -694,8 +694,8 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[110.0, 380.0]">
             </property>
         </entity>
-        <entity name="engagementConnector" class="ptolemy.actor.TypedCompositeActor">
-            <display name="Engagement Connector"/>
+        <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
+            <display name="Epistemics Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 380.0]">
             </property>
         </entity>
@@ -844,11 +844,11 @@
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 23, 1436, 877}, maximized=true}">
         </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 524]">
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1202, 767]">
         </property>
         <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 215.0}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{543.0, 336.5}">
         </property>
         <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -920,7 +920,7 @@
             </property>
         </entity>
         <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
-            <display name="Use Intentions Connector"/>
+            <display name="Epistemics Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[380.0, 375.0]">
             </property>
             <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">

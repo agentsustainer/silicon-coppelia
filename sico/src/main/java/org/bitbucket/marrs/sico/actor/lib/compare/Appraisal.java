@@ -39,7 +39,7 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String VALENCE_ACTOR = "valence";
     private static final String VALENCE_ACTOR_DISP = "Valence";
     private static final String CONNECTOR = "connector";
-    private static final String CONNECTOR_DISP = "Connector";
+    private static final String CONNECTOR_DISP = "Epistemics connector";
 
     public Appraisal(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);

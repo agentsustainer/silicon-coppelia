@@ -8,7 +8,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutpu
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.EngagementDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -20,6 +20,8 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 
 public final class Engagement extends TypedCompositeActor {
+
+    public static final int MODEL_DIM = 26;
 
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
@@ -43,11 +45,14 @@ public final class Engagement extends TypedCompositeActor {
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
     private static final String ENGAGEMENT_CONNECTOR = "engagementConnector";
-    private static final String ENGAGEMENT_CONNECTOR_DISP = "Engagement Connector";
+    private static final String ENGAGEMENT_CONNECTOR_DISP = "Epistemics Connector";
     private static final String ENGAGEMENT_ACTOR = "engagement";
     private static final String ENGAGEMENT_ACTOR_DISP = "Engagement";
     private static final String IDT_ACTOR = "tradeoff";
     private static final String IDT_ACTOR_DISP = "Tradeoff";
+
+    private static final String WEIGHT_MATRIX_PROPERTY = "engagement_weight_matrix";
+    private static final String ROW_MAPPING_PROPERTY = "engagement_row_mapping";
 
     public TypedIOPort featuresInput;
     public TypedIOPort aestheticsInput;
@@ -62,7 +67,7 @@ public final class Engagement extends TypedCompositeActor {
     public TypedIOPort tradeoffOutputTotal;
 
     public Discard featureSink;
-    public EngagementDataConnector engagementConnector;
+    public FileParameterDataConnector engagementConnector;
     public LinearModelEngagement engagement;
     public IDT tradeoff;
 
@@ -99,7 +104,10 @@ public final class Engagement extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        engagementConnector = new EngagementDataConnector(this, ENGAGEMENT_CONNECTOR);
+        engagementConnector = new FileParameterDataConnector(this, ENGAGEMENT_CONNECTOR);
+        engagementConnector.setRows(MODEL_DIM);
+        engagementConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
+        engagementConnector.setRowMappingRelation(ROW_MAPPING_PROPERTY);
         engagementConnector.setDisplayName(ENGAGEMENT_CONNECTOR_DISP);
         engagement = new LinearModelEngagement(this, ENGAGEMENT_ACTOR);
         engagement.setDisplayName(ENGAGEMENT_ACTOR_DISP);

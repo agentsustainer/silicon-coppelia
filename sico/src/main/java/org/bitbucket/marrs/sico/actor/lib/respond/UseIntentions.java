@@ -36,9 +36,12 @@ public final class UseIntentions extends TypedCompositeActor {
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
     private static final String USE_INTENTIONS_CONNECTOR_ACTOR = "useIntentionsConnector";
-    private static final String USE_INTENTIONS_CONNECTOR_ACTOR_DISP = "Use Intentions Connector";
+    private static final String USE_INTENTIONS_CONNECTOR_ACTOR_DISP = "Epistemics Connector";
     private static final String USE_INTENTIONS_ACTOR = "useIntentions";
     private static final String USE_INTENTIONS_ACTOR_DISP = "Use intentions";
+
+    private static final String WEIGHT_MATRIX_PROPERTY = "use_intentions_weight_matrix";
+    private static final String ROW_MAPPING_PROPERTY = "use_intentions_row_mapping";
 
     public TypedIOPort featuresInput;
     public TypedIOPort aestheticsInput;
@@ -79,8 +82,8 @@ public final class UseIntentions extends TypedCompositeActor {
 
         useIntentionsConnector = new FileParameterDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
         useIntentionsConnector.setRows(MODEL_DIM);
-        useIntentionsConnector.setMatrixRelation("use_intentions_weight_matrix");
-        useIntentionsConnector.setRowMappingRelation("use_intentions_row_mapping");
+        useIntentionsConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
+        useIntentionsConnector.setRowMappingRelation(ROW_MAPPING_PROPERTY);
         useIntentionsConnector.setDisplayName(USE_INTENTIONS_CONNECTOR_ACTOR_DISP);
 
         useIntentions = new LinearModelUseIntentions(this, USE_INTENTIONS_ACTOR);

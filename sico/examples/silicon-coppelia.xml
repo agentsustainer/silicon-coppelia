@@ -146,7 +146,7 @@
             </property>
         </port>
         <entity name="connector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileAppraisalDataConnector">
-            <display name="Connector"/>
+            <display name="Epistemics connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[120.0, 145.0]">
             </property>
             <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
@@ -703,40 +703,10 @@
             <property name="_location" class="ptolemy.kernel.util.Location" value="[110.0, 380.0]">
             </property>
         </entity>
-        <entity name="engagementConnector" class="ptolemy.actor.TypedCompositeActor">
-            <display name="Engagement Connector"/>
+        <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
+            <display name="Epistemics Connector"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 380.0]">
             </property>
-            <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
-                </property>
-            </port>
-            <port name="rowMappingOutput" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 240.0}">
-                </property>
-            </port>
-            <entity name="empty5" class="ptolemy.actor.lib.Const">
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{0.0, 0.0}">
-                </property>
-                <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                    <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                    </property>
-                    <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
-                    </property>
-                </property>
-            </entity>
-            <entity name="empty6" class="ptolemy.actor.lib.Const">
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{0.0, 0.0}">
-                </property>
-                <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                    <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                    </property>
-                    <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
-                    </property>
-                </property>
-            </entity>
         </entity>
         <entity name="engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement">
             <display name="Engagement"/>
@@ -1170,6 +1140,11 @@
         <entity name="featureSink" class="ptolemy.actor.lib.Discard">
             <display name="Discard"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[250.0, -5.0]">
+            </property>
+        </entity>
+        <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileParameterDataConnector">
+            <display name="Epistemics Connector"/>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 405.0]">
             </property>
         </entity>
         <entity name="useIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelUseIntentions">
