@@ -86,9 +86,9 @@ public final class AffectiveDecision extends TypedCompositeActor {
         decision = new MaxSatisfactionDecision(this, DECISION_ACTOR);
         decision.setDisplayName(DECISION_ACTOR_DISP);
 
-        connect(satisfactionConnector.weightOutput, satisfaction.weight);
-        connect(useIntentionsInput, satisfaction.useIntentions);
-        connect(tradeoffInput, satisfaction.tradeoff);
+        connect(satisfactionConnector.weightOutput, satisfaction.weightInput);
+        connect(useIntentionsInput, satisfaction.useIntentionsInput);
+        connect(tradeoffInput, satisfaction.tradeoffInput);
 
         connect(actionsInput, decision.actionInput);
         connect(satisfaction.output, decision.satisfactionInput);

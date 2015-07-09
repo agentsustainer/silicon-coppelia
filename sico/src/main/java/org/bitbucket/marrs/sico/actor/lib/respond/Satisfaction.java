@@ -34,11 +34,11 @@ import com.google.common.collect.ImmutableList;
  */
 public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
 
-    private static final String USE_INTENTIONS_IN = "useIntentions";
+    private static final String USE_INTENTIONS_IN = "useIntentionsInput";
     private static final String USE_INTENTIONS_IN_DISP = "Use intentions";
-    private static final String TRADEOFF_IN = "tradeoff";
+    private static final String TRADEOFF_IN = "tradeoffInput";
     private static final String TRADEOFF_IN_DISP = "Tradeoff";
-    private static final String WEIGHT_IN = "weight";
+    private static final String WEIGHT_IN = "weightInput";
     private static final List<String> INPUTS = ImmutableList.of(USE_INTENTIONS_IN, TRADEOFF_IN);
     private static final List<Type> INPUT_TYPES = ImmutableList.of(FUZZY_WEIGHT, BaseType.DOUBLE);
 
@@ -50,29 +50,29 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
      * double weights, where the indicative value represents intention to use,
      * counter-indicative represents intention to not use a feature.
      */
-    public final TypedIOPort useIntentions;
+    public TypedIOPort useIntentionsInput;
 
     /**
      * Input port for the involvement-distance values. The input is a record
      * with double values.
      */
-    public final TypedIOPort tradeoff;
+    public TypedIOPort tradeoffInput;
 
     /**
      * Input port for the weight used in the satisfaction calculation. The input
      * is of type double.
      */
-    public final TypedIOPort weight;
+    public TypedIOPort weightInput;
 
     public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, BaseType.DOUBLE, INPUT_TYPES);
 
-        this.useIntentions = getInput(0);
-        this.useIntentions.setDisplayName(USE_INTENTIONS_IN_DISP);
-        this.tradeoff = getInput(1);
-        this.tradeoff.setDisplayName(TRADEOFF_IN_DISP);
+        this.useIntentionsInput = getInput(0);
+        this.useIntentionsInput.setDisplayName(USE_INTENTIONS_IN_DISP);
+        this.tradeoffInput = getInput(1);
+        this.tradeoffInput.setDisplayName(TRADEOFF_IN_DISP);
 
-        this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
+        this.weightInput = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
 
         getOutput().setDisplayName(SATISFACTION_OUT_DISP);
         getOutputAggregate().setDisplayName(SATISFACTION_OUT_TOTAL_DISP);
@@ -80,7 +80,7 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
 
     @Override
     protected Transformation<Token, DoubleToken> getTransformation() throws IllegalActionException {
-        DoubleToken weightToken = DoubleToken.convert(weight.get(0));
+        DoubleToken weightToken = DoubleToken.convert(weightInput.get(0));
         SatisfactionFunction satisfaction = new SatisfactionFunction(weightToken.doubleValue());
 
         return (label, values) -> {
