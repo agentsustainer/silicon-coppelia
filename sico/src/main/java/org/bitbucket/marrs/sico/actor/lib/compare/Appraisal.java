@@ -5,7 +5,7 @@ import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.BaseAppraisalDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.AppraisalDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -69,7 +69,7 @@ public final class Appraisal extends TypedCompositeActor {
         TypedIOPort maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
-        BaseAppraisalDataConnector dataConnector = new BaseAppraisalDataConnector(this, CONNECTOR);
+        AppraisalDataConnector dataConnector = new AppraisalDataConnector(this, CONNECTOR);
         dataConnector.setRows(7);
         dataConnector.setMatrixRelation("relevance_weight_matrix");
         dataConnector.setRowMappingRelation("relevance_row_mapping");

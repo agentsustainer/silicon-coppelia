@@ -19,7 +19,7 @@ import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 
-public final class EpistemicsAppraisalDataSource implements DataSource {
+final class EpistemicsDataSource implements DataSource {
 
     private static final Gson GSON = new Gson();
     private static final Type CONCEPT_META_LIST_TYPE = new TypeToken<List<ConceptMeta>>() {/**/}.getType();
@@ -43,7 +43,7 @@ public final class EpistemicsAppraisalDataSource implements DataSource {
     private RestGet associationsRestGet;
     private RestGet associationMetaRestGet;
 
-    public EpistemicsAppraisalDataSource(String baseUrl) throws URISyntaxException {
+    EpistemicsDataSource(String baseUrl) throws URISyntaxException {
         conceptMetaRestGet = createRestGet(REST_CONCEPTMETA, baseUrl);
         associationsRestGet = createRestGet(REST_ASSOCIATION, baseUrl);
         associationMetaRestGet = createRestGet(REST_ASSOCIATIONMETA, baseUrl);

@@ -23,7 +23,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public final class BaseSimilarityDataConnector extends SwitchableDataSourceConnector {
+public final class SimilarityDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();
@@ -80,7 +80,7 @@ public final class BaseSimilarityDataConnector extends SwitchableDataSourceConne
      */
     public TypedIOPort dissimilarityWeightsOutput;
 
-    public BaseSimilarityDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+    public SimilarityDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
         featuresSelfOutput = createRecordOutputPort(this, FEATURES_OUTPUT);

@@ -6,7 +6,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
-import org.bitbucket.marrs.sico.actor.lib.connect.BaseSimilarityDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.SimilarityDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.encode.Encoding;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
@@ -80,7 +80,7 @@ public final class Similarity extends TypedCompositeActor {
      */
     public TypedIOPort similarityOutputTotal;
 
-    public BaseSimilarityDataConnector similarityDataConnector;
+    public SimilarityDataConnector similarityDataConnector;
     public Discard featureSink;
     public Encoding selfEncoding;
     public SimilarityDistance similarityDistance;
@@ -108,7 +108,7 @@ public final class Similarity extends TypedCompositeActor {
         this.featureSink = new Discard(this, FEATURE_SINK);
         this.featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        this.similarityDataConnector = new BaseSimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
+        this.similarityDataConnector = new SimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
         this.similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
 
         this.selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);

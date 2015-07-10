@@ -36,7 +36,7 @@ import com.google.common.reflect.TypeToken;
  * </ul>
  * Example files can be found in the <a href="file://data/">data folder</a>.
  */
-public final class FileAppraisalDataSource implements DataSource {
+final class FileDataSource implements DataSource {
 
     private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
     private static final Type ASSOCIATION_MAP_TYPE = new TypeToken<Map<String, List<Association>>>() {/**/}.getType();
@@ -55,7 +55,7 @@ public final class FileAppraisalDataSource implements DataSource {
     private final JsonFileLookup<List<ConceptMeta>, ?> goalMetaLookup;
     private final JsonFileLookup<List<ConceptMeta>, ?> selfLookup;
 
-    public FileAppraisalDataSource(URI actionsFilePath,
+    FileDataSource(URI actionsFilePath,
             URI actionMetaFilePath,
             URI actionGoalsFilePath,
             URI actionGoalsMetaFilePath,

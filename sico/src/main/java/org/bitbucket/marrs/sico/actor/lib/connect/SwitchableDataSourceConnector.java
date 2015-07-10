@@ -19,10 +19,9 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
         FILE {
             @Override
             DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-//                URI baseUri = new URIBuilder(stringValue(connector.dataDirParameter)).build();
                 String baseDir = stringValue(connector.dataDirParameter);
 
-                return new FileAppraisalDataSource(Paths.get(baseDir, ACTIONS_LOOKUP_FILE).toUri(),
+                return new FileDataSource(Paths.get(baseDir, ACTIONS_LOOKUP_FILE).toUri(),
                     Paths.get(baseDir, ACTION_META_LOOKUP_FILE).toUri(),
                     Paths.get(baseDir, ACTION_GOALS_LOOKUP_FILE).toUri(),
                     Paths.get(baseDir, ACTION_GOALS_META_LOOKUP_FILE).toUri(),
@@ -32,18 +31,17 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
         }, SELEMCA {
             @Override
             DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-                return new EpistemicsAppraisalDataSource(stringValue(connector.queryUrlParameter));
+                return new EpistemicsDataSource(stringValue(connector.epistemicsUrlParameter));
             }
         };
 
         abstract DataSource create(SwitchableDataSourceConnector connector) throws Exception;
     }
 
-    private static final String QUERY_URL = "queryUrl";
+    private static final String QUERY_URL = "epistemicsUrl";
+    private static final String DATA_DIR = "dataDirectory";
 
     private static final String DEFAULT_QUERY_URL = "http://localhost:8080/epistemics";
-
-    private static final String DATA_DIR = "dataDirectory";
     private static final String DEFAULT_DATA_DIR = "data/";
 
     private static final String ACTIONS_LOOKUP_FILE = "actions.json";
@@ -57,7 +55,7 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
      * Parameter for the URL of the epistemics engine. Defaults to
      * "http://localhost:8080/epistemics".
      */
-    public Parameter queryUrlParameter;
+    public Parameter epistemicsUrlParameter;
 
     /**
      * Parameter for the path to the file containing data for the associations
@@ -65,15 +63,19 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
      */
     public Parameter dataDirParameter;
 
-    private ChoiceParameter dataSourceParameter;
+    /**
+     * Parameter to choose which data source to use.
+     */
+    public ChoiceParameter dataSourceParameter;
+
     private DataSource dataSource;
 
     public SwitchableDataSourceConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        this.dataSourceParameter = new ChoiceParameter(container, name, DataSourceFactory.class);
+        this.dataSourceParameter = new ChoiceParameter(this, name, DataSourceFactory.class);
 
-        this.queryUrlParameter = createStringParameter(this, QUERY_URL, DEFAULT_QUERY_URL);
+        this.epistemicsUrlParameter = createStringParameter(this, QUERY_URL, DEFAULT_QUERY_URL);
         this.dataDirParameter = createStringParameter(this, DATA_DIR, DEFAULT_DATA_DIR);
     }
 
