@@ -30,7 +30,8 @@ public final class LookupDomainEncoder extends DomainEncoder {
 
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, List<Double>>>() {/**/}.getType();
 
-    private static final String LOOKUP_FILE = "lookupFile";
+    private static final String LOOKUP_FILE = "fileNameParameter";
+    private static final String LOOKUP_FILE_DISP = "Lookup file";
 
     private JsonFileLookup<List<Double>, ?> lookup;
 
@@ -42,7 +43,9 @@ public final class LookupDomainEncoder extends DomainEncoder {
 
     public LookupDomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
-        fileNameParameter = createStringParameter(this, LOOKUP_FILE);
+
+        this.fileNameParameter = createStringParameter(this, LOOKUP_FILE);
+        this.fileNameParameter.setDisplayName(LOOKUP_FILE_DISP);
     }
 
     @Override

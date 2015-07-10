@@ -38,8 +38,13 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
         abstract DataSource create(SwitchableDataSourceConnector connector) throws Exception;
     }
 
-    private static final String QUERY_URL = "epistemicsUrl";
-    private static final String DATA_DIR = "dataDirectory";
+    private static final String DATA_SOURCE = "dataSourceParameter";
+    private static final String DATA_SOURCE_DISP = "Data source";
+
+    private static final String QUERY_URL = "epistemicsUrlParameter";
+    private static final String QUERY_URL_DISP = "Epistemics Url";
+    private static final String DATA_DIR = "dataDirectoryParameter";
+    private static final String DATA_DIR_DISP = "Data Directory";
 
     private static final String DEFAULT_QUERY_URL = "http://localhost:8080/epistemics";
     private static final String DEFAULT_DATA_DIR = "data/";
@@ -73,10 +78,14 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
     public SwitchableDataSourceConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        this.dataSourceParameter = new ChoiceParameter(this, name, DataSourceFactory.class);
+        this.dataSourceParameter = new ChoiceParameter(this, DATA_SOURCE, DataSourceFactory.class);
+        this.dataSourceParameter.setDisplayName(DATA_SOURCE_DISP);
 
         this.epistemicsUrlParameter = createStringParameter(this, QUERY_URL, DEFAULT_QUERY_URL);
+        this.epistemicsUrlParameter.setDisplayName(QUERY_URL_DISP);
+
         this.dataDirParameter = createStringParameter(this, DATA_DIR, DEFAULT_DATA_DIR);
+        this.dataDirParameter.setDisplayName(DATA_DIR_DISP);
     }
 
     @Override
