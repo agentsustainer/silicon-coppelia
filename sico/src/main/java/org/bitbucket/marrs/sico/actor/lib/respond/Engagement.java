@@ -8,8 +8,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutpu
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.FileLinearModelDataConnector;
-import org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -72,7 +71,7 @@ public final class Engagement extends TypedCompositeActor {
     public TypedIOPort tradeoffOutputTotal;
 
     public Discard featureSink;
-    public FileLinearModelDataConnector engagementConnector;
+    public LinearModelDataConnector engagementConnector;
     public WeightDataConnector idtConnector;
     public LinearModelEngagement engagement;
     public IDT tradeoff;
@@ -111,7 +110,7 @@ public final class Engagement extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        engagementConnector = new FileLinearModelDataConnector(this, ENGAGEMENT_CONNECTOR);
+        engagementConnector = new LinearModelDataConnector(this, ENGAGEMENT_CONNECTOR);
         engagementConnector.setDisplayName(ENGAGEMENT_CONNECTOR_DISP);
         engagementConnector.setRows(MODEL_DIM);
         engagementConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
@@ -119,7 +118,7 @@ public final class Engagement extends TypedCompositeActor {
         engagement = new LinearModelEngagement(this, ENGAGEMENT_ACTOR);
         engagement.setDisplayName(ENGAGEMENT_ACTOR_DISP);
 
-        idtConnector = new FileWeightDataConnector(this, IDT_CONNECTOR);
+        idtConnector = new WeightDataConnector(this, IDT_CONNECTOR);
         idtConnector.setDisplayName(IDT_CONNECTOR_DISP);
         idtConnector.setWeightRelation(IDT_WEIGHT_PROPERTY);
         tradeoff = new IDT(this, IDT_ACTOR);

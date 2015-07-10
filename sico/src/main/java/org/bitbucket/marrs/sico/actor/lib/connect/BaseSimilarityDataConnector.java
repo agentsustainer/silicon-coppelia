@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
@@ -24,7 +23,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
+public final class BaseSimilarityDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();
@@ -96,7 +95,7 @@ public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
     public void fire() throws IllegalActionException {
         super.fire();
 
-        List<ConceptMeta> selfMeta = querySelf();
+        List<ConceptMeta> selfMeta = getDataSource().querySelf();
 
         String featuresJson = find(FEATURES_RELATION, selfMeta).getValue();
         Map<String, Double> featuresMap = GSON.fromJson(featuresJson, DOUBLE_MAP_TYPE);
@@ -111,8 +110,6 @@ public abstract class BaseSimilarityDataConnector extends TypedAtomicActor {
         similarityWeightsOutput.send(0, toRecord(similarityWeightsMap));
         dissimilarityWeightsOutput.send(0, toRecord(dissimilarityWeightsMap));
     }
-
-    protected abstract List<ConceptMeta> querySelf() throws IllegalActionException;
 
     private RecordToken toRecord(Map<String, Double> map) throws IllegalActionException {
         Map<String, Token> recordMap = map.entrySet().stream()

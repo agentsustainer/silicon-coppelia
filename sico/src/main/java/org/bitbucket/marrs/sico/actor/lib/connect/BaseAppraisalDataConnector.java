@@ -28,7 +28,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 import com.google.gson.Gson;
 
-public abstract class BaseAppraisalDataConnector extends LinearModelDataConnector {
+public final class BaseAppraisalDataConnector extends LinearModelDataConnector {
 
     private static final AssociationMeta EMPTY_METADATA = new AssociationMeta(null, null, "0.0", "0.0");
 
@@ -36,7 +36,7 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
      * Input for the features. The type of the port is {@link BaseType#RECORD}
      * with values of type {@link BaseType#DOUBLE}.
      */
-    public TypedIOPort featureInput;
+    public TypedIOPort featuresInput;
 
     /**
      * Output port for feature - action associations. The output is of type
@@ -92,19 +92,19 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
     public BaseAppraisalDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        featureInput = createRecordInputPort(this, "featureInput");
+        this.featuresInput = createRecordInputPort(this, "featuresInput");
 
-        featureToActionOutput = createRecordOutputPort(this, "featureToActionOutput");
-        actionOutput = createRecordOutputPort(this, "actionOutput");
-        actionToGoalOutput = createRecordOutputPort(this, "actionToGoalOutput");
-        goalOutput = createRecordOutputPort(this, "goalOutput");
+        this.featureToActionOutput = createRecordOutputPort(this, "featureToActionOutput");
+        this.actionOutput = createRecordOutputPort(this, "actionOutput");
+        this.actionToGoalOutput = createRecordOutputPort(this, "actionToGoalOutput");
+        this.goalOutput = createRecordOutputPort(this, "goalOutput");
     }
 
     @Override
     public void fire() throws IllegalActionException {
         super.fire();
 
-        RecordToken featuresRecord = (RecordToken) featureInput.get(0);
+        RecordToken featuresRecord = (RecordToken) featuresInput.get(0);
 
         Map<String, List<AssociationData>> featureActionsMap = new HashMap<>();
         Map<String, ConceptMeta> actionsMap = new HashMap<>();
@@ -112,7 +112,7 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
         Map<String, ConceptMeta> goalsMap = new HashMap<>();
 
         for (String featureName : featuresRecord.labelSet()) {
-            List<Association> actionLinks = queryActions(featureName);
+            List<Association> actionLinks = getDataSource().queryActions(featureName);
             if (actionLinks.isEmpty()) {
                 continue;
             }
@@ -126,7 +126,7 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
                     continue;
                 }
 
-                Optional<ConceptMeta> actionMeta = queryActionMeta(actionName);
+                Optional<ConceptMeta> actionMeta = getDataSource().queryActionMeta(actionName);
                 if (!actionMeta.isPresent()) {
                     actionLinkItr.remove();
                     continue;
@@ -134,16 +134,16 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
 
                 actionsMap.put(actionName, actionMeta.get());
 
-                List<Association> goalLinks = queryGoals(actionName);
+                List<Association> goalLinks = getDataSource().queryGoals(actionName);
                 Map<String, AssociationMeta> actionGoalsMetaMap = new HashMap<>();
                 for (Association goalLink : goalLinks) {
                     String goalName = getAssociate(goalLink, actionName);
-                    Optional<ConceptMeta> goalMeta = queryGoalMeta(goalName);
+                    Optional<ConceptMeta> goalMeta = getDataSource().queryGoalMeta(goalName);
                     if (!goalMeta.isPresent()) {
                         continue;
                     }
 
-                    AssociationMeta actionGoalMeta = queryActionGoalMeta(actionName, goalName);
+                    AssociationMeta actionGoalMeta = getDataSource().queryActionGoalMeta(actionName, goalName);
                     actionGoalsMetaMap.put(goalName, actionGoalMeta);
                     goalsMap.put(goalName, goalMeta.get());
                 }
@@ -159,16 +159,6 @@ public abstract class BaseAppraisalDataConnector extends LinearModelDataConnecto
         actionToGoalOutput.send(0, toRecord(actionGoalsMap));
         goalOutput.send(0, toRecord(goalsMap));
     }
-
-    protected abstract List<Association> queryActions(String featureName) throws IllegalActionException;
-
-    protected abstract Optional<ConceptMeta> queryActionMeta(String actionName) throws IllegalActionException;
-
-    protected abstract List<Association> queryGoals(String featureName) throws IllegalActionException;
-
-    protected abstract AssociationMeta queryActionGoalMeta(String actionName, String goalName) throws IllegalActionException;
-
-    protected abstract Optional<ConceptMeta> queryGoalMeta(String actionName) throws IllegalActionException;
 
     protected String getAssociate(Association association, String featureName) {
         String name1 = association.getConcept1().getName();

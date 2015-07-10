@@ -6,7 +6,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutpu
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.FileLinearModelDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -52,7 +52,7 @@ public final class UseIntentions extends TypedCompositeActor {
     public TypedIOPort useIntentionsOutputTotal;
 
     public Discard featureSink;
-    public FileLinearModelDataConnector useIntentionsConnector;
+    public LinearModelDataConnector useIntentionsConnector;
     public LinearModelUseIntentions useIntentions;
 
     public UseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -80,7 +80,7 @@ public final class UseIntentions extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        useIntentionsConnector = new FileLinearModelDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
+        useIntentionsConnector = new LinearModelDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
         useIntentionsConnector.setRows(MODEL_DIM);
         useIntentionsConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
         useIntentionsConnector.setRowMappingRelation(ROW_MAPPING_PROPERTY);

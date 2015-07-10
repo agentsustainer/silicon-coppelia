@@ -5,7 +5,7 @@ import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.FileAppraisalDataConnector;
+import org.bitbucket.marrs.sico.actor.lib.connect.BaseAppraisalDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -69,7 +69,7 @@ public final class Appraisal extends TypedCompositeActor {
         TypedIOPort maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
-        FileAppraisalDataConnector dataConnector = new FileAppraisalDataConnector(this, CONNECTOR);
+        BaseAppraisalDataConnector dataConnector = new BaseAppraisalDataConnector(this, CONNECTOR);
         dataConnector.setRows(7);
         dataConnector.setMatrixRelation("relevance_weight_matrix");
         dataConnector.setRowMappingRelation("relevance_row_mapping");
@@ -82,7 +82,7 @@ public final class Appraisal extends TypedCompositeActor {
         Valence valence = new Valence(this, VALENCE_ACTOR);
         valence.setDisplayName(VALENCE_ACTOR_DISP);
 
-        connect(featuresInput, dataConnector.featureInput);
+        connect(featuresInput, dataConnector.featuresInput);
         connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
         connect(dataConnector.actionOutput, utility.actionInput);
         connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);

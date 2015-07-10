@@ -8,7 +8,6 @@ import java.util.List;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.type.BaseType;
@@ -18,7 +17,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 import com.google.gson.Gson;
 
-public abstract class WeightDataConnector extends TypedAtomicActor {
+public class WeightDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
 
@@ -41,15 +40,13 @@ public abstract class WeightDataConnector extends TypedAtomicActor {
 
         super.fire();
 
-        List<ConceptMeta> selfMeta = querySelf();
+        List<ConceptMeta> selfMeta = getDataSource().querySelf();
 
         ConceptMeta weightMeta = find(weightRelation, selfMeta);
         Double weightValue = GSON.fromJson(weightMeta.getValue(), Double.class);
 
         weightOutput.send(0, new DoubleToken(weightValue));
     }
-
-    protected abstract List<ConceptMeta> querySelf() throws IllegalActionException;
 
     public void setWeightRelation(String weightRelation) {
         this.weightRelation = weightRelation;

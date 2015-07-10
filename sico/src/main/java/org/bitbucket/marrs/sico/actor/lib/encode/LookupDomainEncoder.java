@@ -3,8 +3,11 @@ package org.bitbucket.marrs.sico.actor.lib.encode;
 import static com.google.common.base.Preconditions.checkArgument;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
+import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 
 import java.lang.reflect.Type;
+import java.net.URI;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -40,10 +43,17 @@ public final class LookupDomainEncoder extends DomainEncoder {
     public LookupDomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
         fileNameParameter = createStringParameter(this, LOOKUP_FILE);
-        lookup = JsonFileLookup.create(fileNameParameter, LookupDomainEncoder::createFuzzyWeightFromValue, DOUBLE_MAP_TYPE);
     }
 
-    private static List<Double> createFuzzyWeightFromValue(List<Double> values) {
+    @Override
+    public void initialize() throws IllegalActionException {
+        super.initialize();
+
+        URI lookupURI = Paths.get(stringValue(fileNameParameter)).toUri();
+        lookup = JsonFileLookup.create(lookupURI, this::createFuzzyWeightFromValue, DOUBLE_MAP_TYPE);
+    }
+
+    private List<Double> createFuzzyWeightFromValue(List<Double> values) {
         checkArgument(values.size() == 2, "Invalid JSON: values must be arrays of two values");
 
         Double positive = values.get(0);

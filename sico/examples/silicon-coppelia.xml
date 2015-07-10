@@ -163,7 +163,7 @@
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
             </port>
-            <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+            <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="false">
                 </property>

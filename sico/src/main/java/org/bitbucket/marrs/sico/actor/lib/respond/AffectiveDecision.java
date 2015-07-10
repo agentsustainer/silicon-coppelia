@@ -3,7 +3,6 @@ package org.bitbucket.marrs.sico.actor.lib.respond;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -76,7 +75,7 @@ public final class AffectiveDecision extends TypedCompositeActor {
         actionOutput = createTypedOutputPort(this, ACTION_OUT, BaseType.STRING);
         actionOutput.setDisplayName(ACTION_OUT_DISP);
 
-        satisfactionConnector = new FileWeightDataConnector(this, SATISFACTION_CONNECTOR);
+        satisfactionConnector = new WeightDataConnector(this, SATISFACTION_CONNECTOR);
         satisfactionConnector.setDisplayName(SATISFACTION_CONNECTOR_DISP);
         satisfactionConnector.setWeightRelation(SATISFACTION_WEIGHT_PROPERTY);
 

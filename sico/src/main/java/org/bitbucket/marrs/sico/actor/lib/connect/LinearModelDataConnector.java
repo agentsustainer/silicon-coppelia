@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleMatrixToken;
 import ptolemy.data.IntToken;
@@ -27,7 +26,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public abstract class LinearModelDataConnector extends TypedAtomicActor {
+public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     private static final Type DOUBLE_LIST_TYPE = new TypeToken<List<Double>>() {/**/}.getType();
     private static final Type STRING_TO_INT_MAP_TYPE = new TypeToken<Map<String, Integer>>() {/**/}.getType();
@@ -68,7 +67,7 @@ public abstract class LinearModelDataConnector extends TypedAtomicActor {
 
         super.fire();
 
-        List<ConceptMeta> selfMeta = querySelf();
+        List<ConceptMeta> selfMeta = getDataSource().querySelf();
 
         ConceptMeta matrixMeta = find(matrixRelation, selfMeta);
         List<Double> matrixValues = GSON.fromJson(matrixMeta.getValue(), DOUBLE_LIST_TYPE);
@@ -82,8 +81,6 @@ public abstract class LinearModelDataConnector extends TypedAtomicActor {
         weightMatrixOutput.send(0, new DoubleMatrixToken(matrixValueArray, rows, 2));
         rowMappingOutput.send(0, new RecordToken(tokenMapping));
     }
-
-    protected abstract List<ConceptMeta> querySelf() throws IllegalActionException;
 
     public void setRows(int rows) {
         this.rows = rows;
