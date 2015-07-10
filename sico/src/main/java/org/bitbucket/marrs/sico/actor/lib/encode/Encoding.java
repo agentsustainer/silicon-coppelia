@@ -15,6 +15,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 /**
  * Encoding of the features in the appraisal domains.
@@ -110,6 +111,10 @@ public final class Encoding extends TypedCompositeActor {
     public DomainEncoder affordancesEncoder;
     public DomainEncoder aestheticsEncoder;
     public DomainEncoder epistemicsEncoder;
+
+    public Encoding(Workspace workspace) {
+        super(workspace);
+    }
 
     public Encoding(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);

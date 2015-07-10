@@ -24,6 +24,7 @@ import ptolemy.data.type.Type;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -44,23 +45,27 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      *  The input ports.  The inputs must be of {@link RecordType}. The type of
      *  the values of the record entries is checked at runtime.
      */
-    private final List<TypedIOPort> inputs = new ArrayList<>();
+    private List<TypedIOPort> inputs = new ArrayList<>();
 
     /**
      * The output port. The type of the output is {@link RecordType} and the
      * type of the values in record entries is specified by subclasses.
      */
-    public final TypedIOPort output;
+    public TypedIOPort output;
 
     /**
      * The aggregate output port. The type of the output is {@link RecordType}
      * and the type of the values in record entries is specified by subclasses.
      * It provides an aggregate output over all values in the output record.
      */
-    public final TypedIOPort outputAggregate;
+    public TypedIOPort outputAggregate;
 
-    private final List<Type> valueTypes;
-    private final Type outputAggregateType;
+    private List<Type> valueTypes;
+    private Type outputAggregateType;
+
+    public MultiRecordTransformation(Workspace workspace) {
+        super(workspace);
+    }
 
     /**
      * Default constructor. Used by the documentation system.
@@ -232,6 +237,16 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
 
     public final TypedIOPort getOutputAggregate() {
         return outputAggregate;
+    }
+
+    @Override
+    public Object clone(Workspace workspace) throws CloneNotSupportedException {
+        MultiRecordTransformation<?> clone = (MultiRecordTransformation<?>) super.clone(workspace);
+        clone.inputs = ImmutableList.copyOf(inputs);
+        clone.valueTypes = ImmutableList.copyOf(valueTypes);
+        clone.outputAggregateType = outputAggregateType;
+
+        return clone;
     }
 
     protected interface Transformation<T, U> {

@@ -10,6 +10,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -19,6 +20,10 @@ public abstract class DomainEncoder extends MultiRecordTransformation<FuzzyWeigh
     private static final String FEATURES_IN_DISP = "Features";
 
     public TypedIOPort featuresInput;
+
+    DomainEncoder(Workspace workspace) {
+        super(workspace);
+    }
 
     DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, BaseType.DOUBLE);
