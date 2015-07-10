@@ -10,7 +10,7 @@
             <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding"></entity>
             <entity name="LookupDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder"></entity>
             <entity name="Appraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.Appraisal"></entity>
-            <entity name="AppraisalDataConnector" class="org.bitbucket.marrs.sico.actor.lib.compare.AppraisalDataConnector"></entity>
+            <entity name="FileAppraisalDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileAppraisalDataConnector"></entity>
             <entity name="Utility" class="org.bitbucket.marrs.sico.actor.lib.compare.Utility"></entity>
             <entity name="Relevance" class="org.bitbucket.marrs.sico.actor.lib.compare.Relevance"></entity>
             <entity name="Valence" class="org.bitbucket.marrs.sico.actor.lib.compare.Valence"></entity>
@@ -18,19 +18,14 @@
             <entity name="SimilarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.SimilarityDistance"></entity>
             <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentions"></entity>
             <entity name="LinearModelUseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelUseIntentions"></entity>
-            <entity name="UseIntentionsDataConnector" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentionsDataConnector"></entity>
             <entity name="Engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.Engagement"></entity>
             <entity name="LinearModelEngagement" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelEngagement"></entity>
-            <entity name="EngagementDataConnector" class="org.bitbucket.marrs.sico.actor.lib.respond.EngagementDataConnector"></entity>
             <entity name="IDT" class="org.bitbucket.marrs.sico.actor.lib.respond.IDT"></entity>
             <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision"></entity>
             <entity name="Satisfaction" class="org.bitbucket.marrs.sico.actor.lib.respond.Satisfaction"></entity>
             <entity name="MaxSatisfacionDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision"></entity>
-            <entity name="DummyEncoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding"></entity>
-            <entity name="DummyDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.DummyDomainEncoder"></entity>
-            <entity name="DummyAppraisal" class="org.bitbucket.marrs.sico.actor.lib.compare.DummyAppraisal"></entity>
-            <entity name="DummyUseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyUseIntentions"></entity>
-            <entity name="DummyEngagement" class="org.bitbucket.marrs.sico.actor.lib.respond.DummyEngagement"></entity>
+            <entity name="FileLinearModelDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileLinearModelDataConnector"></entity>
+            <entity name="FileWeightDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.FileWeightDataConnector"></entity>
         </group>
     ?>
     </configure>
