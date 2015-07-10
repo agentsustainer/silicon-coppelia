@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static com.google.common.base.Preconditions.checkState;
+import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
@@ -9,7 +10,6 @@ import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.stream.Collectors;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
@@ -71,12 +71,14 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
         ConceptMeta matrixMeta = find(matrixRelation, selfMeta);
         List<Double> matrixValues = GSON.fromJson(matrixMeta.getValue(), DOUBLE_LIST_TYPE);
+        checkState(matrixValues != null, "Weight matrix could not be read: %s", matrixMeta);
         double[] matrixValueArray = matrixValues.stream().mapToDouble(Double::valueOf).toArray();
 
         ConceptMeta rowMappingMeta = find(rowMappingRelation, selfMeta);
         Map<String, Integer> mappingValues = GSON.fromJson(rowMappingMeta.getValue(), STRING_TO_INT_MAP_TYPE);
+        checkState(mappingValues != null, "Row mapping values could not be read: %s", rowMappingMeta);
         Map<String, Token> tokenMapping = mappingValues.entrySet().stream()
-                .collect(Collectors.toMap(Entry::getKey, e -> new IntToken(e.getValue())));
+                .collect(toMap(Entry::getKey, e -> new IntToken(e.getValue())));
 
         weightMatrixOutput.send(0, new DoubleMatrixToken(matrixValueArray, rows, 2));
         rowMappingOutput.send(0, new RecordToken(tokenMapping));

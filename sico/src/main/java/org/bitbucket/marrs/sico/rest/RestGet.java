@@ -23,8 +23,12 @@ import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.message.BasicNameValuePair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class RestGet {
+
+    private static final Logger LOG = LoggerFactory.getLogger(RestGet.class);
 
     private static final String EOF = "\\A";
 
@@ -40,13 +44,19 @@ public final class RestGet {
 
     public String get(Map<String, ? extends Object> parameters) throws IOException {
         try (CloseableHttpClient httpClient = HttpClientBuilder.create().build()) {
-            HttpGet httpGet = new HttpGet(queryURL(parameters));
+            URI queryURL = queryURL(parameters);
+            HttpGet httpGet = new HttpGet(queryURL);
             httpGet.setHeader(ACCEPT, APPLICATION_JSON.toString());
+
+            LOG.info("Querying: {}", queryURL);
 
             try (CloseableHttpResponse response = httpClient.execute(httpGet)) {
                 checkStatus(response);
+                String responseString = readResponse(response);
 
-                return readResponse(response);
+                LOG.info("Retrieved: {}", responseString);
+
+                return responseString;
             }
         }
     }
@@ -79,5 +89,9 @@ public final class RestGet {
 
             return contentScanner.hasNext() ? contentScanner.next() : "";
         }
+    }
+
+    public URI getBaseUrl() {
+        return baseUrl;
     }
 }

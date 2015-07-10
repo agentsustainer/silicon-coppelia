@@ -15,9 +15,9 @@ import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 import ptolemy.kernel.util.IllegalActionException;
 
 import com.google.common.collect.ImmutableMap;
-import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
+import com.google.gson.reflect.TypeToken;
 
 final class EpistemicsDataSource implements DataSource {
 
@@ -30,9 +30,9 @@ final class EpistemicsDataSource implements DataSource {
     private static final String GOAL_TYPE_RELATION = "goal_ambition";
     private static final String TRANSITION_WEIGTH_RELATION = "transition_weight";
 
-    private static final String REST_CONCEPTMETA = "/conceptmeta";
-    private static final String REST_ASSOCIATION = "/association";
-    private static final String REST_ASSOCIATIONMETA = "/associationmeta";
+    private static final String REST_CONCEPTMETA = "conceptmeta";
+    private static final String REST_ASSOCIATION = "association";
+    private static final String REST_ASSOCIATIONMETA = "associationmeta";
 
     private static final String REST_PARAMETER_CONCEPT_ID = "conceptId";
     private static final String REST_PARAMETER_CONCEPT_1_ID = "concept1Id";
@@ -50,7 +50,7 @@ final class EpistemicsDataSource implements DataSource {
     }
 
     private static RestGet createRestGet(String endPoint, String baseUrl) throws URISyntaxException {
-        URI restEndpoint = new URI(baseUrl).resolve(REST_ASSOCIATION);
+        URI restEndpoint = new URI(baseUrl).resolve(endPoint);
 
         return new RestGet(restEndpoint);
     }
@@ -101,7 +101,7 @@ final class EpistemicsDataSource implements DataSource {
         } catch (JsonSyntaxException e) {
             throw new IllegalActionException("Could not parse data for self from Json: " + conceptMetaJson + ": " + e.getMessage());
         } catch (IOException e) {
-            throw new IllegalActionException("Could not retrieve data: " + e.getMessage());
+            throw new IllegalActionException("Could not retrieve data from " + conceptMetaRestGet.getBaseUrl() + ": " + e.getMessage());
         }
     }
 
@@ -114,7 +114,7 @@ final class EpistemicsDataSource implements DataSource {
         } catch (JsonSyntaxException e) {
             throw new IllegalActionException("Could not parse association data for " + conceptId + " from Json: " + associationsJson + ": " + e.getMessage());
         } catch (IOException e) {
-            throw new IllegalActionException("Could not retrieve data for " + conceptId + ": " + e.getMessage());
+            throw new IllegalActionException("Could not retrieve data for " + conceptId  + " from " + conceptMetaRestGet.getBaseUrl() + ": " + e.getMessage());
         }
     }
 

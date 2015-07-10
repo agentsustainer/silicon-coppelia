@@ -46,7 +46,7 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
     private static final String DATA_DIR = "dataDirectoryParameter";
     private static final String DATA_DIR_DISP = "Data Directory";
 
-    private static final String DEFAULT_QUERY_URL = "http://localhost:8080/epistemics";
+    private static final String DEFAULT_QUERY_URL = "http://localhost:8080/epistemics/";
     private static final String DEFAULT_DATA_DIR = "data/";
 
     private static final String ACTIONS_LOOKUP_FILE = "actions.json";
