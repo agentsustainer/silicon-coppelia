@@ -1270,7 +1270,7 @@
             <display name="Satisfaction"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[185.0, 195.0]">
             </property>
-            <port name="weight" class="ptolemy.actor.TypedIOPort">
+            <port name="weightInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
