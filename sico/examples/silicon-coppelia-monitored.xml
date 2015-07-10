@@ -38,7 +38,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="0.6250655479811221">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{900.0, 379.97008703859063}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{899.9999999999999, 379.97008703859063}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -411,7 +411,7 @@
             </property>
             <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 217.013671875}">
             </property>
-            <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+            <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Features"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
@@ -484,24 +484,28 @@
                 </property>
             </port>
             <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Ethics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 20.0]">
                 </property>
             </entity>
             <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Affordances"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 130.0]">
                 </property>
             </entity>
             <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Aesthetics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[230.0, 245.0]">
                 </property>
             </entity>
             <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Epistemics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 370.0]">
@@ -806,7 +810,7 @@
             <display name="IDT"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[660.0, 370.0]">
             </property>
-            <port name="engagement" class="ptolemy.actor.TypedIOPort">
+            <port name="engagementInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Engagement"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -824,8 +828,9 @@
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
             </port>
-            <port name="weight" class="ptolemy.actor.TypedIOPort">
+            <port name="weightInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
+                <display name="Weight"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -1003,7 +1008,7 @@
         </property>
         <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0, 250.0}">
         </property>
-        <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+        <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <display name="Features"/>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -1084,24 +1089,28 @@
             </property>
         </port>
         <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Ethics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 440.0]">
             </property>
         </entity>
         <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Affordances"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[320.0, 315.0]">
             </property>
         </entity>
         <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Aesthetics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[270.0, 65.0]">
             </property>
         </entity>
         <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Epistemics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="{320.0, 205.0}">
@@ -1947,7 +1956,7 @@
     <link port="UseIntentions.similarityInput" relation="relation20"/>
     <link port="UseIntentions.useIntentionsOutput" relation="relation14"/>
     <link port="UseIntentions.useIntentionsOutputTotal" relation="relation5"/>
-    <link port="Encoding.featureInput" relation="relation12"/>
+    <link port="Encoding.featuresInput" relation="relation12"/>
     <link port="Encoding.ethicsOutput" relation="relation31"/>
     <link port="Encoding.ethicsOutputTotal" relation="relation26"/>
     <link port="Encoding.affordancesOutput" relation="relation33"/>

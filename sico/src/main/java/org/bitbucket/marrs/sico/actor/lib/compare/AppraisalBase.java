@@ -5,6 +5,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutpu
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
+import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.NoTokenException;
@@ -17,28 +18,31 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 abstract class AppraisalBase extends TypedAtomicActor {
 
-    private static final String FEATURES_INPUT = "Features";
-    private static final String ETHICS_INPUT = "Ethics";
-    private static final String AFFORDANCES_INPUT = "Affordances";
+    private static final String FEATURES_INPUT = "featuresInput";
+    private static final String FEATURES_INPUT_DISP = "Features";
+
     private static final String OUT_TOTAL = "Output total";
     private static final String OUT = "Output";
 
-    private final TypedIOPort featuresInput;
-    private final TypedIOPort ethicsInput;
-    private final TypedIOPort affordancesInput;
+    public TypedIOPort featuresInput;
+    public TypedIOPort ethicsInput;
+    public TypedIOPort affordancesInput;
 
-    private final TypedIOPort output;
-    private final TypedIOPort outputTotal;
+    public TypedIOPort output;
+    public TypedIOPort outputTotal;
 
     AppraisalBase(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
 
-        featuresInput = createRecordInputPort(this, FEATURES_INPUT);
-        ethicsInput = createRecordInputPort(this, ETHICS_INPUT);
-        affordancesInput = createRecordInputPort(this, AFFORDANCES_INPUT);
+        this.featuresInput = createRecordInputPort(this, FEATURES_INPUT);
+        this.featuresInput.setDisplayName(FEATURES_INPUT_DISP);
+        this.ethicsInput = createRecordInputPort(this, DomainPort.ETHICS.inputName);
+        this.ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);
+        this.affordancesInput = createRecordInputPort(this, DomainPort.AFFORDANCES.inputName);
+        this.affordancesInput.setDisplayName(DomainPort.AFFORDANCES.inputDisplayName);
 
-        output = createRecordOutputPort(this, OUT);
-        outputTotal = createTypedOutputPort(this, OUT_TOTAL, FUZZY_WEIGHT);
+        this.output = createRecordOutputPort(this, OUT);
+        this.outputTotal = createTypedOutputPort(this, OUT_TOTAL, FUZZY_WEIGHT);
     }
 
     public TypedIOPort getFeaturesInput() {

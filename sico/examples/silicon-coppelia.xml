@@ -420,7 +420,7 @@
             <display name="Encoding Self"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[275.0, 310.0]">
             </property>
-            <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+            <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Features"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
@@ -493,24 +493,28 @@
                 </property>
             </port>
             <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Ethics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 10.0]">
                 </property>
             </entity>
             <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Affordances"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 120.0]">
                 </property>
             </entity>
             <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Aesthetics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 275.0]">
                 </property>
             </entity>
             <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+                <display name="Epistemics"/>
                 <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 405.0]">
@@ -815,7 +819,7 @@
             <display name="IDT"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[660.0, 370.0]">
             </property>
-            <port name="engagement" class="ptolemy.actor.TypedIOPort">
+            <port name="engagementInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Engagement"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -833,8 +837,9 @@
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
             </port>
-            <port name="weight" class="ptolemy.actor.TypedIOPort">
+            <port name="weightInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
+                <display name="Weight"/>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
                 </property>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -951,7 +956,7 @@
         </property>
         <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0, 250.0}">
         </property>
-        <port name="featureInput" class="ptolemy.actor.TypedIOPort">
+        <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
             <display name="Features"/>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
@@ -1032,24 +1037,28 @@
             </property>
         </port>
         <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Ethics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 440.0]">
             </property>
         </entity>
         <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Affordances"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[320.0, 315.0]">
             </property>
         </entity>
         <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Aesthetics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[270.0, 65.0]">
             </property>
         </entity>
         <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
+            <display name="Epistemics"/>
             <property name="lookupFile" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
             </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[320.0, 205.0]">
@@ -1429,7 +1438,7 @@
     <link port="Engagement.tradeoffOutput" relation="relation10"/>
     <link port="Feature Source.Features" relation="relation12"/>
     <link port="Action.input" relation="relation"/>
-    <link port="Encoding.featureInput" relation="relation12"/>
+    <link port="Encoding.featuresInput" relation="relation12"/>
     <link port="Encoding.ethicsOutput" relation="relation16"/>
     <link port="Encoding.affordancesOutput" relation="relation18"/>
     <link port="Encoding.aestheticsOutput" relation="relation19"/>

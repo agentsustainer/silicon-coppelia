@@ -40,10 +40,11 @@ public final class Relevance extends LinearModel {
     private static final String GOOD = "good";
     private static final String BAD = "bad";
 
-    private static final String POSTFIX = "_id";
+    private static final String NAME_POSTFIX = "_id";
 
     public Parameter goodParam;
     public Parameter badParam;
+
     /**
      * Input port for the encoded values of the features in the ethics domain.
      * The input port is of type {@link BaseType#RECORD} with values of type
@@ -63,8 +64,8 @@ public final class Relevance extends LinearModel {
     public Relevance(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, INPUT_TYPES, MODEL_DIM);
 
-        this.goodParam = createStringParameter(this, GOOD + POSTFIX, GOOD);
-        this.badParam = createStringParameter(this, BAD + POSTFIX, BAD);
+        this.goodParam = createStringParameter(this, GOOD + NAME_POSTFIX, GOOD);
+        this.badParam = createStringParameter(this, BAD + NAME_POSTFIX, BAD);
 
         this.ethicsInput = getInput(0);
         this.ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);

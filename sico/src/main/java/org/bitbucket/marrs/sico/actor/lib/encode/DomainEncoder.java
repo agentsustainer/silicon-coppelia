@@ -15,18 +15,20 @@ import com.google.common.collect.ImmutableList;
 
 public abstract class DomainEncoder extends MultiRecordTransformation<FuzzyWeightToken> {
 
-    private static final String FEATURES_IN = "Features";
+    private static final String FEATURES_IN = "featuresInput";
+    private static final String FEATURES_IN_DISP = "Features";
 
-    public TypedIOPort featureInput;
+    public TypedIOPort featuresInput;
 
     DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, BaseType.DOUBLE);
 
-        featureInput = getInput(0);
-        featureInput.setTypeAtMost(BaseType.RECORD);
+        this.featuresInput = getInput(0);
+        this.featuresInput.setDisplayName(FEATURES_IN_DISP);
+        this.featuresInput.setTypeAtMost(BaseType.RECORD);
     }
 
     public TypedIOPort getFeatureInput() {
-        return featureInput;
+        return featuresInput;
     }
 }

@@ -134,7 +134,7 @@ public final class Engagement extends TypedCompositeActor {
         connect(valenceInput, engagement.valenceInput);
         connect(similarityInput, engagement.similarityInput);
 
-        connect(idtConnector.weightOutput, tradeoff.weight);
+        connect(idtConnector.weightOutput, tradeoff.weightInput);
         connect(engagementConnector.weightMatrixOutput, engagement.weightMatrixInput);
         connect(engagementConnector.rowMappingOutput, engagement.rowMappingInput);
 

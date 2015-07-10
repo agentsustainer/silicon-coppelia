@@ -88,37 +88,37 @@ public final class Similarity extends TypedCompositeActor {
     public Similarity(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
 
-        featuresInput = createRecordInputPort(this, FEATURES_IN);
-        featuresInput.setDisplayName(FEATURES_IN_DISP);
+        this.featuresInput = createRecordInputPort(this, FEATURES_IN);
+        this.featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        ethicsInput = createRecordInputPort(this, DomainPort.ETHICS.inputName);
-        ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);
-        affordancesInput = createRecordInputPort(this, DomainPort.AFFORDANCES.inputName);
-        affordancesInput.setDisplayName(DomainPort.AFFORDANCES.inputDisplayName);
-        aestheticsInput = createRecordInputPort(this, DomainPort.AESTHETICS.inputName);
-        aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
-        epistemicsInput = createRecordInputPort(this, DomainPort.EPISTEMICS.inputName);
-        epistemicsInput.setDisplayName(DomainPort.EPISTEMICS.inputDisplayName);
+        this.ethicsInput = createRecordInputPort(this, DomainPort.ETHICS.inputName);
+        this.ethicsInput.setDisplayName(DomainPort.ETHICS.inputDisplayName);
+        this.affordancesInput = createRecordInputPort(this, DomainPort.AFFORDANCES.inputName);
+        this.affordancesInput.setDisplayName(DomainPort.AFFORDANCES.inputDisplayName);
+        this.aestheticsInput = createRecordInputPort(this, DomainPort.AESTHETICS.inputName);
+        this.aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
+        this.epistemicsInput = createRecordInputPort(this, DomainPort.EPISTEMICS.inputName);
+        this.epistemicsInput.setDisplayName(DomainPort.EPISTEMICS.inputDisplayName);
 
-        similarityOutput = createRecordOutputPort(this, SIMILARITY_OUT);
-        similarityOutput.setDisplayName(SIMILARITY_OUT_DISP);
-        similarityOutputTotal = createTypedOutputPort(this, SIMILARITY_TOTAL_OUT, FUZZY_WEIGHT);
-        similarityOutputTotal.setDisplayName(SIMILARITY_TOTAL_OUT_DISP);
+        this.similarityOutput = createRecordOutputPort(this, SIMILARITY_OUT);
+        this.similarityOutput.setDisplayName(SIMILARITY_OUT_DISP);
+        this.similarityOutputTotal = createTypedOutputPort(this, SIMILARITY_TOTAL_OUT, FUZZY_WEIGHT);
+        this.similarityOutputTotal.setDisplayName(SIMILARITY_TOTAL_OUT_DISP);
 
-        featureSink = new Discard(this, FEATURE_SINK);
-        featureSink.setDisplayName(FEATURE_SINK_DISP);
+        this.featureSink = new Discard(this, FEATURE_SINK);
+        this.featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        similarityDataConnector = new FileSimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
-        similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
+        this.similarityDataConnector = new FileSimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
+        this.similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
 
-        selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
-        selfEncoding.setDisplayName(SELF_ENCODER_ACTOR_DISP);
-        similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
-        similarityDistance.setDisplayName(DISTANCE_ACTOR_DISP);
+        this.selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
+        this.selfEncoding.setDisplayName(SELF_ENCODER_ACTOR_DISP);
+        this.similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
+        this.similarityDistance.setDisplayName(DISTANCE_ACTOR_DISP);
 
         connect(featuresInput, featureSink.input);
 
-        connect(similarityDataConnector.featuresSelfOutput, selfEncoding.featureInput);
+        connect(similarityDataConnector.featuresSelfOutput, selfEncoding.featuresInput);
         connect(similarityDataConnector.similarityWeightsOutput, similarityDistance.simmilarityWeightInput);
         connect(similarityDataConnector.dissimilarityWeightsOutput, similarityDistance.dissimmilarityWeightInput);
 

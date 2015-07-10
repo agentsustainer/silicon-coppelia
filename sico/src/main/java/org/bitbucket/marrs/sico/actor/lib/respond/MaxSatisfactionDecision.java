@@ -38,20 +38,20 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
      * Input port for the satisfaction values of features. The input is of type
      * {@link BaseType#RECORD} with values of type {@link BaseType#DOUBLE}.
      */
-    public final TypedIOPort satisfactionInput;
+    public TypedIOPort satisfactionInput;
 
     /**
      * Input port for the actions related to a feature. The input is of type
      * {@link BaseType#RECORD} and maps feature names to action names, i.e. keys
      * and values are of type {@link BaseType#STRING}.
      */
-    public final TypedIOPort actionInput;
+    public TypedIOPort actionInput;
 
     /**
      * Output port for selected action. The output is of type
      * {@link BaseType#STRING}.
      */
-    public final TypedIOPort actionOutput;
+    public TypedIOPort actionOutput;
 
     public MaxSatisfactionDecision(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);

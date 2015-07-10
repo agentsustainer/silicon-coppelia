@@ -32,40 +32,42 @@ import com.google.common.collect.ImmutableList;
  */
 public final class IDT extends MultiRecordTransformation<DoubleToken> {
 
-    private static final String ENGAGEMENT_IN = "engagement";
+    private static final String ENGAGEMENT_IN = "engagementInput";
     private static final String ENGAGEMENT_IN_DISP = "Engagement";
-    private static final String WEIGHT_IN = "weight";
+    private static final String WEIGHT_IN = "weightInput";
+    private static final String WEIGHT_IN_DISP = "Weight";
 
-    private static final String IDT_OUT = "Tradeoff";
-    private static final String IDT_OUT_TOTAL = "Tradeoff total";
+    private static final String IDT_OUT_DISP = "Tradeoff";
+    private static final String IDT_OUT_TOTAL_DISP = "Tradeoff Total";
 
     /**
      * Input port for the engagement values of features. The port is of type
      * {@link BaseType#RECORD}. The values are of type {@link FuzzyWeightType}.
      */
-    public final TypedIOPort engagement;
+    public final TypedIOPort engagementInput;
 
     /**
      * Input port for tradeoff weight. The port is of type
      * {@link BaseType.DoubleType}.
      */
-    public final TypedIOPort weight;
+    public final TypedIOPort weightInput;
 
     public IDT(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, ImmutableList.of(ENGAGEMENT_IN), BaseType.DOUBLE, FUZZY_WEIGHT);
 
-        this.weight = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
+        this.weightInput = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
+        this.weightInput.setDisplayName(WEIGHT_IN_DISP);
 
-        engagement = getInput(0);
-        engagement.setDisplayName(ENGAGEMENT_IN_DISP);
+        engagementInput = getInput(0);
+        engagementInput.setDisplayName(ENGAGEMENT_IN_DISP);
 
-        getOutput().setDisplayName(IDT_OUT);
-        getOutputAggregate().setDisplayName(IDT_OUT_TOTAL);
+        getOutput().setDisplayName(IDT_OUT_DISP);
+        getOutputAggregate().setDisplayName(IDT_OUT_TOTAL_DISP);
     }
 
     @Override
     protected Transformation<Token, DoubleToken> getTransformation() throws NoTokenException, IllegalActionException {
-        DoubleToken weightToken = DoubleToken.convert(weight.get(0));
+        DoubleToken weightToken = DoubleToken.convert(weightInput.get(0));
         IDTFunction idt = new IDTFunction(weightToken.doubleValue());
 
         return (label, args) -> {
@@ -83,7 +85,7 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
     }
 
     public TypedIOPort getEngagementInput() {
-        return engagement;
+        return engagementInput;
     }
 
     public TypedIOPort getTradeoffOutput() {
