@@ -74,23 +74,6 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         this(workspace, inputNames, aggregateOutputType, Collections.nCopies(inputNames.size(), valueType));
     }
 
-    /**
-     * Construct an actor with the given container name, port names and types.
-     * <p>
-     * The order of the port names defines the index of the input ports in the
-     * {@link #getInput(int)} method.
-     *
-     * @param container the container
-     * @param name the name of this actor
-     * @param inputNames the names of the input ports
-     * @param aggregateOutputType the type of the aggregate output port
-     * @param valueTypes the type of the values in the records in the input port
-     *
-     * @throws IllegalActionException if the actor cannot be contained
-     *  by the proposed container
-     * @throws NameDuplicationException if the container already has an
-     *  actor with this name
-     */
     public MultiRecordTransformation(Workspace workspace,
             List<String> inputNames,
             Type aggregateOutputType,
@@ -98,16 +81,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         super(workspace);
         init(inputNames, aggregateOutputType, valueTypes);
     }
-    /**
-     * Default constructor. Used by the documentation system.
-     *
-     * @param container the container
-     * @param name the name of this actor
-     * @throws IllegalActionException if the actor cannot be contained
-     *  by the proposed container
-     * @throws NameDuplicationException if the container already has an
-     *  actor with this name
-     */
+
     public MultiRecordTransformation(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         this(container, name, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
     }
