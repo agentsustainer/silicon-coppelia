@@ -19,6 +19,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -80,9 +81,17 @@ public final class SimilarityDataConnector extends SwitchableDataSourceConnector
      */
     public TypedIOPort dissimilarityWeightsOutput;
 
+    public SimilarityDataConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public SimilarityDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         featuresSelfOutput = createRecordOutputPort(this, FEATURES_OUTPUT);
         featuresSelfOutput.setDisplayName(FEATURES_OUTPUT_DISP);
         similarityWeightsOutput = createRecordOutputPort(this, SIMILARITY_WEIGHTS_OUTPUT);

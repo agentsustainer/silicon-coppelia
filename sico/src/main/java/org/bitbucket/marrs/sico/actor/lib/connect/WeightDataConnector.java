@@ -14,6 +14,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 
@@ -28,9 +29,17 @@ public class WeightDataConnector extends SwitchableDataSourceConnector {
 
     private String weightRelation;
 
+    public WeightDataConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public WeightDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         weightOutput = createTypedOutputPort(this, "weightMatrixOutput", BaseType.DOUBLE);
     }
 
@@ -50,5 +59,13 @@ public class WeightDataConnector extends SwitchableDataSourceConnector {
 
     public void setWeightRelation(String weightRelation) {
         this.weightRelation = weightRelation;
+    }
+
+    @Override
+    public Object clone(Workspace workspace) throws CloneNotSupportedException {
+        WeightDataConnector clone = (WeightDataConnector) super.clone(workspace);
+        clone.weightRelation = weightRelation;
+
+        return clone;
     }
 }
