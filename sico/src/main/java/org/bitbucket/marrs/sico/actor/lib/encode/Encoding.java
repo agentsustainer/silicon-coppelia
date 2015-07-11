@@ -112,13 +112,17 @@ public final class Encoding extends TypedCompositeActor {
     public DomainEncoder aestheticsEncoder;
     public DomainEncoder epistemicsEncoder;
 
-    public Encoding(Workspace workspace) {
+    public Encoding(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
+        init();
     }
 
     public Encoding(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.featuresInput = createRecordInputPort(this, FEATURES_IN);
         this.featuresInput.setDisplayName(FEATURES_IN_DISP);
 
