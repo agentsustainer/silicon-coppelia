@@ -27,6 +27,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -66,9 +67,17 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
      */
     public TypedIOPort maxUtilityActionInput;
 
+    public Valence(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
+        init();
+    }
+
     public Valence(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         affordancesInput = getInput(0);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 

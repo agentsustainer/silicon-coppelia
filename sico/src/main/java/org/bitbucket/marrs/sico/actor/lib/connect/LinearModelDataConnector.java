@@ -22,6 +22,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -54,9 +55,17 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
     private String matrixRelation;
     private String rowMappingRelation;
 
+    public LinearModelDataConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public LinearModelDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         weightMatrixOutput = createTypedOutputPort(this, "weightMatrixOutput", BaseType.DOUBLE_MATRIX);
         rowMappingOutput = createRecordOutputPort(this, "rowMappingOutput");
     }
@@ -94,5 +103,15 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     public void setRowMappingRelation(String rowMappingRelation) {
         this.rowMappingRelation = rowMappingRelation;
+    }
+
+    @Override
+    public Object clone(Workspace workspace) throws CloneNotSupportedException {
+        LinearModelDataConnector clone = (LinearModelDataConnector) super.clone(workspace);
+        clone.rows = rows;
+        clone.matrixRelation = matrixRelation;
+        clone.rowMappingRelation = rowMappingRelation;
+
+        return clone;
     }
 }

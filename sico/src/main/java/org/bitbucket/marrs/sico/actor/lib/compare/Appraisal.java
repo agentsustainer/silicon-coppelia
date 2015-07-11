@@ -13,6 +13,7 @@ import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public final class Appraisal extends TypedCompositeActor {
 
@@ -41,45 +42,65 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String CONNECTOR = "connector";
     private static final String CONNECTOR_DISP = "Epistemics connector";
 
+    public TypedIOPort featuresInput;
+    public TypedIOPort ethicsInput;
+    public TypedIOPort affordancesInput;
+    public TypedIOPort valenceOutput;
+    public TypedIOPort valenceOutputTotal;
+    public TypedIOPort relevanceOutput;
+    public TypedIOPort relevanceOutputTotal;
+    public TypedIOPort maxUtilityActionsOutput;
+
+    public AppraisalDataConnector dataConnector;
+    public Utility utility;
+    public Relevance relevance;
+    public Valence valence;
+
+    public Appraisal(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public Appraisal(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
         init();
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
-        TypedIOPort featuresInput = createRecordInputPort(this, FEATURES_IN);
+        featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        TypedIOPort ethicsInput = createRecordInputPort(this, ETHICS.inputName);
+        ethicsInput = createRecordInputPort(this, ETHICS.inputName);
         ethicsInput.setDisplayName(ETHICS.inputDisplayName);
 
-        TypedIOPort affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
+        affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
-        TypedIOPort valenceOutput = createRecordOutputPort(this, VALENCE_OUT);
+        valenceOutput = createRecordOutputPort(this, VALENCE_OUT);
         valenceOutput.setDisplayName(VALENCE_OUT_DISP);
-        TypedIOPort valenceOutputTotal = createRecordOutputPort(this, VALENCE_OUT_TOTAL);
+        valenceOutputTotal = createRecordOutputPort(this, VALENCE_OUT_TOTAL);
         valenceOutputTotal.setDisplayName(VALENCE_OUT_TOTAL_DISP);
 
-        TypedIOPort relevanceOutput = createRecordOutputPort(this, RELEVANCE_OUT);
+        relevanceOutput = createRecordOutputPort(this, RELEVANCE_OUT);
         relevanceOutput.setDisplayName(RELEVANCE_OUT_DISP);
-        TypedIOPort relevanceOutputTotal = createRecordOutputPort(this, RELEVANCE_OUT_TOTAL);
+        relevanceOutputTotal = createRecordOutputPort(this, RELEVANCE_OUT_TOTAL);
         relevanceOutputTotal.setDisplayName(RELEVANCE_OUT_TOTAL_DISP);
 
-        TypedIOPort maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
+        maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
-        AppraisalDataConnector dataConnector = new AppraisalDataConnector(this, CONNECTOR);
+        dataConnector = new AppraisalDataConnector(this, CONNECTOR);
         dataConnector.setRows(7);
         dataConnector.setMatrixRelation("relevance_weight_matrix");
         dataConnector.setRowMappingRelation("relevance_row_mapping");
         dataConnector.setDisplayName(CONNECTOR_DISP);
 
-        Utility utility = new Utility(this, UTILITY_ACTOR);
+        utility = new Utility(this, UTILITY_ACTOR);
         utility.setDisplayName(UTILITY_ACTOR_DISP);
-        Relevance relevance = new Relevance(this, RELEVANCE_ACTOR);
+
+        relevance = new Relevance(this, RELEVANCE_ACTOR);
         relevance.setDisplayName(RELEVANCE_ACTOR_DISP);
-        Valence valence = new Valence(this, VALENCE_ACTOR);
+        valence = new Valence(this, VALENCE_ACTOR);
         valence.setDisplayName(VALENCE_ACTOR_DISP);
 
         connect(featuresInput, dataConnector.featuresInput);

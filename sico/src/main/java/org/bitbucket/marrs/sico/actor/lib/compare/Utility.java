@@ -37,6 +37,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
@@ -140,9 +141,17 @@ public class Utility extends TypedAtomicActor {
      */
     public TypedIOPort actionTendenciesOutput;
 
+    public Utility(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public Utility(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_IN);
         featureToActionInput.setDisplayName(FEATURE_TO_ACTION_IN_DISP);
 

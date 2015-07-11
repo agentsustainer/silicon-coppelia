@@ -12,6 +12,7 @@ import ptolemy.data.expr.Parameter;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
 
@@ -75,9 +76,17 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
 
     private DataSource dataSource;
 
+    public SwitchableDataSourceConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public SwitchableDataSourceConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.dataSourceParameter = new ChoiceParameter(this, DATA_SOURCE, DataSourceFactory.class);
         this.dataSourceParameter.setDisplayName(DATA_SOURCE_DISP);
 
@@ -102,5 +111,13 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
 
     protected DataSource getDataSource() {
         return dataSource;
+    }
+
+    @Override
+    public Object clone(Workspace workspace) throws CloneNotSupportedException {
+        SwitchableDataSourceConnector clone = (SwitchableDataSourceConnector) super.clone(workspace);
+        clone.dataSource = dataSource;
+
+        return clone;
     }
 }

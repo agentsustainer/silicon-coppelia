@@ -25,6 +25,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 
@@ -89,9 +90,17 @@ public final class AppraisalDataConnector extends LinearModelDataConnector {
      */
     public TypedIOPort goalOutput;
 
+    public AppraisalDataConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public AppraisalDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.featuresInput = createRecordInputPort(this, "featuresInput");
 
         this.featureToActionOutput = createRecordOutputPort(this, "featureToActionOutput");

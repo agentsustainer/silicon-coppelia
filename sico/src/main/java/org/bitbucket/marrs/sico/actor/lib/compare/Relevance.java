@@ -22,6 +22,7 @@ import ptolemy.data.type.Type;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -61,9 +62,17 @@ public final class Relevance extends LinearModel {
      */
     public TypedIOPort actionTendenciesInput;
 
+    public Relevance(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, INPUTS, INPUT_TYPES, MODEL_DIM);
+        init();
+    }
+
     public Relevance(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, INPUT_TYPES, MODEL_DIM);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.goodParam = createStringParameter(this, GOOD + NAME_POSTFIX, GOOD);
         this.badParam = createStringParameter(this, BAD + NAME_POSTFIX, BAD);
 

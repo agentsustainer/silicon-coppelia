@@ -26,6 +26,7 @@ import ptolemy.data.type.Type;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
 
@@ -52,7 +53,25 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
      */
     public TypedIOPort rowMappingInput;
 
-    private final int dimension;
+    private int dimension;
+
+    protected LinearModel(Workspace workspace,
+            List<String> inputNames,
+            Type valueType,
+            int dimension) throws IllegalActionException, NameDuplicationException {
+        this(workspace, inputNames, Collections.nCopies(inputNames.size(), valueType), dimension);
+    }
+
+    protected LinearModel(Workspace workspace,
+            List<String> inputNames,
+            List<Type> valueTypes,
+            int dimension) throws IllegalActionException, NameDuplicationException {
+        super(workspace, inputNames, FUZZY_WEIGHT, valueTypes);
+
+        this.dimension = dimension;
+
+        init();
+    }
 
     protected LinearModel(CompositeEntity container,
             String name,
@@ -71,6 +90,10 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
 
         this.dimension = dimension;
 
+        init();
+    }
+
+    private void init() throws IllegalActionException, NameDuplicationException {
         weightMatrixInput = createTypedInputPort(this, WEIGHT_MATRIX_INPUT, BaseType.DOUBLE_MATRIX);
         weightMatrixInput.setDisplayName(WEIGHT_MATRIX_INPUT_DISP);
 
@@ -116,5 +139,13 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
     @Override
     protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
         return calculateAverage(outputs);
+    }
+
+    @Override
+    public Object clone(Workspace workspace) throws CloneNotSupportedException {
+        LinearModel clone = (LinearModel) super.clone(workspace);
+        clone.dimension = dimension;
+
+        return clone;
     }
 }

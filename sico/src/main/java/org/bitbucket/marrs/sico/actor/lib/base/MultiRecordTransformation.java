@@ -63,10 +63,41 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
     private List<Type> valueTypes;
     private Type outputAggregateType;
 
-    public MultiRecordTransformation(Workspace workspace) {
-        super(workspace);
+    public MultiRecordTransformation(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        this(workspace, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
     }
 
+    public MultiRecordTransformation(Workspace workspace,
+            List<String> inputNames,
+            Type aggregateOutputType,
+            Type valueType) throws IllegalActionException, NameDuplicationException {
+        this(workspace, inputNames, aggregateOutputType, Collections.nCopies(inputNames.size(), valueType));
+    }
+
+    /**
+     * Construct an actor with the given container name, port names and types.
+     * <p>
+     * The order of the port names defines the index of the input ports in the
+     * {@link #getInput(int)} method.
+     *
+     * @param container the container
+     * @param name the name of this actor
+     * @param inputNames the names of the input ports
+     * @param aggregateOutputType the type of the aggregate output port
+     * @param valueTypes the type of the values in the records in the input port
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed container
+     * @throws NameDuplicationException if the container already has an
+     *  actor with this name
+     */
+    public MultiRecordTransformation(Workspace workspace,
+            List<String> inputNames,
+            Type aggregateOutputType,
+            List<Type> valueTypes) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init(inputNames, aggregateOutputType, valueTypes);
+    }
     /**
      * Default constructor. Used by the documentation system.
      *
@@ -112,7 +143,10 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
             Type aggregateOutputType,
             List<Type> valueTypes) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init(inputNames, aggregateOutputType, valueTypes);
+    }
 
+    private void init(List<String> inputNames, Type aggregateOutputType, List<Type> valueTypeList) throws IllegalActionException, NameDuplicationException {
         for (String inputName : inputNames) {
             inputs.add(createRecordInputPort(this, inputName));
         }
@@ -120,7 +154,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         this.output = createRecordOutputPort(this, OUT_DEFAULT);
         this.outputAggregate = createTypedOutputPort(this, AGGREGATE_OUT_DEFAULT, aggregateOutputType);
         this.outputAggregateType = aggregateOutputType;
-        this.valueTypes = valueTypes;
+        this.valueTypes = valueTypeList;
     }
 
     /**

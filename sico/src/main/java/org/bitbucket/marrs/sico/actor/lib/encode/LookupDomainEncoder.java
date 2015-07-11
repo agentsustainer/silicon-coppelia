@@ -37,13 +37,17 @@ public final class LookupDomainEncoder extends DomainEncoder {
 
     public Parameter fileNameParameter;
 
-    public LookupDomainEncoder(Workspace workspace) {
+    public LookupDomainEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
+        init();
     }
 
     public LookupDomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.fileNameParameter = createStringParameter(this, LOOKUP_FILE);
         this.fileNameParameter.setDisplayName(LOOKUP_FILE_DISP);
     }

@@ -21,13 +21,17 @@ public abstract class DomainEncoder extends MultiRecordTransformation<FuzzyWeigh
 
     public TypedIOPort featuresInput;
 
-    DomainEncoder(Workspace workspace) {
+    DomainEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
+        init();
     }
 
     DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, BaseType.DOUBLE);
+        init();
+    }
 
+    private void init() {
         this.featuresInput = getInput(0);
         this.featuresInput.setDisplayName(FEATURES_IN_DISP);
         this.featuresInput.setTypeAtMost(BaseType.RECORD);
