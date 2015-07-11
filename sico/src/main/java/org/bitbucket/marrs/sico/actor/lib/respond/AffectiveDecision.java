@@ -11,6 +11,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public final class AffectiveDecision extends TypedCompositeActor {
 
@@ -62,9 +63,17 @@ public final class AffectiveDecision extends TypedCompositeActor {
     public Satisfaction satisfaction;
     public MaxSatisfactionDecision decision;
 
+    public AffectiveDecision(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public AffectiveDecision(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         useIntentionsInput = createRecordInputPort(this, USE_INTENTIONS_IN);
         useIntentionsInput.setDisplayName(USE_INTENTIONS_IN_DISP);
         tradeoffInput = createRecordInputPort(this, TRADEOFF_IN);

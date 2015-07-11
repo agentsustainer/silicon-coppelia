@@ -15,6 +15,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 /**
  * Chooses an action based on the expected satisfaction of features.
@@ -53,9 +54,17 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
      */
     public TypedIOPort actionOutput;
 
+    public MaxSatisfactionDecision(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public MaxSatisfactionDecision(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         satisfactionInput = createRecordInputPort(this, SATISFACTION_IN);
         satisfactionInput.setDisplayName(SATISFACTION_IN_DISP);
         actionInput = createRecordInputPort(this, ACTION_IN);

@@ -19,6 +19,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -44,19 +45,27 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
      * Input port for the engagement values of features. The port is of type
      * {@link BaseType#RECORD}. The values are of type {@link FuzzyWeightType}.
      */
-    public final TypedIOPort engagementInput;
+    public TypedIOPort engagementInput;
 
     /**
      * Input port for tradeoff weight. The port is of type
      * {@link BaseType.DoubleType}.
      */
-    public final TypedIOPort weightInput;
+    public TypedIOPort weightInput;
+
+    public IDT(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, ImmutableList.of(ENGAGEMENT_IN), BaseType.DOUBLE, FUZZY_WEIGHT);
+        init();
+    }
 
     public IDT(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, ImmutableList.of(ENGAGEMENT_IN), BaseType.DOUBLE, FUZZY_WEIGHT);
+        init();
+    }
 
-        this.weightInput = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
-        this.weightInput.setDisplayName(WEIGHT_IN_DISP);
+    private void init() throws IllegalActionException, NameDuplicationException {
+        weightInput = createTypedInputPort(this, WEIGHT_IN, BaseType.DOUBLE);
+        weightInput.setDisplayName(WEIGHT_IN_DISP);
 
         engagementInput = getInput(0);
         engagementInput.setDisplayName(ENGAGEMENT_IN_DISP);

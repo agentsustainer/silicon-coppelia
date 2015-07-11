@@ -19,6 +19,7 @@ import ptolemy.data.type.Type;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -64,9 +65,17 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
      */
     public TypedIOPort weightInput;
 
+    public Satisfaction(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, INPUTS, BaseType.DOUBLE, INPUT_TYPES);
+        init();
+    }
+
     public Satisfaction(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, BaseType.DOUBLE, INPUT_TYPES);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.useIntentionsInput = getInput(0);
         this.useIntentionsInput.setDisplayName(USE_INTENTIONS_IN_DISP);
         this.tradeoffInput = getInput(1);

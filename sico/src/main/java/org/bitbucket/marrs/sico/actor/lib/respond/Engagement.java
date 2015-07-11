@@ -19,6 +19,7 @@ import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public final class Engagement extends TypedCompositeActor {
 
@@ -76,10 +77,17 @@ public final class Engagement extends TypedCompositeActor {
     public LinearModelEngagement engagement;
     public IDT tradeoff;
 
+    public Engagement(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
 
     public Engagement(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 

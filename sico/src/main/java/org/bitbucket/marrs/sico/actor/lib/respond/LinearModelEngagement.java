@@ -22,6 +22,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -113,9 +114,17 @@ public final class LinearModelEngagement extends LinearModel {
     public TypedIOPort valenceInput;
     public TypedIOPort similarityInput;
 
+    public LinearModelEngagement(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, INPUTS, FUZZY_WEIGHT, MODEL_DIM);
+        init();
+    }
+
     public LinearModelEngagement(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, FUZZY_WEIGHT, MODEL_DIM);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.aidParam = createStringParameter(this, AID + POSTFIX, AID);
         this.obstacleParam = createStringParameter(this, OBSTACLE + POSTFIX, OBSTACLE);
         this.beautifulParam = createStringParameter(this, BEAUTYFUL + POSTFIX, BEAUTYFUL);

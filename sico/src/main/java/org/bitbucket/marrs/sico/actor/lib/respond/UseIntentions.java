@@ -14,6 +14,7 @@ import ptolemy.actor.lib.Discard;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 public final class UseIntentions extends TypedCompositeActor {
 
@@ -55,9 +56,17 @@ public final class UseIntentions extends TypedCompositeActor {
     public LinearModelDataConnector useIntentionsConnector;
     public LinearModelUseIntentions useIntentions;
 
+    public UseIntentions(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace);
+        init();
+    }
+
     public UseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 

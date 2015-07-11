@@ -19,6 +19,7 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
+import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
@@ -77,9 +78,17 @@ public final class LinearModelUseIntentions extends LinearModel {
 
     public TypedIOPort similarityInput;
 
+    public LinearModelUseIntentions(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        super(workspace, INPUTS, FUZZY_WEIGHT, MODEL_DIM);
+        init();
+    }
+
     public LinearModelUseIntentions(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
         super(container, name, INPUTS, FUZZY_WEIGHT, MODEL_DIM);
+        init();
+    }
 
+    private void init() throws IllegalActionException, NameDuplicationException {
         this.uiPosParam = createStringParameter(this, UI_POS + POSTFIX, UI_POS);
         this.uiNegParam = createStringParameter(this, UI_NEG + POSTFIX, UI_NEG);
         this.simUiPosParam = createStringParameter(this, SIM_UI_POS + POSTFIX, SIM_UI_POS);
