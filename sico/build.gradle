@@ -85,3 +85,7 @@ applicationDistribution.from("configs/") {
 applicationDistribution.from("examples/") {
     into "examples"
 }
+
+applicationDistribution.from("../doc/") {
+    into "doc"
+}
