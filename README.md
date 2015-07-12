@@ -30,8 +30,8 @@ The provided model can be edited in the graphical user interface of Ptolemy.
 Some parts of the model that are defined in Java code are not directly editable.
 To implement changes in these parts, they need to be copied first. This can be
 accomplished by adding a new 'Composite actor' (from the Utilities menu) and
-copy the content that needs to be edited into this new actor. Alternatively,
-the actor to be edited can be exported as design pattern into a new xml file.
+copying the content that needs to be edited into this new actor. Alternatively,
+the actor to be edited can be exported as a design pattern into a new xml file.
 
 
 ## Documentation
@@ -58,14 +58,13 @@ e.g.
 
 `./bin/sico -configuration configs/configuration.xml`
 
-In addition a jar archive can be built that can be used as extension to an
-existing Ptolemy installation. For this purpose a jar archive can be created
-with the command
+In addition, a jar archive can be built that can be used as extension to an
+existing Ptolemy installation. The jar archive can be created with the command
 
 `./gradlew jar`
 
 To use the actors provided in the created jar archive it needs to be added to
-the Ptolemy class path and the actors must be provide to the Ptolemy
+the Ptolemy class path and the actors must be provided to the Ptolemy
 configuration, either via a command line argument, as described above, or by
 editing the Ptolemy configuration files.
 
@@ -77,8 +76,8 @@ by the gradle task 'ptDoc', which is automatically executed for the 'run',
 ## Integration with external data sources
 
 The Silicon Coppélia model requires external data providing the input to the
-model and parameters from the belief system of the agent. This can be currently
-provided either from data files or from the SELEMCA software (link). Data access
+model and parameters from the belief system of the agent. This data can be
+currently provided either from data files or from the SELEMCA software. Data access
 is provided by 'Connector' actors, which provide a parameter to choose between
 the two options. In addition the directory containing the data files and the
 URL to the REST endpoint to the SELEMCE software can be configured.
@@ -92,16 +91,16 @@ and examples can be found in the 'sico/data' folder.
 To support the Ptolemy documentation and export system a couple of conventions
 need to be followed when extending or modifying the source code:
 
-- entities of actors, as e.g. ports or other actors that are part of a composite
+- Entities of actors, as e.g. ports or other actors that are part of a composite
 actor, must be stored in public non-final fields.
 
-- the name of these entities must match the field name.
+- The name of these entities must match the field name.
 
-- actors must provide a single argument constructor taking a Workspace as
-argument and a two argument constructor taking a CompositeEntity as container
-and String as name argument.
+- Actors must provide a single argument constructor taking a Workspace as
+argument and a two argument constructor taking a CompositeEntity and a String
+as name argument.
 
-- to support cloning of actors, which is necessary for exporting, the
+- To support cloning of actors, which is necessary for exporting, the
 clone(Workspace) method must be overridden to copy private fields of an actor
 when needed.
 
