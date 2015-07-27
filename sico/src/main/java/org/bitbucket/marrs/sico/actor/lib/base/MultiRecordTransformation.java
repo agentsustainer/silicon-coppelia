@@ -29,13 +29,14 @@ import ptolemy.kernel.util.Workspace;
 import com.google.common.collect.ImmutableList;
 
 /**
- * This is an abstract base class for actors that transform multiple input streams of
+ * This is a base class for actors that transform multiple input streams of
  * records into an output stream of records. It provides input ports, an output port
  * and an aggregate output port. For each entry in the input records a transformation
  * is applied with the values of the input records as arguments. All records are
  * processed independently. Subclasses can specify the value transformation and the
  * aggregate function that is used to create the aggregate output.
 */
+// This class is not abstract in order to support the documentation system.
 public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor {
 
     private static final String OUT_DEFAULT = "output";
@@ -63,18 +64,53 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
     private List<Type> valueTypes;
     private Type outputAggregateType;
 
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     public MultiRecordTransformation(Workspace workspace) throws IllegalActionException, NameDuplicationException {
-        this(workspace, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
+        this(workspace, Collections.emptyList(), BaseType.DOUBLE, BaseType.DOUBLE);
     }
 
-    public MultiRecordTransformation(Workspace workspace,
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     * @param inputNames the names of the input ports
+     * @param aggregateOutputType the type of the aggregate output port
+     * @param valueType the type of the values in the records in the input
+     *  ports
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
+    protected MultiRecordTransformation(Workspace workspace,
             List<String> inputNames,
             Type aggregateOutputType,
             Type valueType) throws IllegalActionException, NameDuplicationException {
         this(workspace, inputNames, aggregateOutputType, Collections.nCopies(inputNames.size(), valueType));
     }
 
-    public MultiRecordTransformation(Workspace workspace,
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     * @param inputNames the names of the input ports
+     * @param aggregateOutputType the type of the aggregate output port
+     * @param valueTypes the type of the values in the records in the input
+     *  ports in the order they are defined in the inputNames argument
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
+    protected MultiRecordTransformation(Workspace workspace,
             List<String> inputNames,
             Type aggregateOutputType,
             List<Type> valueTypes) throws IllegalActionException, NameDuplicationException {
@@ -82,11 +118,41 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         init(inputNames, aggregateOutputType, valueTypes);
     }
 
+    /**
+     * Construct an actor with the given container name.
+     * <p>
+     * The created {@code MultiRecordTransformation} has no input ports.
+     *
+     * @param container the container
+     * @param name the name of this actor
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed container
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     public MultiRecordTransformation(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        this(container, name, ImmutableList.of(), BaseType.DOUBLE, BaseType.DOUBLE);
+        this(container, name, Collections.emptyList(), BaseType.DOUBLE, BaseType.DOUBLE);
     }
 
-    public MultiRecordTransformation(CompositeEntity container,
+    /**
+     * Construct an actor with the given container name, port names and types.
+     * <p>
+     * The order of the port names defines the index of the input ports in the
+     * {@link #getInput(int)} method.
+     *
+     * @param container the container
+     * @param name the name of this actor
+     * @param inputNames the names of the input ports
+     * @param aggregateOutputType the type of the aggregate output port
+     * @param valueType the type of the values in the records in the input
+     *  ports
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed container
+     * @throws NameDuplicationException if the container already has an
+     *  actor with this name
+     */
+    protected MultiRecordTransformation(CompositeEntity container,
             String name,
             List<String> inputNames,
             Type aggregateOutputType,
@@ -104,14 +170,15 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
      * @param name the name of this actor
      * @param inputNames the names of the input ports
      * @param aggregateOutputType the type of the aggregate output port
-     * @param valueTypes the type of the values in the records in the input port
+     * @param valueTypes the type of the values in the records in the input
+     *  ports in the order they are defined in the inputNames argument
      *
      * @throws IllegalActionException if the actor cannot be contained
      *  by the proposed container
      * @throws NameDuplicationException if the container already has an
      *  actor with this name
      */
-    public MultiRecordTransformation(CompositeEntity container,
+    protected MultiRecordTransformation(CompositeEntity container,
             String name,
             List<String> inputNames,
             Type aggregateOutputType,
@@ -228,7 +295,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
             } else if (valueTypes.get(i).isCompatible(inputValue.getType())) {
                 values.add(valueTypes.get(i).convert(inputValue));
             } else {
-                throw new TypedIOPort.RunTimeTypeCheckException(inputs.get(i), inputValue);
+                throw new RunTimeTypeCheckException(inputs.get(i), inputValue);
             }
         }
 
@@ -257,6 +324,13 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         return clone;
     }
 
+    /**
+     * A {@code Transformation} represents a function that transforms a list of
+     * values of type T to an output of type U.
+     *
+     * @param <T> input type
+     * @param <U> output type
+     */
     protected interface Transformation<T, U> {
         U apply(String label, List<T> arguments) throws IllegalActionException;
     }
