@@ -28,7 +28,12 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
-public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
+/**
+ * This is a base class for actors that transform input ports by a linear
+ * transformation based on a given weight matrix.
+*/
+// This class is not abstract in order to support the documentation system.
+public class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
 
     private static final String WEIGHT_MATRIX_INPUT = "weightMatrixInput";
     private static final String WEIGHT_MATRIX_INPUT_DISP = "Weight Matrix";
@@ -55,6 +60,33 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
 
     private int dimension;
 
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
+    public LinearModel(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+        this(workspace, Collections.emptyList(), Collections.emptyList(), 0);
+    }
+
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     * @param inputNames the names of the input ports
+     * @param valueType the type of the values in the records in the input
+     *  ports
+     * @param dimension the expected dimension (number of rows) of the linear
+     *  model
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     protected LinearModel(Workspace workspace,
             List<String> inputNames,
             Type valueType,
@@ -62,6 +94,20 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
         this(workspace, inputNames, Collections.nCopies(inputNames.size(), valueType), dimension);
     }
 
+    /**
+     * Constructor for internal use (cloning and documentation system).
+     *
+     * @param workspace the workspace
+     * @param inputNames the names of the input ports
+     * @param valueTypes the types of the values in the records in the input
+     *  ports in the order they are defined in the inputNames argument
+     * @param dimension the expected dimension (number of rows) of the linear
+     *  model
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     protected LinearModel(Workspace workspace,
             List<String> inputNames,
             List<Type> valueTypes,
@@ -73,6 +119,40 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
         init();
     }
 
+    /**
+     * Construct an actor with the given container name.
+     * <p>
+     * The created {@code LinearModel} has no input ports.
+     *
+     * @param container the container
+     * @param name the name of this actor
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed container
+     * @throws NameDuplicationException if there is a naming conflict
+     */
+    public LinearModel(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+        this(container, name, Collections.emptyList(), Collections.emptyList(), 0);
+    }
+
+    /**
+     * Construct an actor with the given container name, port names and types.
+     * <p>
+     * The order of the port names defines the index of the input ports in the
+     * {@link #getInput(int)} method.
+     *
+     * @param container the container
+     * @param name the name of the actor
+     * @param inputNames the names of the input ports
+     * @param valueType the type of the values in the records in the input
+     *  ports
+     * @param dimension the expected dimension (number of rows) of the linear
+     *  model
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     protected LinearModel(CompositeEntity container,
             String name,
             List<String> inputNames,
@@ -81,6 +161,24 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
         this(container, name, inputNames, Collections.nCopies(inputNames.size(), valueType), dimension);
     }
 
+    /**
+     * Construct an actor with the given container name, port names and types.
+     * <p>
+     * The order of the port names defines the index of the input ports in the
+     * {@link #getInput(int)} method.
+     *
+     * @param container the container
+     * @param name the name of the actor
+     * @param inputNames the names of the input ports
+     * @param valueTypes the types of the values in the records in the input
+     *  ports in the order they are defined in the inputNames argument
+     * @param dimension the expected dimension (number of rows) of the linear
+     *  model
+     *
+     * @throws IllegalActionException if the actor cannot be contained
+     *  by the proposed workspace
+     * @throws NameDuplicationException if there is a naming conflict
+     */
     protected LinearModel(CompositeEntity container,
             String name,
             List<String> inputNames,
@@ -120,7 +218,23 @@ public abstract class LinearModel extends MultiRecordTransformation<FuzzyWeightT
         };
     }
 
-    protected abstract double[] parseArgumentsOrdered(List<Token> args, Map<String, Integer> rowMapping) throws IllegalActionException;
+    /**
+     * Convert the argument Tokens in the provided {@code List} to double
+     * values in the order provided by the rowMapping.
+     *
+     * @param args list of Tokens to be parsed
+     * @param rowMapping the mapping from the port name to the index in the
+     *  output array
+     *
+     * @return an array of double that contains the parsed argument values
+     *
+     * @throws IllegalActionException if an error appears during parsing of
+     *  the argument tokens
+     */
+    protected double[] parseArgumentsOrdered(List<Token> args, Map<String, Integer> rowMapping) throws IllegalActionException {
+        // This class is not abstract in order to support the documentation system.
+        throw new UnsupportedOperationException("Override with custom implementation");
+    }
 
     private void checkDimensions(RealMatrix weightMatrix, Map<String, Integer> rowMapping) throws IllegalActionException {
         if (weightMatrix.getColumnDimension() != 2) {
