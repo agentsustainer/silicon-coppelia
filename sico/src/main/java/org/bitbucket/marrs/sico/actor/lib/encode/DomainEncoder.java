@@ -14,19 +14,28 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
-public abstract class DomainEncoder extends MultiRecordTransformation<FuzzyWeightToken> {
+/**
+ * Base class for actors that create an encoding of the features in a domain.
+ * <p>
+ * This base class provides a feature input.
+ */
+public class DomainEncoder extends MultiRecordTransformation<FuzzyWeightToken> {
 
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
 
+    /**
+     * Input port for the features. The port is of type {@link BaseType#RECORD}
+     * with values of type {@link BaseType#DOUBLE}.
+     */
     public TypedIOPort featuresInput;
 
-    DomainEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {
+    public DomainEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
         init();
     }
 
-    DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
+    public DomainEncoder(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, BaseType.DOUBLE);
         init();
     }

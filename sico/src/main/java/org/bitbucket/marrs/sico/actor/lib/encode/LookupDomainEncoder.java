@@ -26,6 +26,20 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.reflect.TypeToken;
 
+/**
+ * A {@code LookupDomainEncoder} reads the encoded values of a feature from a file.
+ * <p>
+ * The encoder retrieves the indicative and counter-indicative value for its
+ * domain from the text file specified in the "Lookup file" parameter and
+ * multiplies them with the feature weights provided in the feature input.
+ * <p>
+ * If a feature is not found in the file, then there is no entry for it
+ * contained in the output record of the actor.
+ * <p>
+ * The file must contain a JSON object with feature names as propertiy names
+ * and an array of double containing the indicative and counter-indicative
+ * values for the feature in this order.
+ */
 public final class LookupDomainEncoder extends DomainEncoder {
 
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, List<Double>>>() {/**/}.getType();
@@ -35,6 +49,10 @@ public final class LookupDomainEncoder extends DomainEncoder {
 
     private JsonFileLookup<List<Double>, ?> lookup;
 
+    /**
+     * Parameter specifying the path of the file used to lookup the domain
+     * values of the features.
+     */
     public Parameter fileNameParameter;
 
     public LookupDomainEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {

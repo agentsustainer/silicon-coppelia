@@ -18,11 +18,11 @@ import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
 /**
- * Encoding of the features in the appraisal domains.
+ * Actor for the encoding of the features in the appraisal domains.
  * <p>
- * Creates an encoding of the input features in the appraisal domains "Ethics",
- * "Affordances", "Aesthetics", "Epistemics". For each domain an indicative and
- * a counter-indicative weight is created.
+ * The actor creates an encoding of the input features in the appraisal domains
+ * "Ethics", "Affordances", "Aesthetics", "Epistemics". For each domain an
+ * indicative and a counter-indicative weight is created.
  */
 public final class Encoding extends TypedCompositeActor {
 
