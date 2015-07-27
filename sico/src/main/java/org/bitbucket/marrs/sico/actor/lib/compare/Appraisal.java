@@ -6,15 +6,26 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
 import org.bitbucket.marrs.sico.actor.lib.connect.AppraisalDataConnector;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.data.type.BaseType;
 import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
+/**
+ * Composite actor for the appraisal process.
+ * <p>
+ * The actor calculates Relevance and Valence based on the features of the
+ * other agent, the encoded values of the ethics and affordances domains.
+ * <p>
+ * As a byproduct the actor provides the action with the highest utility value
+ * for each feature.
+ */
 public final class Appraisal extends TypedCompositeActor {
 
     private static final String FEATURES_IN = "featuresInput";
@@ -42,13 +53,57 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String CONNECTOR = "connector";
     private static final String CONNECTOR_DISP = "Epistemics connector";
 
+    /**
+     * Input port for the features. The port is of type {@link BaseType#RECORD}
+     * with values of type {@link BaseType#DOUBLE}.
+     */
     public TypedIOPort featuresInput;
+
+    /**
+     * Input port for the encoded values of the features in the ethics domain.
+     * The input port is of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType} containing the encoded weights of the ethics
+     * domain.
+     */
     public TypedIOPort ethicsInput;
+
+    /**
+     * Input port for the encoded values of the features in the affordances
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * affordances domains.
+     */
     public TypedIOPort affordancesInput;
+
+    /**
+     * Output port for the valence values of the features. The output port is of
+     * type {@link BaseType#RECORD} with values of type {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceOutput;
+
+    /**
+     * Output port for the aggregate valence value. The output port is of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceOutputTotal;
+
+    /**
+     * Output port for the relevance values of the features. The output port is of
+     * type {@link BaseType#RECORD} with values of type {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceOutput;
+
+    /**
+     * Output port for the aggregate relevance value. The output port is of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceOutputTotal;
+
+    /**
+     * Output port for the actions with maximum utility for each feature. The output
+     * port is of type {@link BaseType#RECORD} with values of type
+     * {@link BaseType#STRING}. The values represent the action names.
+     */
     public TypedIOPort maxUtilityActionsOutput;
 
     public AppraisalDataConnector dataConnector;

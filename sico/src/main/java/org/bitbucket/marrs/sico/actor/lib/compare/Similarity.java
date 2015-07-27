@@ -37,7 +37,8 @@ public final class Similarity extends TypedCompositeActor {
     private static final String DISTANCE_ACTOR_DISP = "Similarity Distance";
 
     /**
-     * Input port for the features. The port is of type {@link BaseType#RECORD}.
+     * Input port for the features. The port is of type {@link BaseType#RECORD}
+     * with values of type {@link BaseType#DOUBLE}.
      */
     public TypedIOPort featuresInput;
 

@@ -16,6 +16,7 @@ import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
 import org.bitbucket.marrs.sico.algo.compare.ValenceFunction;
 import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.ArrayToken;
@@ -42,19 +43,18 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     private static final List<String> INPUTS = ImmutableList.of(AFFORDANCES.inputName);
 
     /**
-     * Input port for transitions from actions to goals. The input is of type
-     * {@link BaseType#RECORD} where the keys are action names and the values
-     * are {@link ActionGoalTransition} objects. The contained actions are
-     * limited to the actions that have maximum utility for at least one
-     * feature.
+     * Input port for the encoded values of the features in the affordances
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * affordances domain.
      */
     public TypedIOPort affordancesInput;
 
     /**
-     * Input port for transitions from actions to goals. The input is of type
-     * {@link BaseType#RECORD} where the keys are action names and the values
-     * are {@link ActionGoalTransition} objects. The contained actions are
-     * limited to the actions that have maximum utility for at least one
+     * Input port for transition weights from actions to goals. The input is of
+     * type {@link BaseType#RECORD} where the keys are action names and the
+     * values are {@link ActionGoalTransition} objects. The contained actions
+     * are limited to the actions that have maximum utility for at least one
      * feature.
      */
     public TypedIOPort transitionsInput;

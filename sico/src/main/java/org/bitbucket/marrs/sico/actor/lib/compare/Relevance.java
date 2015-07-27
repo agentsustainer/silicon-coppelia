@@ -43,14 +43,23 @@ public final class Relevance extends LinearModel {
 
     private static final String NAME_POSTFIX = "_id";
 
+    /**
+     * Parameter defining the key of the parameter for indicative ethics value
+     * in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter goodParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative ethics
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter badParam;
 
     /**
      * Input port for the encoded values of the features in the ethics domain.
      * The input port is of type {@link BaseType#RECORD} with values of type
      * {@link FuzzyWeightType} containing the encoded weights of the ethics
-     * domains.
+     * domain.
      */
     public TypedIOPort ethicsInput;
 
