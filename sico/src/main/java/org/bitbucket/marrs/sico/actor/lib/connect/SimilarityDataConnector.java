@@ -24,6 +24,18 @@ import ptolemy.kernel.util.Workspace;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
+/**
+ * {@code SimilarityDataConnector} provides data necessary for the similarity
+ * evaluation.
+ * <p>
+ * The data can be either retrieved from files or from an epistemics engine.
+ * <p>
+ * If the data is retrieved from files, the following files must be present in
+ * the data directory:
+ * <ul>
+ *      <li>self.json</li>
+ * </ul>
+ */
 public final class SimilarityDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();

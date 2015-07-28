@@ -14,48 +14,22 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
-public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
-
-    private enum DataSourceFactory {
-        FILE {
-            @Override
-            DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-                String baseDir = stringValue(connector.dataDirParameter);
-
-                return new FileDataSource(Paths.get(baseDir, ACTIONS_LOOKUP_FILE).toUri(),
-                    Paths.get(baseDir, ACTION_META_LOOKUP_FILE).toUri(),
-                    Paths.get(baseDir, ACTION_GOALS_LOOKUP_FILE).toUri(),
-                    Paths.get(baseDir, ACTION_GOALS_META_LOOKUP_FILE).toUri(),
-                    Paths.get(baseDir, GOAL_META_LOOKUP_FILE).toUri(),
-                    Paths.get(baseDir, SELF_LOOKUP_FILE).toUri());
-            }
-        }, SELEMCA {
-            @Override
-            DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-                return new EpistemicsDataSource(stringValue(connector.epistemicsUrlParameter));
-            }
-        };
-
-        abstract DataSource create(SwitchableDataSourceConnector connector) throws Exception;
-    }
+/**
+ * Base class for actors that retrieve data from either files or an epistemics
+ * engine.
+ */
+public class SwitchableDataSourceConnector extends TypedAtomicActor {
 
     private static final String DATA_SOURCE = "dataSourceParameter";
     private static final String DATA_SOURCE_DISP = "Data source";
 
     private static final String QUERY_URL = "epistemicsUrlParameter";
     private static final String QUERY_URL_DISP = "Epistemics Url";
-    private static final String DATA_DIR = "dataDirectoryParameter";
+    private static final String DATA_DIR = "dataDirParameter";
     private static final String DATA_DIR_DISP = "Data Directory";
 
     private static final String DEFAULT_QUERY_URL = "http://localhost:8080/epistemics/";
     private static final String DEFAULT_DATA_DIR = "data/";
-
-    private static final String ACTIONS_LOOKUP_FILE = "actions.json";
-    private static final String ACTION_META_LOOKUP_FILE = "action_meta.json";
-    private static final String ACTION_GOALS_LOOKUP_FILE = "action_goals.json";
-    private static final String ACTION_GOALS_META_LOOKUP_FILE = "action_goals_meta.json";
-    private static final String GOAL_META_LOOKUP_FILE = "goal_meta.json";
-    private static final String SELF_LOOKUP_FILE = "self.json";
 
     /**
      * Parameter for the URL of the epistemics engine. Defaults to
@@ -65,7 +39,7 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
 
     /**
      * Parameter for the path to the file containing data for the associations
-     * of actions with features.
+     * of actions with features. Defaults to "data/".
      */
     public Parameter dataDirParameter;
 
@@ -119,5 +93,28 @@ public abstract class SwitchableDataSourceConnector extends TypedAtomicActor {
         clone.dataSource = dataSource;
 
         return clone;
+    }
+
+    private enum DataSourceFactory {
+        FILE {
+            @Override
+            DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
+                String baseDir = stringValue(connector.dataDirParameter);
+
+                return new FileDataSource(Paths.get(baseDir, "actions.json").toUri(),
+                    Paths.get(baseDir, "action_meta.json").toUri(),
+                    Paths.get(baseDir, "action_goals.json").toUri(),
+                    Paths.get(baseDir, "action_goals_meta.json").toUri(),
+                    Paths.get(baseDir, "goal_meta.json").toUri(),
+                    Paths.get(baseDir, "self.json").toUri());
+            }
+        }, SELEMCA {
+            @Override
+            DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
+                return new EpistemicsDataSource(stringValue(connector.epistemicsUrlParameter));
+            }
+        };
+
+        abstract DataSource create(SwitchableDataSourceConnector connector) throws Exception;
     }
 }

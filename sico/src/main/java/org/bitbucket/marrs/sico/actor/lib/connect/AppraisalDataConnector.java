@@ -29,6 +29,22 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 
+/**
+ * {@code AppraisalDataConnector} provides data necessary for the appraisal
+ * process.
+ * <p>
+ * The data can be either retrieved from a file or from an epistemics engine.
+ * <p>
+ * If the data is retrieved from files, the following files must be present in
+ * the data directory:
+ * <ul>
+ *      <li>actions.json</li>
+ *      <li>action_meta.json</li>
+ *      <li>action_goals.json</li>
+ *      <li>action_goals_meta.json</li>
+ *      <li>goal_meta.json</li>
+ * </ul>
+ */
 public final class AppraisalDataConnector extends LinearModelDataConnector {
 
     private static final AssociationMeta EMPTY_METADATA = new AssociationMeta(null, null, "0.0", "0.0");

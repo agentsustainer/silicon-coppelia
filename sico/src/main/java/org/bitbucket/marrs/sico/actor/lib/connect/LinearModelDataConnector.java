@@ -27,6 +27,18 @@ import ptolemy.kernel.util.Workspace;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
+/**
+ * {@code LinearModelDataConnector} provides parameter data for
+ * actors based on linear models.
+ * <p>
+ * The data can be either retrieved from files or from an epistemics engine.
+ * <p>
+ * If the data is retrieved from files, the following files must be present in
+ * the data directory:
+ * <ul>
+ *      <li>self.json</li>
+ * </ul>
+ */
 public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     private static final Type DOUBLE_LIST_TYPE = new TypeToken<List<Double>>() {/**/}.getType();

@@ -48,6 +48,8 @@ final class FileDataSource implements DataSource {
     private static final String GOAL_TYPE_RELATION = "goal_ambition";
     private static final String TRANSITION_WEIGTH_RELATION = "transition_weight";
 
+    private static final String SELF_KEY = "self";
+
     private final JsonFileLookup<List<Association>, ?> actionsLookup;
     private final JsonFileLookup<List<ConceptMeta>, ?> actionMetaLookup;
     private final JsonFileLookup<List<Association>, ?> actionGoalsLookup;
@@ -117,7 +119,7 @@ final class FileDataSource implements DataSource {
 
     @Override
     public List<ConceptMeta> querySelf() throws IllegalActionException {
-        return selfLookup.get("self")
-                .orElseThrow(() -> new IllegalActionException("No data for self found"));
+        return selfLookup.get(SELF_KEY)
+                .orElseThrow(() -> new IllegalActionException("No data found for '" + SELF_KEY + "'"));
     }
 }

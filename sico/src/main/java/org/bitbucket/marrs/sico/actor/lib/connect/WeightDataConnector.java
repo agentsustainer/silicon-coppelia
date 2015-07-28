@@ -18,6 +18,17 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.gson.Gson;
 
+/**
+ * {@code WeightDataConnector} provides weight data.
+ * <p>
+ * The data can be either retrieved from files or from an epistemics engine.
+ * <p>
+ * If the data is retrieved from files, the following files must be present in
+ * the data directory:
+ * <ul>
+ *      <li>self.json</li>
+ * </ul>
+ */
 public class WeightDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
