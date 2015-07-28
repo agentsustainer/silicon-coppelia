@@ -4,6 +4,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
 import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -13,6 +14,14 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
+/**
+ * Actor that chooses an action based on use intentions and involvement-distance
+ * tradeoff input.
+ * <p>
+ * The actor calculates the expected satisfaction of the agent for each feature
+ * and chooses the action associated with the feature that provides the highest
+ * satisfaction values from the Actions input.
+ */
 public final class AffectiveDecision extends TypedCompositeActor {
 
     private static final String USE_INTENTIONS_IN = "useIntentionsInput";
@@ -35,21 +44,22 @@ public final class AffectiveDecision extends TypedCompositeActor {
     private static final String SATISFACTION_WEIGHT_PROPERTY = "satisfaction_weight";
 
     /**
-     * Input port for the use intentions. The input is a record with fuzzy
-     * double weights, where the indicative value represents intention to use,
-     * counter-indicative represents intention to not use a feature.
+     * Input port for the use intentions values. The input is of type
+     * {@link BaseType#RECORD} with values of type {@link FuzzyWeightType}.
      */
     public TypedIOPort useIntentionsInput;
 
     /**
-     * Input port for the involvement-distance values. The input is a record
-     * with double values.
+     * Input port for the involvement-distance tradeoff values. The input is of
+     * type {@link BaseType#RECORD} with values of type {@link BaseType#DOUBLE}.
      */
     public TypedIOPort tradeoffInput;
 
     /**
-     * Input port for the actions for a feature. The input is a record
-     * with string values.
+     * Input port for actions with maximum utility for a feature. The output
+     * is of type {@link BaseType#RECORD} where the keys are feature names and
+     * the values the names of the action that maximize the utility for that
+     * feature.
      */
     public TypedIOPort actionsInput;
 

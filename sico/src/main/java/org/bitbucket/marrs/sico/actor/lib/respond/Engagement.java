@@ -10,6 +10,7 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
@@ -21,6 +22,15 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
+/**
+ * Actor that evaluates the engagement of the agent.
+ * <p>
+ * The actor calculates the involvement and distance of the agent as indicative
+ * and counter-indicative engagement values based on the relevance, valence,
+ * similarity values as well as the encoded values from the affordances,
+ * aesthetics and epistemics domain.  From the involvement and distance a
+ * tradeoff value is calculated.
+ */
 public final class Engagement extends TypedCompositeActor {
 
     public static final int MODEL_DIM = 26;
@@ -59,16 +69,83 @@ public final class Engagement extends TypedCompositeActor {
     private static final String ROW_MAPPING_PROPERTY = "engagement_row_mapping";
     private static final String IDT_WEIGHT_PROPERTY = "idt_weight";
 
+    /**
+     * Input port for the features. The port is of type {@link BaseType#RECORD}
+     * with values of type {@link BaseType#DOUBLE}.
+     */
     public TypedIOPort featuresInput;
+
+    /**
+     * Input port for the encoded values of the features in the aesthetics
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * aesthetics domains.
+     */
     public TypedIOPort aestheticsInput;
+
+    /**
+     * Input port for the encoded values of the features in the epistemics
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * epistemics domains.
+     */
     public TypedIOPort epistemicsInput;
+
+    /**
+     * Input port for the encoded values of the features in the affordances
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * affordances domains.
+     */
     public TypedIOPort affordancesInput;
+
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceInput;
+
+    /**
+     * Input port for the valence values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceInput;
+
+    /**
+     * Input port for the similarity values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort similarityInput;
+
+    /**
+     * Output port for the engagement values. The output is of type
+     * {@link BaseType#RECORD} with values of type {@link FuzzyWeightType}. The
+     * indicative values represent involvement, the counter-indicative values
+     * represent distance.
+     */
     public TypedIOPort engagementOutput;
+
+    /**
+     * Output port for the aggregate engagement value. The output is of type
+     * {@link FuzzyWeightType}. The indicative values represent involvement, the
+     * counter-indicative values represent distance.
+     */
     public TypedIOPort engagementOutputTotal;
+
+    /**
+     * Output port for the involvement-distance tradeoff values. The output is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link BaseType#DOUBLE}.
+     */
     public TypedIOPort tradeoffOutput;
+
+    /**
+     * Output port for the aggregate involvement-distance tradeoff value. The
+     * output is of type {@link BaseType#DOUBLE}.
+     */
     public TypedIOPort tradeoffOutputTotal;
 
     public Discard featureSink;

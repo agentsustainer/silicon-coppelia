@@ -41,7 +41,7 @@ public final class Relevance extends LinearModel {
     private static final String GOOD = "good";
     private static final String BAD = "bad";
 
-    private static final String NAME_POSTFIX = "_id";
+    private static final String NAME_POSTFIX = "Param";
 
     /**
      * Parameter defining the key of the parameter for indicative ethics value

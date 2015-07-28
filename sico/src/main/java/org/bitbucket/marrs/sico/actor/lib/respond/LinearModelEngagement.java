@@ -26,6 +26,16 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
+/**
+ * Actor that evaluates the engagement of the agent based on a generalized
+ * linear model.
+ * <p>
+ * The actor calculates the involvement and distance of the agent as indicative
+ * and counter-indicative engagement values based on the relevance, valence,
+ * similarity values as well as the encoded values from the affordances,
+ * aesthetics and epistemics domain. The values are calculated based on a
+ * generalized linear model.
+ */
 public final class LinearModelEngagement extends LinearModel {
 
     public static final int MODEL_DIM = 26;
@@ -53,65 +63,242 @@ public final class LinearModelEngagement extends LinearModel {
     private static final String UNREALISTIC = "unrealistic";
     private static final String RELEVANT = "relevant";
     private static final String IRRELEVANT = "irrelevant";
-    private static final String VALENCE_POS = "valence_pos";
-    private static final String VALENCE_NEG = "valence_neg";
-    private static final String SIM_VAL_POS = "sim_val_pos";
-    private static final String SIM_VAL_NEG = "sim_val_neg";
-    private static final String DIS_VAL_POS = "dis_val_pos";
-    private static final String DIS_VAL_NEG = "dis_val_neg";
-    private static final String SIM_REL = "sim_rel";
-    private static final String SIM_IRR = "sim_irr";
-    private static final String DIS_REL = "dis_rel";
-    private static final String DIS_IRR = "dis_irr";
-    private static final String BEA_VAL_POS = "bea_val_pos";
-    private static final String BEA_VAL_NEG = "bea_val_neg";
-    private static final String UGL_VAL_POS = "ugl_val_pos";
-    private static final String UGL_VAL_NEG = "ugl_val_neg";
-    private static final String BEA_REL = "bea_rel";
-    private static final String BEA_IRR = "bea_irr";
-    private static final String UGL_REL = "ugl_rel";
-    private static final String UGL_IRR = "ugl_irr";
+    private static final String VALENCE_POS = "valencePos";
+    private static final String VALENCE_NEG = "valenceNeg";
+    private static final String SIM_VAL_POS = "simValPos";
+    private static final String SIM_VAL_NEG = "simValNeg";
+    private static final String DIS_VAL_POS = "disValPos";
+    private static final String DIS_VAL_NEG = "disValNeg";
+    private static final String SIM_REL = "simRel";
+    private static final String SIM_IRR = "simIrr";
+    private static final String DIS_REL = "disRel";
+    private static final String DIS_IRR = "disIrr";
+    private static final String BEA_VAL_POS = "beaValPos";
+    private static final String BEA_VAL_NEG = "beaValNeg";
+    private static final String UGL_VAL_POS = "uglValPos";
+    private static final String UGL_VAL_NEG = "uglValNeg";
+    private static final String BEA_REL = "beaRel";
+    private static final String BEA_IRR = "beaIrr";
+    private static final String UGL_REL = "uglRel";
+    private static final String UGL_IRR = "uglIrr";
 
-    private static final String POSTFIX = "_id";
+    private static final String POSTFIX = "Param";
 
+    /**
+     * Parameter defining the key of the parameter for indicative affordances
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter aidParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * affordances value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter obstacleParam;
+
+    /**
+     * Parameter defining the key of the parameter for indicative aesthetics
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beautifulParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * aesthetics value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglyParam;
+
+    /**
+     * Parameter defining the key of the parameter for indicative epistemics
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter realisticParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * epistemics value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter unrealisticParam;
+
+    /**
+     * Parameter defining the key of the parameter for indicative relevance
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter relevantParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * relevance value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter irrelevantParam;
+
+    /**
+     * Parameter defining the key of the parameter for indicative valence
+     * value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter valencePosParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * valence value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter valenceNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the similarity value and the indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simValPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the similarity value and the counter-indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simValNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the dissimilarity value and the indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disValPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the dissimilarity value and the counter-indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disValNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the similarity value and the relevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simRelParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the similarity value and the irrelevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simIrrParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the dissimilarity value and the relevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disRelParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the dissimilarity value and the irrelevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disIrrParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the beauty value and the indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaValPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the beauty value and the counter-indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaValNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the ugly value and the indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglValPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the ugly value and the counter-indicative valence value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglValNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the beauty value and the relevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaRelParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the beauty value and the irrelevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaIrrParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the ugly value and the relevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglRelParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of
+     * the ugly value and the irrelevance value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglIrrParam;
 
     /**
-     * Input port for the encoded values of the features in the aesthetics domain.
-     * The input port is of type {@link BaseType#RECORD} with values of type
-     * {@link FuzzyWeightType} containing the encoded weights of the ethics
-     * domains.
+     * Input port for the encoded values of the features in the aesthetics
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * aesthetics domains.
+     */
+    public TypedIOPort aestheticsInput;
+
+    /**
+     * Input port for the encoded values of the features in the epistemics
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * epistemics domains.
+     */
+    public TypedIOPort epistemicsInput;
+
+    /**
+     * Input port for the encoded values of the features in the affordances
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * affordances domains.
      */
     public TypedIOPort affordancesInput;
-    public TypedIOPort aestheticsInput;
-    public TypedIOPort epistemicsInput;
+
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceInput;
+
+    /**
+     * Input port for the valence values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceInput;
+
+    /**
+     * Input port for the similarity values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort similarityInput;
 
     public LinearModelEngagement(Workspace workspace) throws IllegalActionException, NameDuplicationException {

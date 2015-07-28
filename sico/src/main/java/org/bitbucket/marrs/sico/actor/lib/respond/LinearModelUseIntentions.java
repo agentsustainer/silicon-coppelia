@@ -23,11 +23,21 @@ import ptolemy.kernel.util.Workspace;
 
 import com.google.common.collect.ImmutableList;
 
+/**
+ * Actor that evaluates the use intentions of the agent based on a generalized
+ * linear model.
+ * <p>
+ * The actor calculates the indicative and counter-indicative values for the
+ * use intentions of the agent towards the features as indicative
+ * based on the relevance, valence, similarity values as well as the encoded
+ * values from the aesthetics domain. The values are calculated based on a
+ * generalized linear model.
+ */
 public final class LinearModelUseIntentions extends LinearModel {
 
     public static final int MODEL_DIM = 10;
 
-    private static final String RELEVANCE_IN = "rrelevanceInput";
+    private static final String RELEVANCE_IN = "relevanceInput";
     private static final String RELEVANCE_IN_DISP = "Relevance";
     private static final String VALENCE_IN = "valenceInput";
     private static final String VALENCE_IN_DISP = "Valence";
@@ -40,32 +50,99 @@ public final class LinearModelUseIntentions extends LinearModel {
             DomainPort.AESTHETICS.inputName,
             SIMILARITY_IN);
 
-    private static final String UI_POS = "ui_pos";
-    private static final String UI_NEG = "ui_neg";
-    private static final String SIM_UI_POS = "sim_ui_pos";
-    private static final String SIM_UI_NEG = "sim_ui_neg";
-    private static final String DIS_UI_POS = "dis_ui_pos";
-    private static final String DIS_UI_NEG = "dis_ui_neg";
-    private static final String BEA_UI_POS = "bea_ui_pos";
-    private static final String BEA_UI_NEG = "bea_ui_neg";
-    private static final String UGL_UI_POS = "ugl_ui_pos";
-    private static final String UGL_UI_NEG = "ugl_ui_neg";
+    private static final String UI_POS = "uiPos";
+    private static final String UI_NEG = "uiNeg";
+    private static final String SIM_UI_POS = "simUiPos";
+    private static final String SIM_UI_NEG = "simUiNeg";
+    private static final String DIS_UI_POS = "disUiPos";
+    private static final String DIS_UI_NEG = "disUiNeg";
+    private static final String BEA_UI_POS = "beaUiPos";
+    private static final String BEA_UI_NEG = "beaUiNeg";
+    private static final String UGL_UI_POS = "uglUiPos";
+    private static final String UGL_UI_NEG = "uglUiNeg";
 
-    private static final String POSTFIX = "_id";
+    private static final String POSTFIX = "Param";
 
+    /**
+     * Parameter defining the key of the parameter for indicative
+     * use-intentions value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uiPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for counter-indicative
+     * use-intentions value in the {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uiNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * similarity value and the indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simUiPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * similarity value and the counter-indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter simUiNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * dissimilarity value and the indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disUiPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * dissimilarity value and the counter-indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter disUiNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * beauty value and the indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaUiPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * beauty value and the counter-indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter beaUiNegParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * ugly value and the indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglUiPosParam;
+
+    /**
+     * Parameter defining the key of the parameter for the product of the
+     * ugly value and the counter-indicative use-intentions value in the
+     * {@link LinearModel#rowMappingInput}.
+     */
     public Parameter uglUiNegParam;
 
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceInput;
 
+    /**
+     * Input port for the valence values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceInput;
 
     /**
@@ -76,6 +153,11 @@ public final class LinearModelUseIntentions extends LinearModel {
      */
     public TypedIOPort aestheticsInput;
 
+    /**
+     * Input port for the similarity values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort similarityInput;
 
     public LinearModelUseIntentions(Workspace workspace) throws IllegalActionException, NameDuplicationException {

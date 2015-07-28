@@ -7,15 +7,25 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
+import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.actor.lib.Discard;
+import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
+/**
+ * Actor that evaluates the use intentions of the agent.
+ * <p>
+ * The actor calculates the indicative and counter-indicative values for the
+ * use intentions of the agent towards the features as indicative
+ * based on the relevance, valence, similarity values as well as the encoded
+ * values from the aesthetics domain.
+ */
 public final class UseIntentions extends TypedCompositeActor {
 
     public static final int MODEL_DIM = 10;
@@ -45,11 +55,50 @@ public final class UseIntentions extends TypedCompositeActor {
     private static final String ROW_MAPPING_PROPERTY = "use_intentions_row_mapping";
 
     public TypedIOPort featuresInput;
-    public TypedIOPort aestheticsInput;
+
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceInput;
+
+    /**
+     * Input port for the valence values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort valenceInput;
+
+    /**
+     * Input port for the encoded values of the features in the aesthetics domain.
+     * The input port is of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType} containing the encoded weights of the ethics
+     * domains.
+     */
+    public TypedIOPort aestheticsInput;
+
+    /**
+     * Input port for the similarity values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort similarityInput;
+
+    /**
+     * Output port for the use intentions values. The output is of type
+     * {@link BaseType#RECORD} with values of type {@link FuzzyWeightType}. The
+     * indicative values represent intentions to use a feature, the
+     * counter-indicative values represent intentions to avoid using a feature.
+     */
     public TypedIOPort useIntentionsOutput;
+
+    /**
+     * Output port for the aggregate engagement value. The output is of type
+     * {@link FuzzyWeightType}. The indicative values represent intentions to
+     * use a feature, the counter-indicative values represent intentions to
+     * avoid using a feature.
+     */
     public TypedIOPort useIntentionsOutputTotal;
 
     public Discard featureSink;
