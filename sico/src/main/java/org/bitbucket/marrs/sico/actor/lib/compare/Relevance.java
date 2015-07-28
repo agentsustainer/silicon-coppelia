@@ -99,11 +99,11 @@ public final class Relevance extends LinearModel {
 
         double[] orderedArguments = new double[MODEL_DIM];
 
-        orderedArguments[rowMapping.get(stringValue(goodParam))] = ethicsToken.getPositiveWeight();
-        orderedArguments[rowMapping.get(stringValue(badParam))] = ethicsToken.getNegativeWeight();
+        orderedArguments[getChecked(rowMapping, stringValue(goodParam))] = ethicsToken.getPositiveWeight();
+        orderedArguments[getChecked(rowMapping, stringValue(badParam))] = ethicsToken.getNegativeWeight();
 
         for (String label : actionTendenciesRecord.labelSet()) {
-            orderedArguments[rowMapping.get(label)] = DoubleToken.convert(actionTendenciesRecord.get(label)).doubleValue();
+            orderedArguments[getChecked(rowMapping, label)] = DoubleToken.convert(actionTendenciesRecord.get(label)).doubleValue();
         }
 
         return orderedArguments;

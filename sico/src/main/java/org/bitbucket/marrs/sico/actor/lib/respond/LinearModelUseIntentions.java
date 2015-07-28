@@ -211,18 +211,18 @@ public final class LinearModelUseIntentions extends LinearModel {
         double similar = similarityToken.getPositiveWeight();
         double dissimilar = similarityToken.getNegativeWeight();
 
-        orderedArguments[rowMapping.get(stringValue(uiPosParam))] = useIntentionsPos;
-        orderedArguments[rowMapping.get(stringValue(uiNegParam))] = useIntentionsNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(uiPosParam))] = useIntentionsPos;
+        orderedArguments[getChecked(rowMapping, stringValue(uiNegParam))] = useIntentionsNeg;
 
-        orderedArguments[rowMapping.get(stringValue(simUiPosParam))] = useIntentionsPos * similar;
-        orderedArguments[rowMapping.get(stringValue(simUiNegParam))] = useIntentionsNeg * similar;
-        orderedArguments[rowMapping.get(stringValue(disUiPosParam))] = useIntentionsPos * dissimilar;
-        orderedArguments[rowMapping.get(stringValue(disUiNegParam))] = useIntentionsNeg * dissimilar;
+        orderedArguments[getChecked(rowMapping, stringValue(simUiPosParam))] = useIntentionsPos * similar;
+        orderedArguments[getChecked(rowMapping, stringValue(simUiNegParam))] = useIntentionsNeg * similar;
+        orderedArguments[getChecked(rowMapping, stringValue(disUiPosParam))] = useIntentionsPos * dissimilar;
+        orderedArguments[getChecked(rowMapping, stringValue(disUiNegParam))] = useIntentionsNeg * dissimilar;
 
-        orderedArguments[rowMapping.get(stringValue(beaUiPosParam))] = useIntentionsPos * beatuiful;
-        orderedArguments[rowMapping.get(stringValue(beaUiNegParam))] = useIntentionsNeg * beatuiful;
-        orderedArguments[rowMapping.get(stringValue(uglUiPosParam))] = useIntentionsPos * ugly;
-        orderedArguments[rowMapping.get(stringValue(uglUiNegParam))] = useIntentionsNeg * ugly;
+        orderedArguments[getChecked(rowMapping, stringValue(beaUiPosParam))] = useIntentionsPos * beatuiful;
+        orderedArguments[getChecked(rowMapping, stringValue(beaUiNegParam))] = useIntentionsNeg * beatuiful;
+        orderedArguments[getChecked(rowMapping, stringValue(uglUiPosParam))] = useIntentionsPos * ugly;
+        orderedArguments[getChecked(rowMapping, stringValue(uglUiNegParam))] = useIntentionsNeg * ugly;
 
         return orderedArguments;
     }

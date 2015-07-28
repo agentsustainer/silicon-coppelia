@@ -384,34 +384,34 @@ public final class LinearModelEngagement extends LinearModel {
         double similarity = similarityToken.getPositiveWeight();
         double dissimilarity = similarityToken.getNegativeWeight();
 
-        orderedArguments[rowMapping.get(stringValue(aidParam))] = aid;
-        orderedArguments[rowMapping.get(stringValue(obstacleParam))] = obstacle;
-        orderedArguments[rowMapping.get(stringValue(beautifulParam))] = beautiful;
-        orderedArguments[rowMapping.get(stringValue(uglyParam))] = ugly;
-        orderedArguments[rowMapping.get(stringValue(realisticParam))] = realistic;
-        orderedArguments[rowMapping.get(stringValue(unrealisticParam))] = unrealistic;
-        orderedArguments[rowMapping.get(stringValue(relevantParam))] = relevant;
-        orderedArguments[rowMapping.get(stringValue(irrelevantParam))] = irrelevant;
-        orderedArguments[rowMapping.get(stringValue(valencePosParam))] = valencePos;
-        orderedArguments[rowMapping.get(stringValue(valenceNegParam))] = valenceNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(aidParam))] = aid;
+        orderedArguments[getChecked(rowMapping, stringValue(obstacleParam))] = obstacle;
+        orderedArguments[getChecked(rowMapping, stringValue(beautifulParam))] = beautiful;
+        orderedArguments[getChecked(rowMapping, stringValue(uglyParam))] = ugly;
+        orderedArguments[getChecked(rowMapping, stringValue(realisticParam))] = realistic;
+        orderedArguments[getChecked(rowMapping, stringValue(unrealisticParam))] = unrealistic;
+        orderedArguments[getChecked(rowMapping, stringValue(relevantParam))] = relevant;
+        orderedArguments[getChecked(rowMapping, stringValue(irrelevantParam))] = irrelevant;
+        orderedArguments[getChecked(rowMapping, stringValue(valencePosParam))] = valencePos;
+        orderedArguments[getChecked(rowMapping, stringValue(valenceNegParam))] = valenceNeg;
 
-        orderedArguments[rowMapping.get(stringValue(simValPosParam))] = similarity * valencePos;
-        orderedArguments[rowMapping.get(stringValue(simValNegParam))] = similarity * valenceNeg;
-        orderedArguments[rowMapping.get(stringValue(disValPosParam))] = dissimilarity * valencePos;
-        orderedArguments[rowMapping.get(stringValue(disValNegParam))] = dissimilarity * valenceNeg;
-        orderedArguments[rowMapping.get(stringValue(simRelParam))] = similarity * relevant;
-        orderedArguments[rowMapping.get(stringValue(simIrrParam))] = similarity * irrelevant;
-        orderedArguments[rowMapping.get(stringValue(disRelParam))] = dissimilarity * relevant;
-        orderedArguments[rowMapping.get(stringValue(disIrrParam))] = dissimilarity * irrelevant;
+        orderedArguments[getChecked(rowMapping, stringValue(simValPosParam))] = similarity * valencePos;
+        orderedArguments[getChecked(rowMapping, stringValue(simValNegParam))] = similarity * valenceNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(disValPosParam))] = dissimilarity * valencePos;
+        orderedArguments[getChecked(rowMapping, stringValue(disValNegParam))] = dissimilarity * valenceNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(simRelParam))] = similarity * relevant;
+        orderedArguments[getChecked(rowMapping, stringValue(simIrrParam))] = similarity * irrelevant;
+        orderedArguments[getChecked(rowMapping, stringValue(disRelParam))] = dissimilarity * relevant;
+        orderedArguments[getChecked(rowMapping, stringValue(disIrrParam))] = dissimilarity * irrelevant;
 
-        orderedArguments[rowMapping.get(stringValue(beaValPosParam))] = beautiful * valencePos;
-        orderedArguments[rowMapping.get(stringValue(beaValNegParam))] = beautiful * valenceNeg;
-        orderedArguments[rowMapping.get(stringValue(uglValPosParam))] = ugly * valencePos;
-        orderedArguments[rowMapping.get(stringValue(uglValNegParam))] = ugly * valenceNeg;
-        orderedArguments[rowMapping.get(stringValue(beaRelParam))] = beautiful * relevant;
-        orderedArguments[rowMapping.get(stringValue(beaIrrParam))] = beautiful * irrelevant;
-        orderedArguments[rowMapping.get(stringValue(uglRelParam))] = ugly * relevant;
-        orderedArguments[rowMapping.get(stringValue(uglIrrParam))] = ugly * irrelevant;
+        orderedArguments[getChecked(rowMapping, stringValue(beaValPosParam))] = beautiful * valencePos;
+        orderedArguments[getChecked(rowMapping, stringValue(beaValNegParam))] = beautiful * valenceNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(uglValPosParam))] = ugly * valencePos;
+        orderedArguments[getChecked(rowMapping, stringValue(uglValNegParam))] = ugly * valenceNeg;
+        orderedArguments[getChecked(rowMapping, stringValue(beaRelParam))] = beautiful * relevant;
+        orderedArguments[getChecked(rowMapping, stringValue(beaIrrParam))] = beautiful * irrelevant;
+        orderedArguments[getChecked(rowMapping, stringValue(uglRelParam))] = ugly * relevant;
+        orderedArguments[getChecked(rowMapping, stringValue(uglIrrParam))] = ugly * irrelevant;
 
         return orderedArguments;
     }

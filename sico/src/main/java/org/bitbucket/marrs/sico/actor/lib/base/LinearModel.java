@@ -262,4 +262,13 @@ public class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
 
         return clone;
     }
+
+    protected int getChecked(Map<String, Integer> rowMapping, String key) throws IllegalActionException {
+        Integer reference = rowMapping.get(key);
+        if (reference == null) {
+            throw new IllegalActionException(this, "Key '" + key + "' is not present in the row mapping");
+        }
+
+        return reference;
+    }
 }
