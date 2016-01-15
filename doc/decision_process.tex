@@ -25,9 +25,9 @@ This document briefly summarizes the calculation steps for the decision making p
 \section{Features and encoding} \label{sec:features}
 The agent observes features about a situation and in a first step encodes these features into numerical values that describe various aspects about them. These values are used for further processing of the agent's observations.
 
-The features are the product of a complex observation process and we are not concerned here about the nature of this process. We assume, however, that the features are elements of a space of possible features $\Omega$. In a simple case $\Omega$ could be a set of discrete labels. In a more complex case the elements of $\Omega$ could be sets themselves, i.e. $\Omega$ is a subset of a power set over some set $S$. For example, a feature could be described by a set of synonyms, like in a thesaurus. Extending this situation, a feature could even be described as a fuzzy set over a certain support set $S$, in this case $\Omega$ represents the set of fuzzy sets on $S$. Let us, however, for convenience assume that $\Omega$ is finite\footnote{This is not a necessary assumption, but releases us from the mathematical complications related to that. In reality $\Omega$ is always finite, even though a mathematical model may assume infinite $\Omega$, e.g. for continuous quantities.}.
+The features are the product of a complex observation process and we are not concerned here about the nature of this process. We assume, however, that the features are elements of a space of possible features $\Omega$. In a simple case $\Omega$ could be a set of discrete labels. In a more complex case the elements of $\Omega$ could be sets themselves, i.e. $\Omega$ is a subset of a power set over some set $S$. For example, a feature could be described by a set of synonyms, like in a thesaurus. Extending this situation, a feature could even be described as a fuzzy set over a certain support set $S$, in this case $\Omega$ represents the set of fuzzy sets on $S$. Let us, however, for convenience assume in the following that $\Omega$ is finite\footnote{This is not a necessary assumption, but releases us from the mathematical complications related to that. In reality $\Omega$ is always finite, even though a mathematical model may assume infinite $\Omega$, e.g. for continuous quantities.}.
 
-The result of an observation of the agent is a set of features $F \subset \Omega$. For the encoding of the features we define a set $B$ of appraisal variables. The appraisal variables we use are the indicative (+) and counter-indicative (-) variables for the domains ethics, affordances, aesthetics and epistemics:
+The result of an observation of the agent is a set of features $F \subset \Omega$. Each of the features is encoded with respect to a set $B$ of indicative (+) and counter-indicative (-) appraisal variables. The appraisal variables we consider here concern the domains ethics, affordances, aesthetics and epistemics:
 \begin{equation} \label{eq:domains}
 B = \{\rm eth_{(+}), eth_{(-)}, aff_{(+)}, aff_{(-)}, aest_{(+)}, aest_{(-)}, ep_{(+)}, ep_{(-)}\}.
 \end{equation}
@@ -38,7 +38,7 @@ During the encoding process\footnote{Again, we are not concerned here about how 
 \end{equation}
 of appraisal weights.
 
-The agent can consider certain features to be more important than others, e.g. due to his personal bias or preceding observations. We describe this by assigning weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
+The agent can consider certain features to be more important than others, e.g. due to his personal bias or preceding observations. We describe this by assigning (fuzzy) weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
 \begin{equation}\label{eq:perceived}
 \vec{p}^{\,k} = (p_i^k)_{i \in B} = (b^k \cdot d_i^k)_{i \in B}
 \end{equation}
@@ -83,17 +83,20 @@ which achieves $p^k_i = d_i^k$ if $b^k=1$, converges to 1 for large $b^k$ and ac
 \end{figure}
 
 \section{Similarity}
-To evaluate the similarity between an agent and another agent, the first agent will retrieve its own features $F_{\rm self}$ from its belief system and encode them by the same procedure that is used for assessing the features of another agent as described in Section \ref{sec:features}.
+To evaluate the similarity between an agent and another agent, the first agent will retrieve its own features $F_{\rm self}$ from its belief system and encode them by the same procedure that is used for assessing the features of the other agent as described in Section \ref{sec:features}.
 
-As a measure of similarity between two feature sets $A$, $B \subset \Omega$ we use Tversky's feature based ratio model \cite{3}, also called Tversky index:
+As a measure $s$ of similarity between the resulting two feature sets $A$, $B \subset \Omega$ we use Tversky's feature based ratio model \cite{3}, also called Tversky index:
 \begin{equation} \label{eq:Tversky}
 s(A, B, \mu, \alpha, \beta) = \frac{\mu(A \cap B)}{\mu(A \cap B) + \alpha\mu(A \setminus B) + \beta\mu(B \setminus A)},
 \end{equation}
-where $\alpha,\, \beta > 0$ and $\mu$ is a non-negative, increasing function\footnote{Let us assume here that $\Omega$ is a measurable space and $\mu$ is a measure on that space} that is a measure of the weight of the sets.
+where $\alpha,\, \beta > 0$ and $\mu$ is a non-negative, increasing function that is a measure of the weight of the sets
+\footnote{
+	In mathematical terms $\mu$ is a {\emph measure} on the set $\Omega$.
+}.
 
 The Tversky index is based on the common and distinct features of the sets $A$ and $B$. The magnitudes of the coefficients $\alpha$ and $\beta$ determine on the one hand the strength with which the common features of $A$ and $B$ enter the similarity index compared to the features on which the sets differ. The Tveresky index is, on the other hand, intentionally not symmetric in $A$ and $B$ and the ratio between $\alpha$ and $\beta$ controls the influences of the difference $A \setminus B$ compared to $B \setminus A$ on the similarity. The measure $\mu$ weights the importance of a feature from the viewpoint of similarity: Congruence or disparity of features with high weights has a larger impact on similarity than of features of low weight.
 
-During encoding, the set of nominal features is augmented by cardinal values in the interval $[0,1]$ for each appraisal variable in B. As (\ref{eq:Tversky}) is based on a set theoretic description of the features, we need to define a set theoretic representation of these real values to include them into the similarity calculation. One way to achieve this is to identify each value with the corresponding interval $x \to [0, x] \subset [0,1]$. Then we can represent the features together with their encoding as sets in the product space\footnote{
+During encoding, the set of nominal features is augmented by cardinal values in the interval $[0,1]$ for each appraisal variable in $B$. As (\ref{eq:Tversky}) is based on a set theoretic description of the features, we need to define a set theoretic representation of these real values to include them into the similarity calculation. One way to achieve this is to identify each value with the corresponding interval $x \to [0, x] \subset [0,1]$. Then we can represent the features together with their encoding as sets in the product space\footnote{
 A similar approach is suggested by \cite{3} and investigated in \cite{4}.
 } $\Omega \times B \times [0,1]$. Let us denote those weighted feature sets by
 \begin{equation}
@@ -125,12 +128,12 @@ where the agent can use different parameters $\alpha$ and $\beta$, as well as di
 \subsection{Remarks}
 \begin{itemize}
 \item The ratio model provides a normalized relative distance measure, i.e. similarity depends not on the absolute difference between the feature sets, but their relative, or perceived, difference. That means for example that for a feature that is encoded with a low weight in an appraisal variable for both the agent itself and its counterpart, similarity reflected by that feature can be still low if the encoded weights differ relative to each other (i.e. their ratio is large).
-\item To illustrate the similarity for the cardinal values from the interval $[0,1]$, let us look at the case of a one dimensional variable and let $s'$ denote the similarity between two values $x_1$ and $x_2$. Then $s'$ is given as the Tversky index of the corresponding intervals and if we assume $\alpha = \beta = 1$, this takes the form
+\item To illustrate the properties of the above definition of similarity between cardinal values $x_1$ and $x_2$ from the interval $[0,1]$, let us look at the case of a one dimensional variable and let $s'$ denote the similarity between the two values $x_1$ and $x_2$. Then $s'$ is given as the Tversky index of the corresponding intervals and if we assume $\alpha = \beta = 1$, this takes the form
 \begin{equation}
 s'(x_1, x_2) = s([0,x_1], [0,x_2]) = \frac{\mu([0, \min(x_1, x_2)])}{\mu([0,\max(x_1,x_2)])} = \frac{\min(x_1, x_2)}{\max(x_1,x_2)},
 \end{equation}
-i.e. in this special case $s'$ is the ratio of the length of the two intervals.
-\item The Tversky index is based on three axioms (see \cite{3}), which can be formulated in this setting in the following way (which is equivalent to the original set based formulation):
+i.e. in this special case $s'$ is the ratio between the two values $x_1$ and $x_2$.
+\item The Tversky index is based on three axioms (see \cite{3}), which can be formulated for the above defined similarity $s'$ of two cardinal values $x$ and $y$ in the following way (which is equivalent to the original set based formulation):
 \begin{itemize}
 \item {\em Matching function}: $$s'(x, y) = F(min(x,y), |x - y|, x > y).$$
 Here the minimum of the two values can be interpreted as their common part, and their numerical difference as their difference, whereby it matters in the case of $\alpha \neq \beta$ whether the first value is larger than the second or vice verse.
@@ -149,12 +152,12 @@ s(\hat{f}^k, \hat{f'}{}^k) = \frac{\sum_{i \in B} \min({p}^k_i, {p'}^k_i)}{\sum_
 \begin{equation}
 \mu'_\Omega(k) = \mu_\Omega(k) \cdot \left( \sum_{i \in B} \mu_B(i) \cdot |p_i^k| \right), \qquad k \in \Omega.
 \end{equation}
-This means that features with higher weights in the encoding have a higher weight in the evaluation of similarity. If all features are encoded identically with values $p_i^k = c_i \; \forall k \in \Omega ,\, i \in B$, we resemble the Tversky index on the original feature sets $F$ and $F'$.
+As a consequence features with higher weights in the encoding have a higher impact on the evaluation of similarity. If all features are encoded identically with values $p_i^k = c_i \; \forall k \in \Omega ,\, i \in B$, we resemble the Tversky index on the original feature sets $F$ and $F'$.
 \item The encoding of a feature in $B \times [0,1]$ can be visualized by a histogram over the appraisal variables in $B$, as displayed in Figure (\ref{fig:measure}). The second factor in (\ref{eq:feature_measure}) corresponds to the area of the histogram if the measure $\mu_B$ of the appraisal variables is represented by varying bar widths - more important variable get a larger width. The intersection (set difference) between two encodings A and B of the same feature corresponds to the area where two histogram plots overlap (differ).
 \begin{figure}
   \centering
   \includegraphics[width=0.9\textwidth,right]{measure.png}
-  \caption{Visualization of the feature encoding.}
+  \caption{Visualization of the feature encoding for similarity calculation}
   \label{fig:measure}
 \end{figure}
 \item For simplicity we could assume that the importance of a feature for the evaluation of similarity does not differ from the importance of a feature during encoding and is thus already incorporated via the weight values $b^k$ in (\ref{eq:perceived}). In this case the measures $\mu_\Omega$ on the feature space can simply taken to be uniform and do not need to be taken into account in the similarity evaluation.
@@ -163,15 +166,16 @@ This means that features with higher weights in the encoding have a higher weigh
 \section{Goals and Actions}
 In the decision process, the agent accesses his belief system, from which it retrieves goals, possible actions, and beliefs that actions affect certain goals. As part of this belief system, the agent has a given set $G$ of goal states it wants to achieve or avoid. Each goal $j \in G$ has an associated value $a_j \in [-1,1]$ that determines the ambition of the agent towards that goal.
 
-Each feature provides the agent with certain actions, which can be categorized as part of a set of five action tendencies
+Each feature $k \in F$ provides the agent with certain actions $A^k$. During the decision process we assume that the actions in $A^k$ can be represented by the five action tendencies
 \begin{equation} \label{eq:action_tendencies}
-A = \{\rm positive, negative, change, avoid, do\,nothing \}.
+A^k = A = \{\rm positive, negative, change, avoid, do\,nothing \} \qquad \forall k \in F,
 \end{equation}
-During the decision process, we will merely look at the action tendencies, without looking at the specific actions. The agent also assigneds the truth value $\beta^k_{i} \in [0, 1]$ to the association of a specific action tendency $i \in A$ with a feature $k \in F$. Further, the agent has beliefs
+without looking at how the specific action looks like.
+The agent also assigns a truth value $\beta^k_{i} \in [0, 1]$ to the association of a specific action $i \in A$ with a feature $k \in F$. Further, the agent has beliefs
 \begin{equation} \label{eq:beliefdef}
 {\rm ag}_{ij}^k \in [-1,1], \qquad i \in A, j \in G, k \in F,
 \end{equation}
-that the choice of the action tendency $i$ for feature $k$ facilitates or inhibits goal $j$.
+that the choice of the action $i$ for feature $k$ facilitates or inhibits goal $j$.
 
 \section{Relevance and Valence}
 Relevance and valence express the expected effect of a feature on the goals of the agent. Relevance expresses the intensity of the effect, valence the direction (positive or negative) of the effect. To evaluate indicative and counter-indicative values for relevance and valence of a feature we evaluate a set of fuzzy rules\footnote{For an overview on fuzzy control see e.g. \cite{5}} with conditions based on the available actions and affected goals as well as the encoded values of the appraisal variables for that feature.
@@ -254,7 +258,7 @@ Fuzzy rules have the form
 where $x$ and $z$ are the input and output variables of the rule and $A$ and $B$ are fuzzy sets defined on the support spaces $X$ and $Z$ of these variables.
 The rules are evaluated with the minimum operation as implication function, i.e. the grade of membership to the output set (rule consequence) is capped at the grade of membership to the condition (rule strength):
 \begin{equation} \label{eq:outmin}
-\mu_{\rm out} (x, z) = \min(\mu(x), \mu(z)).
+\mu_{\rm out} (z) = \min(\mu_A(x), \mu_B(z)).
 \end{equation}
 The results of multiple rules are combined with the OR operation as aggregation function, i.e. the highest grade of membership among the rule outputs determines the grade of membership of the final output set.
 
@@ -273,7 +277,7 @@ We use these two point sets also as the outputs of our fuzzy rules, with a prior
 0 & {\rm else}  \\
 \end{cases}
 \qquad
-S = \{relevant\}, \{irrelevant\}.
+S = \{relevant\}\,{\rm or}\,\{irrelevant\}.
 \end{equation}
 With the help of the unions
 \begin{align}
@@ -286,13 +290,13 @@ of the quantities in (\ref{eq:rule_condition_sets}) we can now formulate a set o
 
 First, let us look at rules based on the conditions that goal $j \in G$ is affected by action $i \in A$ associated with $k$
 \footnote{
-Rember that the quantities in (\ref{eq:rule_condition_sets}) were obtained from the ambition and belief values $ag^k_{ij}$, $a_j$ and $\beta_i^k$. In total we obtain here $|G| \cdot |A|$ rules for each feature k.
+Remember that the quantities in (\ref{eq:rule_condition_sets}) were obtained from the ambition and belief values $ag^k_{ij}$, $a_j$ and $\beta_i^k$. In total we obtain here $|G| \cdot |A|$ rules for each feature k.
 }:
 \begin{align}\label{eq:action_goal_relevance}
 {\rm IF} & \quad ({\it action\,i\,for\,feat.\,k\,affects\,goal\,j}  \,{\rm AND}\, {\it j\,is\,important}  \,{\rm AND}\, {\it agree}) \nonumber \\
 {\rm THEN} & \quad {\it k\,is\,relevant}.
 \end{align}
-We can combine the rules for each goal by combining the rule conditions for the different action tendencies with the fuzzy OR operator, such that we can write a single rule for each goal $j \in G$ affected by feature $k \in F$:
+We can combine the rules for each goal by combining the rule conditions for the different actions with the fuzzy OR operator, such that we can write a single rule for each goal $j \in G$ affected by feature $k \in F$:
 \begin{align}\label{eq:goal_relevance}
 {\rm IF} & \quad ({\rm ANY}\,{\it action\,i \in A\,for\,feat.\,k \, affects\,j})  \,{\rm AND}\, {\it j\,is\,important}  \,{\rm AND}\, {\it agree} \nonumber \\
 {\rm THEN} & \quad {\it k\,is\,relevant},
@@ -316,17 +320,17 @@ In addition to the rules based on the goals of the agent we also take the apprai
 \end{align}
 to the rule set for feature $k \in F$.
 
-After evaluating all the rules for feature $k \in F$, the consequences of the rules are combined into an output weight function $\mu^k$ for the relevance of feature k by applying the fuzzy OR operation, i.e. taking the highest grade of membership among all rule consequences $\mu^k_r$:
+After evaluating all the rules for feature $k \in F$, the consequences of the rules are combined into an output weight function $\mu^k$ for the relevance of feature $k$ by applying the fuzzy OR operation, i.e. taking the highest grade of membership among all rule consequences $\mu^k_r$:
 \begin{equation}
 \mu^k(x) = \max_{\substack{all\,rules\\r}}(\mu^k_r(x)) \qquad x \in \{ {\it relevant}, {\it irrelevant} \}.
 \end{equation}
 
 \subsection{Valence}
-The calculation of the valence of a feature is based on Table 1 in \cite{2}, which is also interpreted as a fuzzy rule set for a feature $k \in F$. The rules have conditions based on the action tendency $i \in A$ and the goals $j \in G$ associated with $i$ and result in positive or negative valence. The input quantities are the fuzzy sets obtained in (\ref{eq:rule_condition_sets}) and a fuzzy set on the values
+The calculation of the valence of a feature is based on Table 1 in \cite{2}, which is also interpreted as a fuzzy rule set for a feature $k \in F$. The rules have conditions based on the action $i \in A$ and the goals $j \in G$ associated with $i$ and result in positive or negative valence. The input quantities are the fuzzy sets obtained in (\ref{eq:rule_condition_sets}) and a fuzzy set on the values
 \begin{equation}
 {\rm Affordance}: {\it aid},\, {\it obstacle}
 \end{equation}
-obtained from the encoding of the affordance domain.
+obtained from the encoding in the affordance domain.
 The outputs of the rules are again fuzzy (point) sets
 \begin{equation}
 {\rm Valence}: \quad {\it valence_{(+)}},\, {\it valence_{(-)}}.
@@ -339,14 +343,14 @@ with a priory weight functions
 0 & {\rm else}  \\
 \end{cases}
 \qquad
-S = \{\it valence_{(+)}\},\, \{\it valence_{(-)}\}.
+S = \{\it valence_{(+)}\}\,{\rm or}\, \{\it valence_{(-)}\}.
 \end{equation}
-In terms of these quantities, the rules in Table 1 in \cite{2} for feature $k \in F$, the action tendency $i \in A$ and an affected goal $j \in G$ take the form
+In terms of these quantities, the rules in Table 1 in \cite{2} for feature $k \in F$, the action $i \in A$ and an affected goal $j \in G$ take the form
 \begin{align} \label{eq:rule}
-&{\rm IF} ({\it feature\,k\,is\,aid} \,{\rm AND}\, {\it action\,i\,for\,k\,facilitates\,goal\,j} \,{\rm AND}\, {\it j\,is\,desired} \,{\rm AND}\, {\it agree}) \nonumber \\
+&{\rm IF} ({\it feat.\,k\,is\,aid} \,{\rm AND}\, {\it action\,i\,for\,k\,facilitates\,goal\,j} \,{\rm AND}\, {\it j\,is\,desired} \,{\rm AND}\, {\it agree}) \nonumber \\
 &{\rm THEN} \quad {\it k\,has\,valence_{(+)}},
 \end{align}
-where this example corresponds to the first rule of Table 1.
+where this example corresponds to the first rule of Table 1 in \cite{2}.
 
 The output sets of the rules in Table 1 in \cite{2} can be determined by the signs of the belief, ambition and agreement values:
 \begin{equation} \label{eq:ruleout}
@@ -368,14 +372,14 @@ Finally, the consequences of the rules are again combined to an output weight fu
 \subsection{Remarks}
 \begin{itemize}
 \item The fuzzy operators AND/OR and the implication and aggregation functions of the rules can be implemented in many ways (see e.g. \cite{5}). The reason for the choices made here is only simplicity.
-\item We get the agreement values $\beta_{ij}^k$ from the aggregate truth value of the association path between the feature and the goal in the epistemics engine. This yields only a level of agreement and never results in disagreement (we do not get negative values here).
+\item We get the agreement values $\beta_{ij}^k$ from the aggregate truth value of the association path between the feature and the goal in the epistemics engine. This values are always from the interval $[0,1]$ and thus using (\ref{eq:weights_as_fuzzy_weights}) we yield only a level of agreement and never disagreement.
 \end{itemize}
 
 \section{Use Intentions}
-The intentions of the agent to make use of a certain feature are on the one hand a consequence of the utility of a feature for the agent. This is determined by the action related to that feature that is expected to achieve in total the most valuable goals of the agent. On the other hand it is influenced by the perceived values of the agent in the aesthetics domain as well as by the similarity of the agent to another agent that it judges.
+The intentions of the agent to make use of a certain feature are on the one hand a consequence of the utility of a feature for the agent. This is determined by the action related to that feature that is expected to achieve in total the most valuable goals of the agent. On the other hand, it is influenced by the perceived values of the agent in the aesthetics domain as well as by the similarity of the agent to another agent that it judges.
 
 \subsection{Utilities}
-To determine the expected utility of each action the agent can take in order to achieve desired goal states or to avoid undesired ones, we first look at the goals affected by these actions. For each goal we defined the expected utility by the belief that the goal will be reached as a consequence of that action and the agent's ambition towards that goal:
+To determine the expected utility of each action the agent can take in order to achieve desired goal states or to avoid undesired ones, we first look at the goals affected by these actions. For each goal we defined the expected utility by the product of the belief that the goal will be reached as a consequence of that action and the agent's ambition towards that goal:
 \begin{equation}
 u_{ij}^k = {\rm ag}_{ij}^k \cdot a_j, \qquad i \in A^k, j \in G, k \in F, \qquad u_{ij}^k \in [-1,1].
 \end{equation}
@@ -438,9 +442,6 @@ s^k = \beta_{s, idt} \cdot idt^k +  \beta_{s, ui} \cdot ui^k \qquad k \in F
 \end{equation}
 The final action chosen is the action $i^{k}_{\rm max}$ that maximizes the utility for the feature $k_{\rm max}$ with the maximum satisfaction value.
 
-\subsection{Questions \& remarks}
-We have an indicative and counter-indicative value for use intentions. The formula for satisfaction uses a single value for the use intentions though. Therefore use intentions are reduced to a single value by taking the mean of the indicative and counter-indicative value. It could also be e.g. calculated similar to the involvement distance tradeoff.
-
 \section{Values from the agent's belief system}
 For the calculations we need to retrieve the following values from the agents belief system (epistemics of the virtual):
 \begin{itemize}
@@ -498,7 +499,7 @@ where we use the long and short form synonymously as convenient. Agent A encodes
         & ${\rm eth}_{(+)}$ & ${\rm eth}_{(-)}$ & ${\rm aff}_{(+)}$ & ${\rm aff}_{(-)}$ & ${\rm aest}_{(+)}$ & ${\rm aest}_{(-)}$ & ${\rm ep}_{(+)}$ & ${\rm ep}_{(-)}$ \\
 \hline
 lost 10\$   & 0.0 & 0.25 & 0.75 & 0.25 & 0.0 & 0.0 & 1.0 & 0.0 \\
-blonde hair    & 0.0 & 0.00 & 0.25 & 0.25 & 1.0 & 0.0 & 1.0 & 0.0
+blond hair    & 0.0 & 0.00 & 0.25 & 0.25 & 1.0 & 0.0 & 1.0 & 0.0
 \end{tabular}
 \caption{Feature encoding}
 \end{table}
@@ -510,9 +511,9 @@ To evaluate the similarity between the agents, let us assume that the agent has 
 \vec{p}^{\,f_1'}_{\rm self} &= (0.0, 0.0, 0.25, 0.25, 0.75, 0.25, 1.0, 0.0)
 \end{align}
 Agent A didn't loose money, so loosing money is missing as a feature and we compare only the hair color.
-We will assume features correspond to sets attributes from a dictionary $D = \{ {\it blonde,\, hair, \, lost,\, 10}\$\}$. Then we interpret $f_1$ and $f_2$ as set $\{ {\it blonde,\, hair}\}$ and $\{ {\it brown,\, hair}\}$. We will evaluate similarity and dissimilarity with the same parameters $\alpha = \beta = 1$. The features augmented with their encoding will take the form
+We will assume features correspond to sets attributes from a dictionary $D = \{ {\it blond,\, hair, \, lost,\, 10}\$\}$. Then we interpret $f_1$ and $f_2$ as set $\{ {\it blond,\, hair}\}$ and $\{ {\it brown,\, hair}\}$. We will evaluate similarity and dissimilarity with the same parameters $\alpha = \beta = 1$. The features augmented with their encoding will take the form
 \begin{multline}
-\hat{f'_1} = \{ {\it blonde,\, hair}\} \times\\
+\hat{f'_1} = \{ {\it blond,\, hair}\} \times\\
 \{({\rm eth}_{(+)}, [0.0, 0.0]), ({\rm eth}_{(+)}, [0.0, 0.0]), ({\rm aff}_{(+)}, [0.0, 0.25]), \hdots \}
 \end{multline}
 and similar $\hat{f_1}$. For the weight of each property describing a feature we set $\mu(x) = 1$, $x \in D$ and we also use equal weights for the appraisal variables, i.e. $\mu_B(i) = 1$, $i \in B$. Then we get
@@ -549,17 +550,17 @@ a_{\rm social} = 0.5  \qquad \text{and} \qquad a_{\rm prosp} = 0.75.
 The agent considers the following actions:
 \begin{align}
 A^{\rm money} &= \{\rm keep, return, ignore \} \\
-A^{\rm hair} &= \{\rm approach, avoid \}
+A^{\rm blond} &= \{\rm approach, avoid \}
 \end{align}
 We can categorize these actions into the action tendencies in (\ref{eq:action_tendencies}) as in the table below and assign beliefs ${\rm ag}^k_{ij}$ that an action tendency facilitates a goal:
 \begin{table}[H]
 \centering
 \begin{tabular}{c||c|c||c|c}
                        & action      & tendency   & social       & prosperity              \\ \hline \hline
-\multirow{3}{*}{money} & keep        & negative     &  -1          &     1         \\ \cline{2-5}
+\multirow{3}{*}{lost 10\$} & keep        & negative     &  -1          &     1         \\ \cline{2-5}
                        & return      & positive   &$\nicefrac{3}{4}$ &$\nicefrac{-1}{2}$   \\ \cline{2-5}
                        & ignore      & do nothing &   0          &     0                   \\ \hline \hline
-\multirow{2}{*}{hair}  & approach    & positive     &$\nicefrac{1}{2}$ &$\nicefrac{-1}{4}$   \\ \cline{2-5}
+\multirow{2}{*}{blond hair}  & approach    & positive     &$\nicefrac{1}{2}$ &$\nicefrac{-1}{4}$   \\ \cline{2-5}
                        & avoid       & avoid      &   0          &     0                   \\
 \end{tabular}
 \caption{Action tendencies and beliefs ${\rm ag}_{ij}^k$}
@@ -576,20 +577,20 @@ To calculate whether an action affects a goal we need to determine whether an ac
 \begin{tabular}{c||c||c|c|c||c|c|c}
                        & action     &  \multicolumn{3}{|c||}{social} & \multicolumn{3}{c}{prosperity} \\
                        & tendency   & facil & inhib & affects & facil & inhib & affects \\ \hline \hline
-\multirow{3}{*}{money} &  negative  &  0    &   1   &   1     &   1   &  0    &   1     \\
+\multirow{3}{*}{lost 10\$} &  negative  &  0    &   1   &   1     &   1   &  0    &   1     \\
                        & positive   &$\nicefrac{3}{4}$ & 0 & $\nicefrac{3}{4}$ & 0 &  $\nicefrac{1}{2}$ & $\nicefrac{1}{2}$   \\
                        & do nothing &  0    &   0   &   0     &   0   &  0    &   0   \\ \hline \hline
-\multirow{2}{*}{hair}  & positive   &$\nicefrac{1}{2}$ & 0 & $\nicefrac{1}{2}$ & 0 & $\nicefrac{1}{4}$ & $\nicefrac{1}{4}$  \\
+\multirow{2}{*}{blond hair}  & positive   &$\nicefrac{1}{2}$ & 0 & $\nicefrac{1}{2}$ & 0 & $\nicefrac{1}{4}$ & $\nicefrac{1}{4}$  \\
                        & avoid      &  0    &   0   &   0     &   0   &  0    &   0   \\
 \end{tabular}
 \caption{Grades of membership by feature, action and goal}
 \end{table}
 To evaluate the conditions of rule (\ref{eq:goal_relevance}) for the individual features and goals, we need to look at the following statements:
 \begin{enumerate}
-\item any action for {\em money} affects {\em social} and {\em social} is {\em important} and {\em agree}
-\item any action for {\em money} affects {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
-\item any action for {\em hair} affects {\em social} and {\em social} is {\em important} and {\em agree}
-\item any action for {\em hair} affects {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
+\item any action for {\em lost 10\$} affects {\em social} and {\em social} is {\em important} and {\em agree}
+\item any action for {\em lost 10\$} affects {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
+\item any action for {\em blond hair} affects {\em social} and {\em social} is {\em important} and {\em agree}
+\item any action for {\em blond hair} affects {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
 \end{enumerate}
 \noindent Let us for simplicity assume that the agent agrees with all of these statements, i.e. all $\beta_i^k = 1$. Then the rule strengths for the above rules, which are equal to the grade of membership to relevance in the rule output in these cases, are given by
 \begin{align}
@@ -598,31 +599,31 @@ r_3 &= \min(0.5, 0.5, 1.0) = 0.5, & \qquad r_4 &= \min(0.25, 0.75, 1.0) = 0.25.
 \end{align}
 and taking the maximum over the features we get as final result for the relevance of the features
 \begin{equation}
-relevant^{\rm money} = 0.75  \qquad \text{and} \qquad relevant^{\rm hair} = 0.5.
+relevant^{\rm money} = 0.75  \qquad \text{and} \qquad relevant^{\rm blond} = 0.5.
 \end{equation}
 Irrelevance of the features is in turn determined by rules with conditions that contain a negation\footnote{For the negation of a fuzzy set the grade of membership is given by $\mu(\bar{A}) = 1 - \mu (A)$} of 'affects' or 'important', and the rules with the maximum rule consequence are in this case
 \begin{enumerate}
-\item for {\em money} do nothing does not affect {\em social} and {\em social} is {\em important} and {\em agree}
-\item for {\em hair} avoid does not affect {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
+\item for {\em lost 10\$} do nothing does not affect {\em social} and {\em social} is {\em important} and {\em agree}
+\item for {\em blond hair} avoid does not affect {\em prosperity} and {\em prosperity} is {\em important} and {\em agree}
 \end{enumerate}
 which in turn result in the irrelevance values
 \begin{align}
-irrelevant^{\rm money} &= \min(1.0, 0.5, 1.0) = 0.5, \\ irrelevant^{\rm hair}  &= \min(1.0, 0.75, 1.0) = 0.75
+irrelevant^{\rm money} &= \min(1.0, 0.5, 1.0) = 0.5, \\ irrelevant^{\rm blond}  &= \min(1.0, 0.75, 1.0) = 0.75
 \end{align}
 
 \subsection{Valence}
-To calculate valence let us look at the actions {\em keep} for the feature {\em money} and {\em approach} for feature {\em hair} only, as those have the highest moderation values and the corresponding rules will thus dominate the rules containing the other actions in the final outcome. If we assume again for simplicity that the agent fully agrees to all statements we get the following eight statements to evaluate:
+To calculate valence let us look at the actions {\em keep} for the feature {\em lost 10\$} and {\em approach} for feature {\em blond hair} only, as those have the highest moderation values and the corresponding rules will thus dominate the rules containing the other actions in the final outcome. If we assume again for simplicity that the agent fully agrees to all statements we get the following eight statements to evaluate:
 \begin{enumerate}
 \item agree that {\em lost 10\$} is an aid and {\em keep} facilitates desired goal {\em prosperity}
 \item agree that {\em lost 10\$} is an obstacle and {\em keep} facilitates desired goal {\em prosperity}
 \item agree that {\em lost 10\$} is an aid and {\em keep} inhibits desired goal {\em social}
 \item agree that {\em lost 10\$} is an obstacle and {\em keep} inhibits desired goal {\em social}
-\item agree that {\em blond} is an aid and {\em approach} inhibits desired goal {\em prosperity}
-\item agree that {\em blond} is an obstacle and {\em approach} inhibits desired goal {\em prosperity}
-\item agree that {\em blond} is an aid and {\em approach} facilitates desired goal {\em social}
-\item agree that {\em blond} is an obstacle and facilitates desired goal {\em social}
+\item agree that {\em blond hair} is an aid and {\em approach} inhibits desired goal {\em prosperity}
+\item agree that {\em blond hair} is an obst. and {\em approach} inh. desired goal {\em prosperity}
+\item agree that {\em blond hair} is an aid and {\em approach} facilitates desired goal {\em social}
+\item agree that {\em blond hair} is an obstacle and facilitates desired goal {\em social}
 \end{enumerate}
-where rule 1 - 4 belong to feature {\em money} and rule 5 - 8 belong to feature {\em hair}. The rule strengths for these rules and their output sets are given by (\ref{eq:ruleout})
+where rule 1 - 4 belong to feature {\em lost 10\$} and rule 5 - 8 belong to feature {\em blond hair}. The rule strengths for these rules and their output sets are given by (\ref{eq:ruleout})
 \begin{align}
 r_1 &= \min(1.0, 0.75, 1.0, 0.75) = 0.75, & {\rm out}_1 = valence_{(+)} \\
 r_2 &= \min(1.0, 0.25, 1.0, 0.75) = 0.25, & {\rm out}_2 = valence_{(-)} \\
@@ -636,19 +637,19 @@ r_8 &= \min(1.0, 0.25, 0.5, 0.5) = 0.25, & {\rm out}_8 = valence_{(-)}
 Taking the maximum for each feature and for each of the indicative and counter-indicative valence values gives the end result
 \begin{align}
 valence_{(+)}^{\rm money} &= 0.75, &valence_{(-)}^{\rm money} &= 0.5, \\
-valence_{(+)}^{\rm hair} &= 0.25, &valence_{(-)}^{\rm hair} &= 0.25.
+valence_{(+)}^{\rm blond} &= 0.25, &valence_{(-)}^{\rm blond} &= 0.25.
 \end{align}
 
 \subsection{Use Intentions}
 The expected general utilities $\bar{u}^k$ of the actions related to each feature as the average over the expected utilities for the affected goals evaluate to:
 \begin{table}[H]
 \centering
-\begin{tabular}{l||c||c|c||c}
+\begin{tabular}{c||c||c|c||c}
                       & action    & social           & prosperity        & general              \\ \hline \hline
-\multirow{3}{*}{money}& negative  &$\nicefrac{-1}{2}$&$\nicefrac{3}{4}$  &$\nicefrac{1}{8}$   \\ \cline{2-5}
+\multirow{3}{*}{lost 10\$}& negative  &$\nicefrac{-1}{2}$&$\nicefrac{3}{4}$  &$\nicefrac{1}{8}$   \\ \cline{2-5}
                       & positive  &$\nicefrac{3}{8}$ &$\nicefrac{-3}{8}$ & 0                  \\ \cline{2-5}
                       & avoid     &   0              &     0             & 0                  \\ \hline \hline
-\multirow{2}{*}{hair} & positive  &$\nicefrac{1}{4}$ &$\nicefrac{-3}{16}$& $\nicefrac{1}{32}$\\ \cline{2-5}
+\multirow{2}{*}{blond hair} & positive  &$\nicefrac{1}{4}$ &$\nicefrac{-3}{16}$& $\nicefrac{1}{32}$\\ \cline{2-5}
                       & avoid     &   0              &     0             & 0                  \\
 \end{tabular}
 \caption{Utilities of actions by features and goals}
@@ -656,9 +657,9 @@ The expected general utilities $\bar{u}^k$ of the actions related to each featur
 \noindent For simplicity the average for the general utilities is taken here with equal weights for all entries in the row. Taking the maximum and minimum over the general utilities for each feature and if we assume the agent is very rational and neither influenced by similarity nor by aesthetics, then we obtain the following use intentions:
 \begin{align}
 &{\rm ui}^{\rm money}_{(+)} = \bar{u}^{\rm money}_{(+)} = \nicefrac{1}{8}, &\qquad &{\rm ui}^{\rm money}_{(-)} = \bar{u}^{\rm money}_{(-)} = 0, \\
-&{\rm ui}^{\rm hair}_{(-)} = \bar{u}^{\rm hair}_{(-)} = \nicefrac{1}{32}, &\qquad  &{\rm ui}^{\rm hair}_{(-)} = \bar{u}^{\rm hair}_{(-)} = 0.
+&{\rm ui}^{\rm blond}_{(-)} = \bar{u}^{\rm blond}_{(-)} = \nicefrac{1}{32}, &\qquad  &{\rm ui}^{\rm blond}_{(-)} = \bar{u}^{\rm blond}_{(-)} = 0.
 \end{align}
-The actions that provide the maximum utility are {\em keep} for the feature {\em money} and {\em approach} for feature {\em hair}.
+The actions that provide the maximum utility are {\em keep} for the feature {\em lost 10\$} and {\em approach} for feature {\em blond hair}.
 
 \subsection{Involvement-Distance}
 To calculate involvement and distance, we define ${\rm\bf B}_{i\!d}$ such that indicative values feed into involvement and counter-indicative values into distance. To simplify the example lets set additionally all non-linear terms to 0. Leaving out some of the rows, ${\rm\bf B}_{i\!d}$ looks like this:
@@ -688,20 +689,20 @@ This gives
 \end{align}
 and similar by
 \begin{align}
-\vec{id}^{\rm hair} &= (1.0, 0.0, 1.0, 0.0, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{3}{4}, \nicefrac{1}{4}, \nicefrac{1}{4}, \hdots) \cdot {\rm\bf B}_{i\!d} \\
+\vec{id}^{\rm blond} &= (1.0, 0.0, 1.0, 0.0, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{1}{4}, \nicefrac{3}{4}, \nicefrac{1}{4}, \nicefrac{1}{4}, \hdots) \cdot {\rm\bf B}_{i\!d} \\
 &= (\nicefrac{11}{20}, \nicefrac{1}{4})
 \end{align}
 Choosing $\beta_{idt} = 0.5$, the involvement distance trade-offs for the two features are
 \begin{equation}
-idt^{\rm money} \approx 0.55 \qquad \text{and} \qquad idt^{\rm hair} \approx 0.475
+idt^{\rm money} \approx 0.55 \qquad \text{and} \qquad idt^{\rm blond} \approx 0.475
 \end{equation}
 
 \subsection{Satisfaction}
 To calculate the satisfaction value we need to calculate the average use intentions for the features, which are close to zero for both features. Choosing again equal weights everywhere, the satisfaction values for the features are approximately
 \begin{equation}
-s^{\rm money} \approx 0.275 \qquad \text{and} \qquad s^{\rm hair} \approx 0.24
+s^{\rm money} \approx 0.275 \qquad \text{and} \qquad s^{\rm blond} \approx 0.24
 \end{equation}
-and therefore, agent A chooses the action with the highest utility value for feature {\em money}, which is keeping it.
+and therefore, agent A chooses the action with the highest utility value for feature {\em lost 10\$}, which is keeping it.
 
 \begin{thebibliography}{1}
 
