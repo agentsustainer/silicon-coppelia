@@ -32,13 +32,13 @@ The result of an observation of the agent is a set of features $F \subset \Omega
 B = \{\rm eth_{(+}), eth_{(-)}, aff_{(+)}, aff_{(-)}, aest_{(+)}, aest_{(-)}, ep_{(+)}, ep_{(-)}\}.
 \end{equation}
 
-During the encoding process\footnote{Again, we are not concerned here about how the encoding takes place in detail} each feature $k \in F$ is encoded with a weight value between 0 and 1 for each appraisal variable, which leads to a vector
+During the encoding process\footnote{Again, we are not concerned here about how the encoding takes place in detail} each feature $k \in F$ is encoded with a weight value between 0 and 1 for each appraisal variable\footnote{These weight values can be considered as fuzzy weights that a feature belongs to an appraisal variable in $B$. E.g the agent can encode a feature to be to some degree good($\rm eth_{(+)})$) and bad($\rm eth_{(+)})$ at the same time.}, which leads to a vector
 \begin{equation}
 \vec{d}^k = (d_i^k)_{i \in B}, \qquad {\rm where} \qquad d_i^k \in [0,1]
 \end{equation}
 of appraisal weights.
 
-The agent can consider certain features to be more important than others, e.g. due to his personal bias or preceding observations. We describe this by assigning (fuzzy) weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
+The agent can consider certain features to be more important than others, e.g. due to his personal bias or preceding observations. We describe this by assigning weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
 \begin{equation}\label{eq:perceived}
 \vec{p}^{\,k} = (p_i^k)_{i \in B} = (b^k \cdot d_i^k)_{i \in B}
 \end{equation}
