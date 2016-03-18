@@ -38,7 +38,7 @@ During the encoding process\footnote{Again, we are not concerned here about how 
 \end{equation}
 of appraisal weights.
 
-The agent can consider certain features to be more important than others, e.g. due to his personal bias or preceding observations. We describe this by assigning weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
+The agent can consider certain features to be more salient than others, e.g. due to his personal bias or preceding observations. We describe this by assigning weight values $b^k$ to every feature $k \in F$, where $b^k \in [0,1]$. Feature weights together with the appraisal weights lead to the perceived values
 \begin{equation}\label{eq:perceived}
 \vec{p}^{\,k} = (p_i^k)_{i \in B} = (b^k \cdot d_i^k)_{i \in B}
 \end{equation}
@@ -94,7 +94,7 @@ where $\alpha,\, \beta > 0$ and $\mu$ is a non-negative, increasing function tha
 	In mathematical terms $\mu$ is a {\emph measure} on the set $\Omega$.
 }.
 
-The Tversky index is based on the common and distinct features of the sets $A$ and $B$. The magnitudes of the coefficients $\alpha$ and $\beta$ determine on the one hand the strength with which the common features of $A$ and $B$ enter the similarity index compared to the features on which the sets differ. The Tveresky index is, on the other hand, intentionally not symmetric in $A$ and $B$ and the ratio between $\alpha$ and $\beta$ controls the influences of the difference $A \setminus B$ compared to $B \setminus A$ on the similarity. The measure $\mu$ weights the importance of a feature from the viewpoint of similarity: Congruence or disparity of features with high weights has a larger impact on similarity than of features of low weight.
+The Tversky index is based on the common and distinct features of the sets $A$ and $B$. The magnitudes of the coefficients $\alpha$ and $\beta$ determine on the one hand the strength with which the common features of $A$ and $B$ enter the similarity index compared to the features on which the sets differ. The Tversky index is, on the other hand, intentionally not symmetric in $A$ and $B$ and the ratio between $\alpha$ and $\beta$ controls the influences of the difference $A \setminus B$ compared to $B \setminus A$ on the similarity. The measure $\mu$ weights the importance of a feature from the viewpoint of similarity: Congruence or disparity of features with high weights has a larger impact on similarity than of features of low weight.
 
 During encoding, the set of nominal features is augmented by cardinal values in the interval $[0,1]$ for each appraisal variable in $B$. As (\ref{eq:Tversky}) is based on a set theoretic description of the features, we need to define a set theoretic representation of these real values to include them into the similarity calculation. One way to achieve this is to identify each value with the corresponding interval $x \to [0, x] \subset [0,1]$. Then we can represent the features together with their encoding as sets in the product space\footnote{
 A similar approach is suggested by \cite{3} and investigated in \cite{4}.
@@ -263,7 +263,7 @@ The rules are evaluated with the minimum operation as implication function, i.e.
 The results of multiple rules are combined with the OR operation as aggregation function, i.e. the highest grade of membership among the rule outputs determines the grade of membership of the final output set.
 
 \subsection{Relevance}
-To determine the relevance of a feature we look at whether the agent expects an action associated with the feature to affect an important goal, i.e. whether there is an action that facilitates or inhibits a desired or undesired goal.
+To determine the relevance of a feature we look at whether the agent expects an action associated with the feature to affect an important goal, i.e. whether there is an action that facilitates or inhibits a desired or undesired goal (compare (\ref{eq:affects_important})). In other words, relevance describes how strong the goals of the agent are affected, but not whether they are affected in a desired or undesired way.
 
 We express the relevance of a feature as well by an indicative and a counter-indicative value, which correspond to the grades of membership to the fuzzy (point) sets
 \begin{equation}
@@ -280,7 +280,7 @@ We use these two point sets also as the outputs of our fuzzy rules, with a prior
 S = \{relevant\}\,{\rm or}\,\{irrelevant\}.
 \end{equation}
 With the help of the unions
-\begin{align}
+\begin{align} \label{eq:affects_important}
 \begin{split}
 {\it affects} &= {\it facilitates} \,{\rm OR}\, {\it inhibits} \\
 {\it important} &= {\it desired} \,{\rm OR}\, {\it undesired} \\
@@ -372,7 +372,6 @@ Finally, the consequences of the rules are again combined to an output weight fu
 \subsection{Remarks}
 \begin{itemize}
 \item The fuzzy operators AND/OR and the implication and aggregation functions of the rules can be implemented in many ways (see e.g. \cite{5}). The reason for the choices made here is only simplicity.
-\item We get the agreement values $\beta_{ij}^k$ from the aggregate truth value of the association path between the feature and the goal in the epistemics engine. This values are always from the interval $[0,1]$ and thus using (\ref{eq:weights_as_fuzzy_weights}) we yield only a level of agreement and never disagreement.
 \end{itemize}
 
 \section{Use Intentions}
@@ -384,7 +383,7 @@ To determine the expected utility of each action the agent can take in order to 
 u_{ij}^k = {\rm ag}_{ij}^k \cdot a_j, \qquad i \in A^k, j \in G, k \in F, \qquad u_{ij}^k \in [-1,1].
 \end{equation}
 
-The general expected utility of an action can then be obtained by combining the utility values of all goals affected by that action. Combination is done by taking the average with respect to a (generated\footnote{\label{foot:algoA}\cite{1} uses the algorithm described section 6.2 in in \cite{1} to calculate this average.}) weight distribution $\beta_{g\!u}$ over the expected utilities:
+The general expected utility of an action can then be obtained by combining the utility values of all goals affected by that action. Combination is done by taking the average with respect to a (generated\footnote{\label{foot:algoA}\cite{1} uses the algorithm described in section 6.2 in \cite{1} to calculate this average.}) weight distribution $\beta_{g\!u}$ over the expected utilities:
 \begin{equation} \label{eq:geu}
 \bar{u}_i^k = {}_{\beta_{g\!u}}\!\!\langle u_{ij}^k \rangle_{j \in G} \qquad i \in A^k, k \in F.
 \end{equation}
@@ -492,7 +491,7 @@ The features of agent B are in this example
 \begin{equation}
 F = \{\rm lost\, 10\$, blond\, hair\} \equiv \{f_1, f_2\},
 \end{equation}
-where we use the long and short form synonymously as convenient. Agent A encodes this features in the appraisal domains mentioned in (\ref{eq:domains}). How encoding is done technically remains open, but let us assume the agent would consider the lost money ethically a bit questionable, however, mostly useful, aesthetically neutral and epistemic-wise realistic. The hair color does not lead to an ethical statement, it considers it a bit of an aid and obstacle at the same time, beautiful and realistic. Then the encoding $d_i^k$ of the features could look as follows:
+where we use the long and short form synonymously as convenient. Agent A encodes these features in the appraisal domains mentioned in (\ref{eq:domains}). How encoding is done technically remains open, but let us assume the agent would consider the lost money ethically a bit questionable, however, mostly useful, aesthetically neutral and epistemic-wise realistic. The hair color does not lead to an ethical statement, it considers it a bit of an aid and obstacle at the same time, beautiful and realistic. Then the encoding $d_i^k$ of the features could look as follows:
 \begin{table}[H]
 \centering
 \begin{tabular}{c|cccccccc}
