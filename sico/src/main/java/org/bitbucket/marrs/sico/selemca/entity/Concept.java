@@ -8,7 +8,9 @@ import java.io.Serializable;
  * The equals and hashCode are overwritten to work on only the identifier(s).
  */
 public final class Concept implements Serializable {
-    private String name;
+	private static final long serialVersionUID = 1L;
+
+	private String name;
     private double truthValue;
 
     public Concept() {

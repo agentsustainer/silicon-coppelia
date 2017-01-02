@@ -82,8 +82,9 @@ public final class JsonFileLookup<T, A> {
     }
 
     public static class JsonFileException extends RuntimeException {
+		private static final long serialVersionUID = 1L;
 
-        public JsonFileException(String message, Throwable cause) {
+		public JsonFileException(String message, Throwable cause) {
             super(message, cause);
         }
     }

@@ -26,6 +26,9 @@ import org.bitbucket.marrs.sico.algo.compare.UtilityFunction.UtilityResult;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
+import com.google.common.reflect.TypeToken;
+import com.google.gson.Gson;
+
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.ArrayToken;
@@ -39,15 +42,13 @@ import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
-import com.google.common.reflect.TypeToken;
-import com.google.gson.Gson;
-
 public class Utility extends TypedAtomicActor {
 
     private static final UtilityFunction UTILITY_FUNCTION = new UtilityFunction();
 
     private static final Gson GSON = new Gson();
-    private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
+    @SuppressWarnings("serial")
+	private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
 
     private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
     private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";

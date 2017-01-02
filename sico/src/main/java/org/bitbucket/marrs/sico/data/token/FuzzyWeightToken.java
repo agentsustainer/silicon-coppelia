@@ -11,8 +11,6 @@ import ptolemy.data.type.Type;
 import ptolemy.kernel.util.IllegalActionException;
 
 public class FuzzyWeightToken extends RecordToken {
-
-    @SuppressWarnings("hiding")
     public static final FuzzyWeightToken NIL;
     static {
         try {

@@ -7,7 +7,9 @@ import java.io.Serializable;
  * There can be any number of metadata items for a concept.
  */
 public class ConceptMeta implements Serializable {
-    private Concept concept;
+	private static final long serialVersionUID = 1L;
+
+	private Concept concept;
     private String relation;
     private String value;
 

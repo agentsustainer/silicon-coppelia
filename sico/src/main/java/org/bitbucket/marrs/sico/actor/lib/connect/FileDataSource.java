@@ -15,9 +15,9 @@ import org.bitbucket.marrs.sico.selemca.entity.Association;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationMeta;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import ptolemy.kernel.util.IllegalActionException;
-
 import com.google.common.reflect.TypeToken;
+
+import ptolemy.kernel.util.IllegalActionException;
 
 /**
  * FileAppraisalDataConnector provides data external data from files to the model.
@@ -38,8 +38,11 @@ import com.google.common.reflect.TypeToken;
  */
 final class FileDataSource implements DataSource {
 
-    private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
+	@SuppressWarnings("serial")
+	private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();
+	@SuppressWarnings("serial")
     private static final Type ASSOCIATION_MAP_TYPE = new TypeToken<Map<String, List<Association>>>() {/**/}.getType();
+    @SuppressWarnings("serial")
     private static final Type ASSOCIATION_META_MAP_TYPE = new TypeToken<Map<String, List<AssociationMeta>>>() {/**/}.getType();
 
     private static final String ASSOCIATRION_KEY_FORMAT = "[%s,%s]";

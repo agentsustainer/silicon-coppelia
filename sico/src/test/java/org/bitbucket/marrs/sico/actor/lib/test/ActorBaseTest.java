@@ -46,14 +46,16 @@ public abstract class ActorBaseTest {
         director = new SDFDirector(container, TEST_DIRECTOR);
     }
 
-    protected void feedConstantInput(TypedActor actor, String portName, String expression) throws IllegalActionException, NameDuplicationException {
+    @SuppressWarnings("unchecked")
+	protected void feedConstantInput(TypedActor actor, String portName, String expression) throws IllegalActionException, NameDuplicationException {
         IOPort port = findPort(portName, actor.inputPortList());
 
         feedConstantInput(actor, port, expression);
     }
 
+    @SuppressWarnings("unchecked")
     protected void feedConstantInput(TypedActor actor, String portName, Token token) throws IllegalActionException, NameDuplicationException {
-        IOPort port = findPort(portName, actor.inputPortList());
+		IOPort port = findPort(portName, actor.inputPortList());
 
         feedConstantInput(actor, port, token);
     }
@@ -82,8 +84,9 @@ public abstract class ActorBaseTest {
         port.link(connection);
     }
 
+    @SuppressWarnings("unchecked")
     protected <T extends Token> PortListener<T> terminateOutput(TypedActor actor, String portName) throws IllegalActionException, NameDuplicationException {
-        IOPort port = findPort(portName, actor.outputPortList());
+		IOPort port = findPort(portName, actor.outputPortList());
 
         return terminateOutput(actor, port);
     }

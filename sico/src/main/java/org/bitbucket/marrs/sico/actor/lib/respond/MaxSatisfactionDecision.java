@@ -121,7 +121,9 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
     }
 
     private static class WrappedPtolemyException extends RuntimeException {
-        // Wrap checked exception
+		private static final long serialVersionUID = 1L;
+
+		// Wrap checked exception
         WrappedPtolemyException(IllegalActionException e) {
             super(e);
         }

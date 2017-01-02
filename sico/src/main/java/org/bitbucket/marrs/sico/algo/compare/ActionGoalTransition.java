@@ -73,9 +73,10 @@ public final class ActionGoalTransition {
         return goalAmbition;
     }
 
-    public static final class ActionType extends ArrayList<String> {
+	public static final class ActionType extends ArrayList<String> {
+		private static final long serialVersionUID = 1L;
 
-        public ActionType(String name, String type) {
+		public ActionType(String name, String type) {
             super(2);
             add(name);
             add(type);
