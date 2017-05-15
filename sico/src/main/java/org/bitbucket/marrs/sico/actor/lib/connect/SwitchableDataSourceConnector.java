@@ -5,6 +5,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 
 import java.net.URISyntaxException;
 import java.nio.file.Paths;
+import java.util.Optional;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.data.expr.ChoiceParameter;
@@ -19,6 +20,9 @@ import ptolemy.kernel.util.Workspace;
  * engine.
  */
 public class SwitchableDataSourceConnector extends TypedAtomicActor {
+    private static final String ENV_DATA_SOURCE = "SICO_DATA_SOURCE";
+    private static final String ENV_EPISTEMICS_URL = "SICO_EPISTEMICS_URL";
+    private static final String ENV_DATA_DIR = "SICO_DATA_DIR";
 
     private static final String DATA_SOURCE = "dataSourceParameter";
     private static final String DATA_SOURCE_DISP = "Data source";
@@ -55,12 +59,13 @@ public class SwitchableDataSourceConnector extends TypedAtomicActor {
         init();
     }
 
-    public SwitchableDataSourceConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
+    public SwitchableDataSourceConnector(CompositeEntity container, String name)
+            throws IllegalActionException, NameDuplicationException {
         super(container, name);
         init();
     }
 
-    private void init() throws IllegalActionException, NameDuplicationException {
+    private final void init() throws IllegalActionException, NameDuplicationException {
         this.dataSourceParameter = new ChoiceParameter(this, DATA_SOURCE, DataSourceFactory.class);
         this.dataSourceParameter.setDisplayName(DATA_SOURCE_DISP);
 
@@ -75,7 +80,10 @@ public class SwitchableDataSourceConnector extends TypedAtomicActor {
     public void initialize() throws IllegalActionException {
         super.initialize();
 
-        DataSourceFactory dataSourceFactory = (DataSourceFactory) dataSourceParameter.getChosenValue();
+        DataSourceFactory dataSourceFactory = getFromEnvironment(ENV_DATA_SOURCE)
+                .map(String::toUpperCase)
+                .map(DataSourceFactory::valueOf)
+                .orElse((DataSourceFactory) dataSourceParameter.getChosenValue());
         try {
             dataSource = dataSourceFactory.create(this);
         } catch (Exception e) {
@@ -95,23 +103,29 @@ public class SwitchableDataSourceConnector extends TypedAtomicActor {
         return clone;
     }
 
+    private static Optional<String> getFromEnvironment(String string) {
+        return Optional.ofNullable(System.getenv(string));
+    }
+
     private enum DataSourceFactory {
         FILE {
             @Override
             DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-                String baseDir = stringValue(connector.dataDirParameter);
+                String baseDir = getFromEnvironment(ENV_DATA_DIR).orElse(stringValue(connector.dataDirParameter));
 
                 return new FileDataSource(Paths.get(baseDir, "actions.json").toUri(),
-                    Paths.get(baseDir, "action_meta.json").toUri(),
-                    Paths.get(baseDir, "action_goals.json").toUri(),
-                    Paths.get(baseDir, "action_goals_meta.json").toUri(),
-                    Paths.get(baseDir, "goal_meta.json").toUri(),
-                    Paths.get(baseDir, "self.json").toUri());
+                        Paths.get(baseDir, "action_meta.json").toUri(), Paths.get(baseDir, "action_goals.json").toUri(),
+                        Paths.get(baseDir, "action_goals_meta.json").toUri(),
+                        Paths.get(baseDir, "goal_meta.json").toUri(), Paths.get(baseDir, "self.json").toUri());
             }
-        }, SELEMCA {
+        },
+        SELEMCA {
             @Override
             DataSource create(SwitchableDataSourceConnector connector) throws URISyntaxException {
-                return new EpistemicsDataSource(stringValue(connector.epistemicsUrlParameter));
+                String epistemicsUrl = getFromEnvironment(ENV_EPISTEMICS_URL)
+                        .orElse(stringValue(connector.epistemicsUrlParameter));
+
+                return new EpistemicsDataSource(epistemicsUrl);
             }
         };
 
