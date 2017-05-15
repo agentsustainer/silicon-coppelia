@@ -10,9 +10,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-public final class RecursiveMean {
+final class RecursiveMean {
 
-    public static double calculateMean(List<Double> weightValues) {
+    static double calculateMean(List<Double> weightValues) {
         return mean(weightValues.stream());
     }
 

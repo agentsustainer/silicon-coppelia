@@ -3,6 +3,7 @@ package org.bitbucket.marrs.sico.algo.compare;
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.mapping;
 import static java.util.stream.Collectors.toMap;
+import static org.bitbucket.marrs.sico.algo.util.RecursiveMeanCollector.RECURSIVE_MEAN;
 
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,6 @@ import java.util.Map.Entry;
 import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition.ActionType;
-import org.bitbucket.marrs.sico.algo.util.RecursiveMeanCollector;
 
 public final class UtilityFunction {
 
@@ -26,7 +26,7 @@ public final class UtilityFunction {
                 .collect(toMap(Entry::getKey, this::calculateUtility));
 
         Map<String, Double> actionTendencies = utilitesByAction.entrySet().stream()
-                .collect(groupingBy(e -> e.getKey().getType(), mapping(GET_VALUE, new RecursiveMeanCollector())));
+                .collect(groupingBy(e -> e.getKey().getType(), mapping(GET_VALUE, RECURSIVE_MEAN)));
 
         Entry<ActionType, Double> maxUtilityAction = utilitesByAction.entrySet().stream()
                 .max((entry1, entry2) -> Double.compare(entry1.getValue(), entry2.getValue()))
@@ -38,7 +38,7 @@ public final class UtilityFunction {
     private double calculateUtility(Map.Entry<?, List<ActionGoalTransition>> transitionEntry) {
         return transitionEntry.getValue().stream()
                 .map(transition -> transition.getWeight() * transition.getGoalAmbition())
-                .collect(new RecursiveMeanCollector());
+                .collect(RECURSIVE_MEAN);
     }
 
     public static final class UtilityResult {
