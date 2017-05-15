@@ -7,6 +7,10 @@
     <?moml
         <group>
             <doc>Silicon Coppélia Actors</doc>
+            <entity name="Input" class="ptolemy.moml.EntityLibrary">
+                <doc>Input</doc>
+                <entity name="JsonInput" class="org.bitbucket.marrs.sico.actor.lib.input.JsonInput"></entity>
+            </entity>
             <entity name="Encode" class="ptolemy.moml.EntityLibrary">
                 <doc>Encode</doc>
                 <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding"></entity>
