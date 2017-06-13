@@ -12,6 +12,14 @@ task ptDoc(type: Javadoc) {
 }
 
 mainClassName = "ptolemy.vergil.VergilApplication"
+// mainClassName = "ptolemy.moml.MoMLCommandLineApplication"
+
+task createWebServerStartScripts(type: CreateStartScripts) {
+  outputDir = file('build/sico/webserver')
+  mainClassName = "ptolemy.moml.MoMLCommandLineApplication"
+  applicationName = 'sicoWebServer'
+  classpath = jar.outputs.files + project.configurations.runtime
+}
 
 jar {
      from sourceSets.main.allSource
@@ -82,10 +90,19 @@ applicationDistribution.from("configs/") {
     into "configs"
 }
 
+applicationDistribution.from("data/") {
+    into "data"
+}
+
 applicationDistribution.from("examples/") {
     into "examples"
 }
 
 applicationDistribution.from("../doc/") {
     into "doc"
+}
+
+applicationDistribution.into("bin") {
+    from(createWebServerStartScripts)
+    fileMode = 0755
 }
