@@ -125,7 +125,7 @@ must be added manually again.
 
 ## Links
 
-* [Source Code](https://bitbucket.org/marrs/silicon-copp-lia)
+* [Source Code](https://bitbucket.org/robopop/silicon-coppelia)
 * [Ptolemy](http://ptolemy.eecs.berkeley.edu/)
 * [Gradle](https://gradle.org/)
 
