@@ -1,5 +1,8 @@
 # Gradle
 
+/.idea
+*.iml
+
 .gradle
 build/
 
