@@ -80,7 +80,7 @@ model and parameters from the belief system of the agent. This data can be
 currently provided either from data files or from the SELEMCA software. Data access
 is provided by 'Connector' actors, which provide a parameter to choose between
 the two options. In addition the directory containing the data files and the
-URL to the REST endpoint to the SELEMCE software can be configured.
+URL to the REST endpoint to the SELEMCA software can be configured.
 
 The name and format of the data files is described in the actor documentation
 and examples can be found in the 'sico/data' folder.

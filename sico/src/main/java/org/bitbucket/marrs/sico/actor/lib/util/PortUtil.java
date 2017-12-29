@@ -24,7 +24,7 @@ public class PortUtil {
     }
 
     public static TypedIOPort createTypedInputPort(ComponentEntity<?> container, String name, Type type)
-                    throws IllegalActionException, NameDuplicationException {
+            throws IllegalActionException, NameDuplicationException {
         TypedIOPort port = new TypedIOPort(container, name, true, false);
         port.setMultiport(false);
         port.setTypeEquals(type);

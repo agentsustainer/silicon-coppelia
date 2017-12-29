@@ -48,7 +48,7 @@ public class Utility extends TypedAtomicActor {
 
     private static final Gson GSON = new Gson();
     @SuppressWarnings("serial")
-	private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
+    private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
 
     private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
     private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";
