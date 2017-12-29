@@ -5,14 +5,14 @@ import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * Base class for actors that create an encoding of the features in a domain.

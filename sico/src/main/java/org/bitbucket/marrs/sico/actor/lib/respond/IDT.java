@@ -11,6 +11,8 @@ import org.bitbucket.marrs.sico.algo.respond.IDTFunction;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.NoTokenException;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
@@ -20,8 +22,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * Calculates the Involvement-Distance Tradeoff from engagement.
@@ -80,11 +80,11 @@ public final class IDT extends MultiRecordTransformation<DoubleToken> {
         IDTFunction idt = new IDTFunction(weightToken.doubleValue());
 
         return (label, args) -> {
-            FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(args.get(0));
-            double involvement = inputToken.getPositiveWeight();
-            double distance = inputToken.getNegativeWeight();
+                FuzzyWeightToken inputToken = FUZZY_WEIGHT.convert(args.get(0));
+                double involvement = inputToken.getPositiveWeight();
+                double distance = inputToken.getNegativeWeight();
 
-            return new DoubleToken(idt.apply(involvement, distance));
+                return new DoubleToken(idt.apply(involvement, distance));
         };
     }
 

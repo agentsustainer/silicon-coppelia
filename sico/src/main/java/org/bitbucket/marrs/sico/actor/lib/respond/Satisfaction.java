@@ -11,6 +11,8 @@ import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.algo.respond.SatisfactionFunction;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.Token;
@@ -20,8 +22,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * Calculates the satisfaction value for features.
@@ -93,12 +93,12 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
         SatisfactionFunction satisfaction = new SatisfactionFunction(weightToken.doubleValue());
 
         return (label, values) -> {
-            FuzzyWeightToken useIntentionsToken = FUZZY_WEIGHT.convert(values.get(0));
-            double avgUseIntentions = 0.5 * (useIntentionsToken.getPositiveWeight() - useIntentionsToken.getNegativeWeight());
-            Token idtToken = values.get(1);
-            double idt = idtToken.isNil() ? 0.0 : DoubleToken.convert(values.get(1)).doubleValue();
+                FuzzyWeightToken useIntentionsToken = FUZZY_WEIGHT.convert(values.get(0));
+                double avgUseIntentions = 0.5 * (useIntentionsToken.getPositiveWeight() - useIntentionsToken.getNegativeWeight());
+                Token idtToken = values.get(1);
+                double idt = idtToken.isNil() ? 0.0 : DoubleToken.convert(values.get(1)).doubleValue();
 
-            return new DoubleToken(satisfaction.apply(avgUseIntentions, idt));
+                return new DoubleToken(satisfaction.apply(avgUseIntentions, idt));
         };
     }
 

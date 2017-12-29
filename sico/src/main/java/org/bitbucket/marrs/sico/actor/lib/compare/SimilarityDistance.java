@@ -17,6 +17,10 @@ import org.bitbucket.marrs.sico.algo.compare.SimilarityDistanceFunction;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableList.Builder;
+import com.google.common.collect.ImmutableSet;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
@@ -25,10 +29,6 @@ import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
-
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableList.Builder;
-import com.google.common.collect.ImmutableSet;
 
 /**
  * Similarity distance calculates the similarity and dissimilarity between the
@@ -46,7 +46,6 @@ import com.google.common.collect.ImmutableSet;
  * indicative and dissimilarity as counter-indicative value.
  */
 public final class SimilarityDistance extends MultiRecordTransformation<FuzzyWeightToken> {
-
     private static final List<String> WEIGHT_LABELS = ImmutableList.of(
             "ethicsIndicative", "ethicsCounter",
             "affordancesIndicative", "affordancesCounter",

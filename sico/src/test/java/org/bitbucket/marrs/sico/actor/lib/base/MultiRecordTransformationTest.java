@@ -16,6 +16,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+
 import ptolemy.actor.TypedIOPort.RunTimeTypeCheckException;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
@@ -27,9 +30,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.KernelException;
 import ptolemy.kernel.util.NameDuplicationException;
-
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 
 
 @RunWith(MockitoJUnitRunner.class)
@@ -171,9 +171,11 @@ public class MultiRecordTransformationTest extends ActorBaseTest {
 
         @Override
         protected Transformation<Token, StringToken> getTransformation() throws IllegalActionException {
-            return (label, args) -> (StringToken) args.stream()
-                    .filter(t -> !t.isNil())
-                    .reduce(EMPTY_STRING, (t, u) -> append(t, u));
+            return (label, args) -> {
+                return (StringToken) args.stream()
+                        .filter(t -> !t.isNil())
+                        .reduce(EMPTY_STRING, (t, u) -> append(t, u));
+            };
         }
 
         private StringToken append(Token u, Token v) {

@@ -18,6 +18,8 @@ import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.ArrayToken;
 import ptolemy.data.ObjectToken;
@@ -29,8 +31,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
 
@@ -94,13 +94,13 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
         RecordToken maxUtilityActionRecord = (RecordToken) maxUtilityActionInput.get(0);
 
         return (label, args) -> {
-            List<ActionGoalTransition> transitions = readTransitions(transitionsRecord, maxUtilityActionRecord, label);
-            FuzzyWeightToken affordances = FUZZY_WEIGHT.convert(args.get(0));
+                List<ActionGoalTransition> transitions = readTransitions(transitionsRecord, maxUtilityActionRecord, label);
+                FuzzyWeightToken affordances = FUZZY_WEIGHT.convert(args.get(0));
 
-            ValenceResult valenceResult = VALENCE_FUNCTION
-                    .calculate(affordances.getPositiveWeight(), affordances.getNegativeWeight(), transitions);
+                ValenceResult valenceResult = VALENCE_FUNCTION
+                        .calculate(affordances.getPositiveWeight(), affordances.getNegativeWeight(), transitions);
 
-            return new FuzzyWeightToken(valenceResult.getPositive(), valenceResult.getNegative());
+                return new FuzzyWeightToken(valenceResult.getPositive(), valenceResult.getNegative());
         };
     }
 

@@ -16,6 +16,8 @@ import java.util.Optional;
 import org.bitbucket.marrs.sico.actor.lib.util.JsonFileLookup;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
+import com.google.gson.reflect.TypeToken;
+
 import ptolemy.data.DoubleToken;
 import ptolemy.data.Token;
 import ptolemy.data.expr.Parameter;
@@ -23,8 +25,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.gson.reflect.TypeToken;
 
 /**
  * A {@code LookupDomainEncoder} reads the encoded values of a feature from a file.
@@ -36,7 +36,7 @@ import com.google.gson.reflect.TypeToken;
  * If a feature is not found in the file, then there is no entry for it
  * contained in the output record of the actor.
  * <p>
- * The file must contain a JSON object with feature names as propertiy names
+ * The file must contain a JSON object with feature names as property names
  * and an array of double containing the indicative and counter-indicative
  * values for the feature in this order.
  */
@@ -93,14 +93,14 @@ public final class LookupDomainEncoder extends DomainEncoder {
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
         return (label, args) -> {
-            Optional<List<Double>> weightsList = lookup.get(label);
-            if (!weightsList.isPresent()) {
-                return FuzzyWeightToken.NIL;
-            }
+                Optional<List<Double>> weightsList = lookup.get(label);
+                if (!weightsList.isPresent()) {
+                    return FuzzyWeightToken.NIL;
+                }
 
-            double featureWeight = DoubleToken.convert(args.get(0)).doubleValue();
+                double featureWeight = DoubleToken.convert(args.get(0)).doubleValue();
 
-            return new FuzzyWeightToken(featureWeight * weightsList.get().get(0), featureWeight * weightsList.get().get(1));
+                return new FuzzyWeightToken(featureWeight * weightsList.get().get(0), featureWeight * weightsList.get().get(1));
         };
     }
 

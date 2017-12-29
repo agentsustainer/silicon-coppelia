@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.actor.TypedIOPort.RunTimeTypeCheckException;
@@ -25,8 +27,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * This is a base class for actors that transform multiple input streams of
@@ -201,10 +201,10 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
     /**
      * Defines a custom transformation for the values in the input records.
      * <p>
-     * The returned transformation is applied to each value token in the input
+     * The transformation is applied to each value token in the input
      * records independently. The type of the input tokens is guaranteed to be
-     * compatible with the value type specified in the constructor. The returned
-     * Transformation must be able to handle {@link BaseType#NIL} values though.
+     * compatible with the value type specified in the constructor. The
+     * transformation must be able to handle {@link BaseType#NIL} values though.
      *
      * @return a {@link Transformation} for the tokens in the input records
      *
@@ -246,7 +246,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         outputAggregate.send(0, checkedAggregateOutput(transformedMap.values()));
     }
 
-    private List<RecordToken> readInputRecords() throws IllegalActionException {
+    protected final List<RecordToken> readInputRecords() throws IllegalActionException {
         List<RecordToken> inputRecords = new ArrayList<>();
         for (TypedIOPort port : inputs) {
             RecordToken inputRecord = (RecordToken) port.get(0);
@@ -271,6 +271,7 @@ public class MultiRecordTransformation<T extends Token> extends TypedAtomicActor
         }
 
         Transformation<Token, T> transformation = getTransformation();
+
         Map<String, T> transformed = new HashMap<>();
         for (String label : labels) {
             List<Token> values = getCecked(inputRecords, label);
