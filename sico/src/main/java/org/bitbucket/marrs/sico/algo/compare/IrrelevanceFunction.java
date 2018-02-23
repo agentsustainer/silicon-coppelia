@@ -7,7 +7,9 @@ import static java.util.stream.Collectors.groupingBy;
 
 import java.util.List;
 
-public final class IrrelevanceFunction {
+public enum IrrelevanceFunction {
+    INSTANCE;
+
     public double calculate(List<ActionGoalTransition> transitions) {
         return transitions.stream()
                 .collect(groupingBy(t -> t.getGoal().getName())).values().stream()

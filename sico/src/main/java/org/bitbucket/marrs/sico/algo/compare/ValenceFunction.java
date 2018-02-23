@@ -13,7 +13,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public final class ValenceFunction {
+public enum ValenceFunction {
+    INSTANCE;
 
     public ValenceResult calculate(double aidWeight, double obstacleWeight, List<ActionGoalTransition> transitions) {
         // We can use:

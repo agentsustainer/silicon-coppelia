@@ -1,19 +1,15 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.stream.Collectors.toList;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
-import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
-import org.bitbucket.marrs.sico.algo.compare.IrrelevanceFunction;
-import org.bitbucket.marrs.sico.algo.compare.RelevanceFunction;
+import org.bitbucket.marrs.sico.algo.compare.RelevanceAlgo;
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
@@ -36,9 +32,6 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     private static final Gson GSON = new Gson();
     @SuppressWarnings("serial")
     private static final java.lang.reflect.Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
-
-    private static final RelevanceFunction RELEVANCE_FUNCTION = new RelevanceFunction();
-    private static final IrrelevanceFunction IRRELEVANCE_FUNCTION = new IrrelevanceFunction();
 
     public static final int MODEL_DIM = 7;
 
@@ -140,21 +133,12 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
         RecordToken goals = (RecordToken) goalInput.get(0);
         Map<String, ConceptMeta> goalMeta = parse(goals, ConceptMeta.class);
 
-        RelevanceContext context = new RelevanceContext(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
+        RelevanceAlgo relevanceAlgo = new RelevanceAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
 
-        return (label, values) -> {
-            List<ActionGoalTransition> transitions = context.featureActionAssociations.get(label).stream()
-                    .flatMap(association -> resolveTransitions(association, context))
-                    .collect(toList());
+        return (feature, values) -> {
+            FuzzyWeight relevance = relevanceAlgo.calculateRelevance(feature);
 
-            if (transitions.isEmpty()) {
-                return new FuzzyWeightToken(0.0, 0.0);
-            }
-
-            double relevance = RELEVANCE_FUNCTION.calculate(transitions);
-            double irrelevance = IRRELEVANCE_FUNCTION.calculate(transitions);
-
-            return new FuzzyWeightToken(relevance, irrelevance);
+            return new FuzzyWeightToken(relevance.getPositiveWeight(), relevance.getNegativeWeight());
         };
     }
 
@@ -162,14 +146,6 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
         return new DoubleToken(0.0);
 //        return new FuzzyWeightToken(outputs.stream().map(FuzzyWeightToken::getPositiveWeight).max(naturalOrder()).orElse(0.0), 0.0);
-    }
-
-    private Stream<ActionGoalTransition> resolveTransitions(AssociationData association, RelevanceContext context) {
-        String actionName = association.getAction(context.actionMeta.keySet()).getName();
-        double truthValue = association.getAssociation().getTruthValue();
-
-        return context.actionGoalTransitions.get(actionName).stream()
-                .map(transition -> new ActionGoalTransition(transition, context.actionMeta, context.goalMeta, truthValue));
     }
 
     private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {

@@ -27,7 +27,6 @@ import ptolemy.kernel.util.Workspace;
  * The result is the name of the selected action.
  */
 public final class MaxSatisfactionDecision extends TypedAtomicActor {
-
     private static final String SATISFACTION_IN = "satisfactionInput";
     private static final String SATISFACTION_IN_DISP = "Satisfaction";
     private static final String ACTION_IN = "actionInput";
@@ -121,9 +120,9 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
     }
 
     private static class WrappedPtolemyException extends RuntimeException {
-		private static final long serialVersionUID = 1L;
+        private static final long serialVersionUID = 1L;
 
-		// Wrap checked exception
+        // Wrap checked exception
         WrappedPtolemyException(IllegalActionException e) {
             super(e);
         }

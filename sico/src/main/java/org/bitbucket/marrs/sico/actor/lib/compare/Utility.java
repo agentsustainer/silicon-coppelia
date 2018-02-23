@@ -1,7 +1,5 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.stream.Collectors.groupingBy;
-import static java.util.stream.Collectors.mapping;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
@@ -9,20 +7,15 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutpu
 import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.doubleMapConverter;
 
 import java.lang.reflect.Type;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
-import org.bitbucket.marrs.sico.algo.compare.UtilityFunction;
-import org.bitbucket.marrs.sico.algo.compare.UtilityFunction.UtilityResult;
+import org.bitbucket.marrs.sico.algo.compare.UtilityAlgo;
+import org.bitbucket.marrs.sico.algo.compare.UtilityResult;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
@@ -43,9 +36,6 @@ import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
 public class Utility extends TypedAtomicActor {
-
-    private static final UtilityFunction UTILITY_FUNCTION = new UtilityFunction();
-
     private static final Gson GSON = new Gson();
     @SuppressWarnings("serial")
     private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
@@ -191,51 +181,20 @@ public class Utility extends TypedAtomicActor {
         RecordToken goals = (RecordToken) goalInput.get(0);
         Map<String, ConceptMeta> goalMeta = parse(goals, ConceptMeta.class);
 
-        Map<String, UtilityResult> featureUtilities = new HashMap<>();
-        List<ActionGoalTransition> allTransitions = new ArrayList<>();
-        Set<String> maxActionNames = new HashSet<>();
-        for (String featureName : featureActionAssociations.keySet()) {
-            List<ActionGoalTransition> transitions = featureActionAssociations.get(featureName).stream()
-                    .flatMap(resolveTransitions(actionGoalTransitions, actionMeta, goalMeta))
-                    .collect(toList());
-            if (transitions.isEmpty()) {
-                continue;
-            }
+        UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
+        UtilityResult utilityResult = utility.calcluateUtility(featureActionAssociations.keySet());
 
-            allTransitions.addAll(transitions);
-
-            UtilityResult utilityResult = UTILITY_FUNCTION.calculate(transitions);
-            featureUtilities.put(featureName, utilityResult);
-            maxActionNames.add(utilityResult.getMaxUtilityAction());
-        }
-
-        Map<String, Token> featureActions = featureUtilities.entrySet().stream()
-                .collect(toMap(Entry::getKey, e -> new StringToken(e.getValue().getMaxUtilityAction())));
+        Map<String, Token> featureActions = utilityResult.getFeatureActionResult().entrySet().stream()
+                .collect(toMap(Map.Entry::getKey, mapEntry -> new StringToken(mapEntry.getValue())));
         maxUtilityActionOutput.send(0, new RecordToken(featureActions));
 
-        Map<String, Token> actionTendencies = featureUtilities.entrySet().stream()
-                .collect(toMap(Entry::getKey, this::convertToRecord));
+        Map<String, Token> actionTendencies = utilityResult.getActionTendenciesResult().entrySet().stream()
+                .collect(toMap(Map.Entry::getKey, this::convertToRecord));
         actionTendenciesOutput.send(0, new RecordToken(actionTendencies));
 
-        Map<String, Token> actionTransitions = allTransitions.stream()
-                .filter(transition -> maxActionNames.contains(transition.getActionName()))
-                .collect(groupingBy(ActionGoalTransition::getActionName, mapping(this::createObjectToken, toList())))
-                .entrySet().stream()
-                .collect(toMap(Entry::getKey, this::createArrayTokenFromValue));
+        Map<String, Token> actionTransitions = utilityResult.getActionTransitionsResult().entrySet().stream()
+                .collect(toMap(Map.Entry::getKey, this::createArrayTokenFromTransitions));
         transitionsOutput.send(0, new RecordToken(actionTransitions));
-    }
-
-    private Function<AssociationData, Stream<ActionGoalTransition>> resolveTransitions(
-            Map<String, Collection<AssociationData>> actionGoalTransitions,
-            Map<String, ConceptMeta> actionMeta,
-            Map<String, ConceptMeta> goalMeta) {
-        return association -> {
-                String actionName = association.getAction(actionMeta.keySet()).getName();
-                double truthValue = association.getAssociation().getTruthValue();
-
-                return actionGoalTransitions.get(actionName).stream()
-                        .map(transition -> new ActionGoalTransition(transition, actionMeta, goalMeta, truthValue));
-        };
     }
 
     private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
@@ -256,27 +215,31 @@ public class Utility extends TypedAtomicActor {
         return result;
     }
 
-    private Token convertToRecord(Map.Entry<String, UtilityResult> utilitesEntry) {
+    private Token convertToRecord(Map.Entry<String, Map<String, Double>> actionTendenciesEntry) {
         try {
-            return doubleMapConverter().convert(utilitesEntry.getValue().getActionTendencies());
+            return doubleMapConverter().convert(actionTendenciesEntry.getValue());
         } catch (IllegalActionException ex) {
+            // This should never happen
             throw new RuntimeException(ex);
         }
     }
 
-    private Token createObjectToken(ActionGoalTransition trans) {
+    private Token createArrayTokenFromTransitions(Map.Entry<String, List<ActionGoalTransition>> transitionEntry) {
+        List<Token> list = transitionEntry.getValue().stream()
+            .map(this::createObjectToken)
+            .collect(toList());
+
         try {
-            return new ObjectToken(trans, ActionGoalTransition.class);
+            return new ArrayToken(list.toArray(new Token[0]));
         } catch (IllegalActionException e) {
             // This should never happen
             throw new RuntimeException(e);
         }
     }
 
-    private Token createArrayTokenFromValue(Map.Entry<String, List<Token>> entry) {
-        List<Token> list = entry.getValue();
+    private Token createObjectToken(ActionGoalTransition trans) {
         try {
-            return new ArrayToken(list.toArray(new Token[0]));
+            return new ObjectToken(trans, ActionGoalTransition.class);
         } catch (IllegalActionException e) {
             // This should never happen
             throw new RuntimeException(e);

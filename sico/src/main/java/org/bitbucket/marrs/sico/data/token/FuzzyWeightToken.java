@@ -2,6 +2,7 @@ package org.bitbucket.marrs.sico.data.token;
 
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.data.DoubleToken;
@@ -57,6 +58,10 @@ public class FuzzyWeightToken extends RecordToken {
 
     public double getNegativeWeight() {
         return getNegativeWeightToken().doubleValue();
+    }
+
+    public FuzzyWeight toFuzzyWeight() {
+        return new FuzzyWeight(getPositiveWeight(), getNegativeWeight());
     }
 
     private static DoubleToken checkRange(DoubleToken token, String name) throws IllegalActionException {

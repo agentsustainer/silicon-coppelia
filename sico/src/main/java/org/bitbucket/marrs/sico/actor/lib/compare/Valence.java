@@ -8,17 +8,20 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
-import org.bitbucket.marrs.sico.algo.compare.ValenceFunction;
-import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
+import org.bitbucket.marrs.sico.algo.compare.ValenceAlgo;
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import com.google.common.collect.ImmutableList;
+import com.google.gson.Gson;
 
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.ArrayToken;
@@ -33,8 +36,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
 public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
-
-    private static final ValenceFunction VALENCE_FUNCTION = new ValenceFunction();
+    private static final Gson GSON = new Gson();
 
     private static final String TRANSITIONS_IN = "transitionsInput";
     private static final String TRANSITIONS_IN_DISP = "Transitions";
@@ -91,34 +93,52 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
         RecordToken transitionsRecord = (RecordToken) transitionsInput.get(0);
+        Map<String, List<ActionGoalTransition>> transitions = parseTransitions(transitionsRecord);
+
         RecordToken maxUtilityActionRecord = (RecordToken) maxUtilityActionInput.get(0);
+        Map<String, String> maxUtilityActions = parse(maxUtilityActionRecord, String.class);
 
-        return (label, args) -> {
-                List<ActionGoalTransition> transitions = readTransitions(transitionsRecord, maxUtilityActionRecord, label);
-                FuzzyWeightToken affordances = FUZZY_WEIGHT.convert(args.get(0));
+        ValenceAlgo valenceAlgo = new ValenceAlgo(transitions, maxUtilityActions);
 
-                ValenceResult valenceResult = VALENCE_FUNCTION
-                        .calculate(affordances.getPositiveWeight(), affordances.getNegativeWeight(), transitions);
+        return (feature, args) -> {
+                FuzzyWeight affordances = FUZZY_WEIGHT.convert(args.get(0)).toFuzzyWeight();
 
-                return new FuzzyWeightToken(valenceResult.getPositive(), valenceResult.getNegative());
+                FuzzyWeight valence = valenceAlgo.calculateValence(feature, affordances);
+
+                return new FuzzyWeightToken(valence.getPositiveWeight(), valence.getNegativeWeight());
         };
     }
 
-    private List<ActionGoalTransition> readTransitions(RecordToken transitionsRecord,
-            RecordToken maxUtilityActionRecord,
-            String label) throws IllegalActionException {
-        if (!maxUtilityActionRecord.labelSet().contains(label)) {
-            return Collections.emptyList();
+    private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
+        return parse(record, json -> GSON.fromJson(json, clazz));
+    }
+
+    private <T> Map<String, T> parse(RecordToken record, Function<String, T> parse) throws IllegalActionException {
+        Map<String, T> result = new HashMap<>();
+        for (String label : record.labelSet()) {
+            String json = StringToken.convert(record.get(label)).stringValue();
+            result.put(label, parse.apply(json));
         }
 
-        String actionName = StringToken.convert(maxUtilityActionRecord.get(label)).stringValue();
-        Token[] transitionTokens = ((ArrayToken) transitionsRecord.get(actionName)).arrayValue();
+        return result;
+    }
 
-        return stream(transitionTokens)
-                .map(t -> (ObjectToken) t)
-                .map(ObjectToken::getValue)
-                .map(obj -> (ActionGoalTransition) obj)
-                .collect(toList());
+    private Map<String, List<ActionGoalTransition>> parseTransitions(RecordToken record) throws IllegalActionException {
+        Map<String, List<ActionGoalTransition>> result = new HashMap<>();
+        for (String label : record.labelSet()) {
+            Token[] tokens = ((ArrayToken) record.get(label)).arrayValue();
+
+            List<ActionGoalTransition> transitions = stream(tokens)
+                    .map(t -> (ObjectToken) t)
+                    .map(ObjectToken::getValue)
+                    .map(obj -> (ActionGoalTransition) obj)
+                    .collect(toList());
+
+
+            result.put(label, transitions);
+        }
+
+        return result;
     }
 
     @Override
