@@ -1,0 +1,41 @@
+package org.bitbucket.marrs.sico.algo.compare;
+
+import static java.lang.Math.abs;
+import static java.lang.Math.min;
+import static java.util.Comparator.naturalOrder;
+import static java.util.stream.Collectors.groupingBy;
+
+import java.util.List;
+
+public final class RelevanceFunction {
+    public double calculate(List<ActionGoalTransition> transitions) {
+        return transitions.stream()
+                .collect(groupingBy(t -> t.getGoal().getName())).values().stream()
+                .map(this::goalRelevance)
+                .max(naturalOrder())
+                .orElse(0.0);
+    }
+
+    private double goalRelevance(List<ActionGoalTransition> transitionsForGoal) {
+        if (transitionsForGoal.isEmpty()) {
+            return 0.0;
+        }
+
+        double goalImportance = abs(transitionsForGoal.get(0).getGoalAmbition());
+        double anyAffects = transitionsForGoal.stream()
+                .map(this::affects)
+                // or
+                .max(naturalOrder())
+                .orElse(0.0);
+
+        return and(anyAffects, goalImportance);
+    }
+
+    private double affects(ActionGoalTransition transition) {
+        return abs(transition.getWeight());
+    }
+
+    private double and(double val1, double val2) {
+        return min(val1, val2);
+    }
+}

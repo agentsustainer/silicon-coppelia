@@ -1,7 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
-import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
@@ -58,14 +57,6 @@ public final class Appraisal extends TypedCompositeActor {
      * with values of type {@link BaseType#DOUBLE}.
      */
     public TypedIOPort featuresInput;
-
-    /**
-     * Input port for the encoded values of the features in the ethics domain.
-     * The input port is of type {@link BaseType#RECORD} with values of type
-     * {@link FuzzyWeightType} containing the encoded weights of the ethics
-     * domain.
-     */
-    public TypedIOPort ethicsInput;
 
     /**
      * Input port for the encoded values of the features in the affordances
@@ -125,9 +116,6 @@ public final class Appraisal extends TypedCompositeActor {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        ethicsInput = createRecordInputPort(this, ETHICS.inputName);
-        ethicsInput.setDisplayName(ETHICS.inputDisplayName);
-
         affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
@@ -159,10 +147,10 @@ public final class Appraisal extends TypedCompositeActor {
         valence.setDisplayName(VALENCE_ACTOR_DISP);
 
         connect(featuresInput, dataConnector.featuresInput);
-        connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
-        connect(dataConnector.actionOutput, utility.actionInput);
-        connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
-        connect(dataConnector.goalOutput, utility.goalInput);
+        ComponentRelation featureToActionConn = connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
+        ComponentRelation actionConn = connect(dataConnector.actionOutput, utility.actionInput);
+        ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
+        ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
 
         ComponentRelation maxUtilityActionConn = connect(utility.maxUtilityActionOutput, valence.maxUtilityActionInput);
         connect(affordancesInput, valence.affordancesInput);
@@ -170,10 +158,10 @@ public final class Appraisal extends TypedCompositeActor {
         connect(valence.output, valenceOutput);
         connect(valence.outputAggregate, valenceOutputTotal);
 
-        connect(ethicsInput, relevance.ethicsInput);
-        connect(utility.actionTendenciesOutput, relevance.actionTendenciesInput);
-        connect(dataConnector.rowMappingOutput, relevance.rowMappingInput);
-        connect(dataConnector.weightMatrixOutput, relevance.weightMatrixInput);
+        relevance.featureToActionInput.link(featureToActionConn);
+        relevance.actionInput.link(actionConn);
+        relevance.actionToGoalInput.link(actionToGoalConn);
+        relevance.goalInput.link(goalConn);
         connect(relevance.output, relevanceOutput);
         connect(relevance.outputAggregate, relevanceOutputTotal);
 
