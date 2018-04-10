@@ -134,7 +134,6 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
                     .map(obj -> (ActionGoalTransition) obj)
                     .collect(toList());
 
-
             result.put(label, transitions);
         }
 

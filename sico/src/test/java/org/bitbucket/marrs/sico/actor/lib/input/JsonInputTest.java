@@ -3,7 +3,6 @@ package org.bitbucket.marrs.sico.actor.lib.input;
 import static junit.framework.Assert.assertEquals;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.input.JsonInput;
 import org.bitbucket.marrs.sico.actor.lib.test.ActorBaseTest;
 import org.bitbucket.marrs.sico.actor.lib.test.PortListener;
 import org.junit.Test;
@@ -19,6 +18,7 @@ public class JsonInputTest extends ActorBaseTest {
     public void test() throws KernelException {
         JsonInput jsonInput = new JsonInput(getContainer(), "testSimilarity");
 
+        // Don't use normal quotes as the string in StringToken is escaped
         feedConstantInput(jsonInput, jsonInput.rawInput, new StringToken("[{"
                 + "  name: 'testFeature',"
                 + "  positive: 0.0,"

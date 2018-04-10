@@ -6,6 +6,8 @@ import java.util.Map;
 import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 
+import ptolemy.kernel.util.IllegalActionException;
+
 public final class ValenceAlgo {
     private final Map<String, List<ActionGoalTransition>> transitions;
     private final Map<String, String> maxUtilityActions;
@@ -15,12 +17,17 @@ public final class ValenceAlgo {
         this.maxUtilityActions = maxUtilityActions;
     }
 
-    public FuzzyWeight calculateValence(String feature, FuzzyWeight affordances) {
+    public FuzzyWeight calculateValence(String feature, FuzzyWeight affordances) throws IllegalActionException {
         if (!maxUtilityActions.containsKey(feature)) {
             return FuzzyWeight.ZERO;
         }
 
-        List<ActionGoalTransition> featureTransitions = transitions.get(feature);
+        String action = maxUtilityActions.get(feature);
+        if (!transitions.containsKey(action)) {
+            throw new IllegalActionException("No transitions defined for action " + action);
+        }
+
+        List<ActionGoalTransition> featureTransitions = transitions.get(action);
 
         ValenceResult valenceResult = ValenceFunction.INSTANCE
                 .calculate(affordances.getPositiveWeight(), affordances.getNegativeWeight(), featureTransitions);
