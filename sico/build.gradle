@@ -61,7 +61,7 @@ ptDoc {
     title = ""
 
     source = sourceSets.main.allJava
-    destinationDir = new File(baseDir, docPath)
+    destinationDir = new File(baseDir as String, docPath as String)
 
     options.classpath = configurations.compile.files.asType(List)
     options.docletpath = options.classpath
