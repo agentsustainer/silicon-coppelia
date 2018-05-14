@@ -2,6 +2,10 @@ apply plugin: "java"
 apply plugin: "application"
 apply plugin: "eclipse"
 
+repositories {
+    mavenCentral()
+}
+
 archivesBaseName = "sico"
 
 task ptDoc(type: Javadoc) {

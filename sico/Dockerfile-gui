@@ -1,0 +1,7 @@
+FROM openjdk:8
+ADD build/distributions/sico-0.1-SNAPSHOT.tar ./
+
+ENV SICO_DATA_SOURCE="file"
+
+WORKDIR sico-0.1-SNAPSHOT
+CMD ./bin/sico examples/silicon-coppelia-webserver.xml
