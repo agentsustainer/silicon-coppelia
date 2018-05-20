@@ -4,7 +4,7 @@ allprojects {
 }
 
 def localMavenRepo = file('cnf/local-maven')
-def ptolemyExternalGPLRepo = 'http://chess.eecs.berkeley.edu/ptexternal/src/maven'
+def ptolemyExternalGPLRepo = 'https://ptolemy.berkeley.edu/projects/chess/ptexternal/src/maven'
 
 subprojects {
     tasks.withType(JavaCompile) {
