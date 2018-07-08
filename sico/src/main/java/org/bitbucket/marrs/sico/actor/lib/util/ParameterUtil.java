@@ -1,5 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.util;
 
+import java.util.Optional;
+
 import ptolemy.data.expr.Parameter;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
@@ -20,7 +22,7 @@ public final class ParameterUtil {
     }
 
     public static String stringValue(Parameter parameter) {
-        String value = parameter.getExpression();
+        String value = Optional.ofNullable(parameter.getValueAsString()).orElse(parameter.getDefaultExpression());
         if (value == null || value.isEmpty()) {
             throw new IllegalStateException("Parameter \"" + parameter.getName() + "\" is not set");
         }
