@@ -1,0 +1,128 @@
+{
+"$ACTION_POS_1" : [ {
+        "concept1": {
+            "name" : "$ACTION_POS_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_POS_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ],
+"$ACTION_NEG_1" : [ {
+        "concept1": {
+            "name" : "$ACTION_NEG_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_NEG_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ],
+"$ACTION_AVOID_1" : [ {
+        "concept1": {
+            "name" : "$ACTION_AVOID_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_AVOID_1",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ],
+"$ACTION_POS_2" : [ {
+        "concept1": {
+            "name" : "$ACTION_POS_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_POS_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ],
+"$ACTION_NEG_2" : [ {
+        "concept1": {
+            "name" : "$ACTION_NEG_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_NEG_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ],
+"$ACTION_AVOID_2" : [ {
+        "concept1": {
+            "name" : "$ACTION_AVOID_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_1",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    }, {
+        "concept1": {
+            "name" : "$ACTION_AVOID_2",
+            "truthValue" : 0.9
+        },
+        "concept2": {
+            "name" : "$GOAL_2",
+            "truthValue" : 0.9
+        },
+        "truthValue : 0.9"
+    } ]
+}
