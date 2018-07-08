@@ -26,7 +26,7 @@
                 <entity name="SimilarityDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.SimilarityDataConnector"></entity>
                 <entity name="SimilarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.SimilarityDistance"></entity>
             </entity>
-                <entity name="Respond" class="ptolemy.moml.EntityLibrary">
+            <entity name="Respond" class="ptolemy.moml.EntityLibrary">
                 <entity name="UseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.UseIntentions"></entity>
                 <entity name="LinearModelUseIntentions" class="org.bitbucket.marrs.sico.actor.lib.respond.LinearModelUseIntentions"></entity>
                 <entity name="Engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.Engagement"></entity>
@@ -37,6 +37,9 @@
                 <entity name="MaxSatisfacionDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.MaxSatisfactionDecision"></entity>
                 <entity name="LinearModelDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector"></entity>
                 <entity name="WeightDataConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector"></entity>
+            </entity>
+            <entity name="Model" class="ptolemy.moml.EntityLibrary">
+                <input source="org/bitbucket/marrs/sico/actor/lib/silicon-coppelia.actor.xml"/>
             </entity>
         </group>
     ?>
