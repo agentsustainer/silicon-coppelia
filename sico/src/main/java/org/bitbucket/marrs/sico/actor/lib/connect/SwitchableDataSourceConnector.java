@@ -114,9 +114,11 @@ public class SwitchableDataSourceConnector extends TypedAtomicActor {
                 String baseDir = getFromEnvironment(ENV_DATA_DIR).orElse(stringValue(connector.dataDirParameter));
 
                 return new FileDataSource(Paths.get(baseDir, "actions.json").toUri(),
-                        Paths.get(baseDir, "action_meta.json").toUri(), Paths.get(baseDir, "action_goals.json").toUri(),
+                        Paths.get(baseDir, "action_meta.json").toUri(),
+                        Paths.get(baseDir, "action_goals.json").toUri(),
                         Paths.get(baseDir, "action_goals_meta.json").toUri(),
-                        Paths.get(baseDir, "goal_meta.json").toUri(), Paths.get(baseDir, "self.json").toUri());
+                        Paths.get(baseDir, "goal_meta.json").toUri(),
+                        Paths.get(baseDir, "self.json").toUri());
             }
         },
         SELEMCA {
