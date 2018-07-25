@@ -80,7 +80,7 @@
         </property>
     </property>
     <entity name="CompositeActor" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="{590.0, 270.0}">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[475.0, 240.0]">
         </property>
         <property name="Encode" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
             <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
@@ -1885,7 +1885,7 @@
         <link relation1="relation28" relation2="relation29"/>
     </entity>
     <entity name="JsonInput" class="org.bitbucket.marrs.sico.actor.lib.input.JsonInput">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="{405.0, 270.0}">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[280.0, 240.0]">
         </property>
         <port name="Features" class="ptolemy.actor.TypedIOPort">
             <property name="output"/>
@@ -1935,7 +1935,7 @@
             </property>
         </property>
         <doc>Read an entire file and output as a string</doc>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 270.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[135.0, 240.0]">
         </property>
         <property name="_expertMode" class="ptolemy.kernel.util.SingletonAttribute">
         </property>
@@ -1950,8 +1950,14 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[840.0, 330.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[340.0, 645.0]">
         </property>
+        <port name="input" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="multiport"/>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+            </property>
+        </port>
     </entity>
     <entity name="Input" class="ptolemy.actor.lib.gui.MonitorValue">
         <doc>Monitor and display values</doc>
@@ -1963,7 +1969,7 @@
             <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="displayWidth">
             </property>
         </property>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[345.0, 640.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[345.0, 595.0]">
         </property>
         <port name="input" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
@@ -1972,27 +1978,8 @@
             </property>
         </port>
     </entity>
-    <entity name="Action" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[840.0, 270.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="Action">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
+    <entity name="OutputWriter" class="ptolemy.actor.TypedCompositeActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[840.0, 245.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
         </property>
@@ -2002,47 +1989,147 @@
         </property>
         <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
         </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
+        <port name="Relevance" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[140.0, 225.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 65.0]">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
         </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[370.0, 175.0]">
+        <port name="RelevanceTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
             </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
             </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 120.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 105.0]">
             </property>
-        </entity>
+        </port>
+        <port name="Valence" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 150.0]">
+            </property>
+        </port>
+        <port name="ValenceTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="NORTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 185.0]">
+            </property>
+        </port>
+        <port name="Similarity" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 225.0]">
+            </property>
+        </port>
+        <port name="SimilarityTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 265.0]">
+            </property>
+        </port>
+        <port name="UseIntentions" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 305.0]">
+            </property>
+        </port>
+        <port name="UseIntentionsTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 345.0]">
+            </property>
+        </port>
+        <port name="Tradeoff" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 380.0]">
+            </property>
+        </port>
+        <port name="TradeoffTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 415.0]">
+            </property>
+        </port>
+        <port name="Engagement" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 455.0]">
+            </property>
+        </port>
+        <port name="EngagementTotal" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 495.0]">
+            </property>
+        </port>
+        <port name="Action" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+            </property>
+            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[105.0, 530.0]">
+            </property>
+        </port>
         <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
             <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
             </property>
@@ -2053,1301 +2140,203 @@
             <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
             </property>
             <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[545.0, 185.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[690.0, 310.0]">
             </property>
         </entity>
         <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 225.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[585.0, 300.0]">
             </property>
+        </entity>
+        <entity name="RecordAssembler" class="ptolemy.actor.lib.RecordAssembler">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[445.0, 280.0]">
+            </property>
+            <port name="output" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                </property>
+            </port>
+            <port name="Releveance" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="RelevanveTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Valence" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="ValenceTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Similarity" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="SimilarityTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="UseIntenentions" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="UseInentionsTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Tradeoff" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="TradeoffTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Engagement" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="EngagementTotal" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="Action" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
+                </property>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
         </entity>
         <relation name="relation" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+            <vertex name="vertex" value="{0.0, 0.0}">
+            </vertex>
         </relation>
         <relation name="relation3" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation4" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Valence total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[760.0, 15.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="valenceTotal">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 230.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[385.0, 180.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[180.0, 125.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[560.0, 190.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 230.0]">
-            </property>
-        </entity>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+        <relation name="relation6" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation5" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation"/>
-        <link port="AddSubtract.plus" relation="relation5"/>
-        <link port="AddSubtract.output" relation="relation2"/>
-        <link port="StringConst.output" relation="relation"/>
-        <link port="LineWriter.input" relation="relation2"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation5"/>
-    </entity>
-    <entity name="Similarity" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[760.0, 90.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="similarity">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 240.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[395.0, 190.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[190.0, 135.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[570.0, 200.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[250.0, 240.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        <relation name="relation7" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+        <relation name="relation8" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+        <relation name="relation9" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
+        <relation name="relation10" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
+        <relation name="relation11" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation12" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation13" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation14" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation15" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation16" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <link port="Relevance" relation="relation3"/>
+        <link port="RelevanceTotal" relation="relation4"/>
+        <link port="Valence" relation="relation6"/>
+        <link port="ValenceTotal" relation="relation5"/>
+        <link port="Similarity" relation="relation7"/>
+        <link port="SimilarityTotal" relation="relation8"/>
+        <link port="UseIntentions" relation="relation9"/>
+        <link port="UseIntentionsTotal" relation="relation10"/>
+        <link port="Tradeoff" relation="relation11"/>
+        <link port="TradeoffTotal" relation="relation12"/>
+        <link port="Engagement" relation="relation13"/>
+        <link port="EngagementTotal" relation="relation14"/>
+        <link port="Action" relation="relation15"/>
         <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Similarity Total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[760.0, 160.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="similarityTotal">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[135.0, 235.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{369.67396545410156, 187.6015625}">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{164.67396545410156, 132.6015625}">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{544.6739654541016, 197.6015625}">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 235.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Relevance total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 15.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="relevanceTotal">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[130.0, 210.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[360.0, 160.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 105.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[535.0, 170.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[215.0, 210.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Valence" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 90.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="valence">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[135.0, 210.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 160.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[160.0, 105.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[540.0, 170.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 210.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Relevance" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 160.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="relevance">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[140.0, 205.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[370.0, 155.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[165.0, 100.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[545.0, 165.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[225.0, 205.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Engagement total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[765.0, 425.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="engagementTotal">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[160.0, 265.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[390.0, 215.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[185.0, 160.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[565.0, 225.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[245.0, 265.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Engagement" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[765.0, 495.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="similarity">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[180.0, 255.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[410.0, 205.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 150.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[585.0, 215.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[265.0, 255.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Tradeoff" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[765.0, 570.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="tradeoff">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[135.0, 220.0]">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 170.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[160.0, 115.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[540.0, 180.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 220.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Use Intentions" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 420.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="useIntentions">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[145.0, 215.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[375.0, 165.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[170.0, 110.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[550.0, 175.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[230.0, 215.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Use Intentions Total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 495.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="similarity">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[185.0, 245.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[415.0, 195.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[210.0, 140.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[590.0, 205.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[270.0, 245.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
-    </entity>
-    <entity name="Tradeoff Total" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[425.0, 570.0]">
-        </property>
-        <property name="prefix" class="ptolemy.data.expr.StringParameter" value="tradeoffTotal">
-            <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
-            </property>
-            <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
-                <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
-                </property>
-            </property>
-            <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
-                <configure>
-      <svg>
-        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
-      </svg>
-    </configure>
-            </property>
-            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[255.0, 45.0]">
-            </property>
-        </property>
-        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
-        </property>
-        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 522]">
-        </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
-        </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{400.67396545410156, 289.6015625}">
-        </property>
-        <port name="input" class="ptolemy.actor.TypedIOPort">
-            <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[145.0, 215.0]">
-            </property>
-            <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-            </property>
-        </port>
-        <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[375.0, 165.0]">
-            </property>
-            <port name="plus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="minus" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="multiport"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-            <port name="output" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_type" class="ptolemy.actor.TypeAttribute" value="string">
-                </property>
-            </port>
-        </entity>
-        <entity name="StringConst" class="ptolemy.actor.lib.StringConst">
-            <property name="value" class="ptolemy.data.expr.Parameter" value="$prefix=">
-            </property>
-            <doc>Create a constant sequence with a string value.</doc>
-            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
-                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
-                </property>
-                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="80">
-                </property>
-                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
-                </property>
-            </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[170.0, 110.0]">
-            </property>
-        </entity>
-        <entity name="LineWriter" class="ptolemy.actor.lib.io.LineWriter">
-            <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="System.out">
-            </property>
-            <property name="append" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false">
-            </property>
-            <property name="alwaysFlush" class="ptolemy.data.expr.Parameter" value="true">
-            </property>
-            <doc>Write the value of a string token, one per line, to a text file.</doc>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[550.0, 175.0]">
-            </property>
-        </entity>
-        <entity name="TokenToJSON" class="ptolemy.actor.lib.conversions.json.TokenToJSON">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[230.0, 215.0]">
-            </property>
-        </entity>
-        <relation name="relation" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <link port="input" relation="relation3"/>
-        <link port="AddSubtract.plus" relation="relation2"/>
-        <link port="AddSubtract.plus" relation="relation4"/>
-        <link port="AddSubtract.output" relation="relation"/>
-        <link port="StringConst.output" relation="relation2"/>
-        <link port="LineWriter.input" relation="relation"/>
-        <link port="TokenToJSON.input" relation="relation3"/>
-        <link port="TokenToJSON.output" relation="relation4"/>
+        <link port="TokenToJSON.input" relation="relation16"/>
+        <link port="TokenToJSON.output" relation="relation"/>
+        <link port="RecordAssembler.output" relation="relation16"/>
+        <link port="RecordAssembler.Releveance" relation="relation3"/>
+        <link port="RecordAssembler.RelevanveTotal" relation="relation4"/>
+        <link port="RecordAssembler.Valence" relation="relation6"/>
+        <link port="RecordAssembler.ValenceTotal" relation="relation5"/>
+        <link port="RecordAssembler.Similarity" relation="relation7"/>
+        <link port="RecordAssembler.SimilarityTotal" relation="relation8"/>
+        <link port="RecordAssembler.UseIntenentions" relation="relation9"/>
+        <link port="RecordAssembler.UseInentionsTotal" relation="relation10"/>
+        <link port="RecordAssembler.Tradeoff" relation="relation11"/>
+        <link port="RecordAssembler.TradeoffTotal" relation="relation12"/>
+        <link port="RecordAssembler.Engagement" relation="relation13"/>
+        <link port="RecordAssembler.EngagementTotal" relation="relation14"/>
+        <link port="RecordAssembler.Action" relation="relation15"/>
     </entity>
     <relation name="relation3" class="ptolemy.actor.TypedIORelation">
     </relation>
@@ -3360,36 +2349,60 @@
     <relation name="relation7" class="ptolemy.actor.TypedIORelation">
     </relation>
     <relation name="relation2" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[345.0, 270.0]">
+        <vertex name="vertex1" value="[220.0, 240.0]">
         </vertex>
     </relation>
     <relation name="relation21" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[735.0, 270.0]">
+        <vertex name="vertex1" value="[595.0, 265.0]">
+        </vertex>
+    </relation>
+    <relation name="relation19" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 400.0]">
+        </vertex>
+    </relation>
+    <relation name="relation20" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 420.0]">
+        </vertex>
+    </relation>
+    <relation name="relation22" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 355.0]">
+        </vertex>
+    </relation>
+    <relation name="relation23" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 375.0]">
+        </vertex>
+    </relation>
+    <relation name="relation15" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 135.0]">
+        </vertex>
+    </relation>
+    <relation name="relation16" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 80.0]">
+        </vertex>
+    </relation>
+    <relation name="relation17" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 120.0]">
+        </vertex>
+    </relation>
+    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[635.0, 100.0]">
+        </vertex>
+    </relation>
+    <relation name="relation11" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[615.0, 255.0]">
         </vertex>
     </relation>
     <relation name="relation13" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation9" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="{615.0, 280.0}">
+        </vertex>
     </relation>
     <relation name="relation14" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="{615.0, 175.0}">
+        </vertex>
     </relation>
-    <relation name="relation11" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation15" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation16" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation19" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation17" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation12" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation8" class="ptolemy.actor.TypedIORelation">
-    </relation>
-    <relation name="relation10" class="ptolemy.actor.TypedIORelation">
+    <relation name="relation24" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[595.0, 200.0]">
+        </vertex>
     </relation>
     <link port="CompositeActor.Features" relation="relation3"/>
     <link port="CompositeActor.Aesthetics" relation="relation4"/>
@@ -3397,17 +2410,17 @@
     <link port="CompositeActor.Epistemics" relation="relation6"/>
     <link port="CompositeActor.Affordances" relation="relation7"/>
     <link port="CompositeActor.Action" relation="relation21"/>
-    <link port="CompositeActor.Relevance" relation="relation12"/>
-    <link port="CompositeActor.Valence" relation="relation8"/>
-    <link port="CompositeActor.Relevance total" relation="relation10"/>
-    <link port="CompositeActor.Valence total" relation="relation9"/>
+    <link port="CompositeActor.Relevance" relation="relation15"/>
+    <link port="CompositeActor.Valence" relation="relation17"/>
+    <link port="CompositeActor.Relevance total" relation="relation18"/>
+    <link port="CompositeActor.Valence total" relation="relation16"/>
     <link port="CompositeActor.Similarity" relation="relation14"/>
-    <link port="CompositeActor.Similarity total" relation="relation13"/>
-    <link port="CompositeActor.Use intentions" relation="relation17"/>
-    <link port="CompositeActor.Use Intentions total" relation="relation18"/>
-    <link port="CompositeActor.Tradeoff total" relation="relation19"/>
-    <link port="CompositeActor.Tradeoff" relation="relation16"/>
-    <link port="CompositeActor.Engagement" relation="relation15"/>
+    <link port="CompositeActor.Similarity total" relation="relation24"/>
+    <link port="CompositeActor.Use intentions" relation="relation22"/>
+    <link port="CompositeActor.Use Intentions total" relation="relation23"/>
+    <link port="CompositeActor.Tradeoff total" relation="relation20"/>
+    <link port="CompositeActor.Tradeoff" relation="relation19"/>
+    <link port="CompositeActor.Engagement" relation="relation13"/>
     <link port="CompositeActor.Engagement total" relation="relation11"/>
     <link port="JsonInput.rawInput" relation="relation2"/>
     <link port="JsonInput.Features" relation="relation3"/>
@@ -3418,17 +2431,17 @@
     <link port="FileReader.output" relation="relation2"/>
     <link port="ActionMonitor.input" relation="relation21"/>
     <link port="Input.input" relation="relation2"/>
-    <link port="Action.input" relation="relation21"/>
-    <link port="Valence total.input" relation="relation9"/>
-    <link port="Similarity.input" relation="relation14"/>
-    <link port="Similarity Total.input" relation="relation13"/>
-    <link port="Relevance total.input" relation="relation10"/>
-    <link port="Valence.input" relation="relation8"/>
-    <link port="Relevance.input" relation="relation12"/>
-    <link port="Engagement total.input" relation="relation11"/>
-    <link port="Engagement.input" relation="relation15"/>
-    <link port="Tradeoff.input" relation="relation16"/>
-    <link port="Use Intentions.input" relation="relation17"/>
-    <link port="Use Intentions Total.input" relation="relation18"/>
-    <link port="Tradeoff Total.input" relation="relation19"/>
+    <link port="OutputWriter.Relevance" relation="relation17"/>
+    <link port="OutputWriter.RelevanceTotal" relation="relation18"/>
+    <link port="OutputWriter.Valence" relation="relation15"/>
+    <link port="OutputWriter.ValenceTotal" relation="relation16"/>
+    <link port="OutputWriter.Similarity" relation="relation14"/>
+    <link port="OutputWriter.SimilarityTotal" relation="relation24"/>
+    <link port="OutputWriter.UseIntentions" relation="relation22"/>
+    <link port="OutputWriter.UseIntentionsTotal" relation="relation23"/>
+    <link port="OutputWriter.Tradeoff" relation="relation19"/>
+    <link port="OutputWriter.TradeoffTotal" relation="relation20"/>
+    <link port="OutputWriter.Engagement" relation="relation13"/>
+    <link port="OutputWriter.EngagementTotal" relation="relation11"/>
+    <link port="OutputWriter.Action" relation="relation21"/>
 </entity>
