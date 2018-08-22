@@ -4,4 +4,4 @@ ADD build/distributions/sico-0.1-SNAPSHOT.tar ./
 ENV SICO_DATA_SOURCE="file"
 
 WORKDIR sico-0.1-SNAPSHOT
-CMD ./bin/sico examples/silicon-coppelia-webserver.xml
+CMD ./bin/sico -configuration configs/configuration.xml examples/silicon-coppelia-webserver.xml
