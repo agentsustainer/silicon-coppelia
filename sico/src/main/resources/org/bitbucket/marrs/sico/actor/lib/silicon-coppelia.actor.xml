@@ -54,7 +54,7 @@
     </property>
     <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{510.0, 406.1015625}">
     </property>
-    <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="">
+    <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
         <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
@@ -73,7 +73,7 @@
         <property name="_location" class="ptolemy.kernel.util.Location" value="[-25.0, 705.0]">
         </property>
     </property>
-    <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="">
+    <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="$epistemicsUrl">
         <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
@@ -772,6 +772,25 @@
             <display name="Encoding Self"/>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[275.0, 310.0]">
             </property>
+            <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[5.0, 155.0]">
+                </property>
+            </property>
             <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
                 <display name="Features"/>
@@ -846,7 +865,7 @@
             </port>
             <entity name="ethics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
                 <display name="Ethics"/>
-                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="$dataDir/features_self.json">
                     <display name="Lookup file"/>
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 10.0]">
@@ -854,7 +873,7 @@
             </entity>
             <entity name="affordances" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
                 <display name="Affordances"/>
-                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="$dataDir/features_self.json">
                     <display name="Lookup file"/>
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 120.0]">
@@ -862,7 +881,7 @@
             </entity>
             <entity name="aesthetics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
                 <display name="Aesthetics"/>
-                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="$dataDir/features_self.json">
                     <display name="Lookup file"/>
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[235.0, 275.0]">
@@ -870,7 +889,7 @@
             </entity>
             <entity name="epistemics" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder">
                 <display name="Epistemics"/>
-                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="examples/lookup_example.json">
+                <property name="fileNameParameter" class="ptolemy.data.expr.Parameter" value="$dataDir/features_self.json">
                     <display name="Lookup file"/>
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 405.0]">
@@ -1121,6 +1140,12 @@
         </entity>
         <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector">
             <display name="Epistemics Connector"/>
+            <property name="epistemicsUrlParameter" class="ptolemy.data.expr.Parameter" value="$epistemicsUrl">
+                <display name="Epistemics Url"/>
+            </property>
+            <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
+                <display name="Data Directory"/>
+            </property>
             <property name="_location" class="ptolemy.kernel.util.Location" value="[220.0, 380.0]">
             </property>
         </entity>
