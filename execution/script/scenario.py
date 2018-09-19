@@ -47,7 +47,7 @@ def run_scenario(scenario, template_dir,
             logger.info("Execute " + step)
             logger.debug("Execute " + str(command))
             logger.debug("Output: " + file.name)
-            subprocess.run(command, stdout=file)
+            subprocess.call(command, stdout=file)
 
 
 def is_step(scenario_path, dir, step_prefix):
@@ -59,7 +59,11 @@ def is_step(scenario_path, dir, step_prefix):
 def mkdirs(*parts):
     path = os.path.join(*parts)
 
-    os.makedirs(path, exist_ok=True)
+    try:
+        os.makedirs(path)
+    except OSError:
+        # Ignore error if target exists
+        pass
 
     return path
 
