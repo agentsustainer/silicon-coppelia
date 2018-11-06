@@ -2,6 +2,8 @@
 <!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
     "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
 <entity name="silicon-coppelia" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="10.0.1_20141217">
+    </property>
     <property name="_location" class="ptolemy.kernel.util.Location" value="{590.0, 270.0}">
     </property>
     <property name="Encode" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
@@ -1728,11 +1730,11 @@
         </vertex>
     </relation>
     <relation name="relation28" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="{670.6671295166016, 495.0}">
+        <vertex name="vertex1" value="{670.0, 495.0}">
         </vertex>
     </relation>
     <relation name="relation29" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="{670.6671295166016, 610.0}">
+        <vertex name="vertex1" value="{670.0, 650.0}">
         </vertex>
     </relation>
     <relation name="relation30" class="ptolemy.actor.TypedIORelation">

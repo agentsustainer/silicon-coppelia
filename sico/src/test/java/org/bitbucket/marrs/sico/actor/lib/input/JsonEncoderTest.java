@@ -12,11 +12,11 @@ import ptolemy.data.StringToken;
 import ptolemy.data.Token;
 import ptolemy.kernel.util.KernelException;
 
-public class JsonInputTest extends ActorBaseTest {
+public class JsonEncoderTest extends ActorBaseTest {
 
     @Test
     public void test() throws KernelException {
-        JsonInput jsonInput = new JsonInput(getContainer(), "testSimilarity");
+        JsonEncoder jsonInput = new JsonEncoder(getContainer(), "testSimilarity");
 
         // Don't use normal quotes as the string in StringToken is escaped
         feedConstantInput(jsonInput, jsonInput.rawInput, new StringToken("[{"
