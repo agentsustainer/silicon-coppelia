@@ -6,11 +6,12 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
+import org.bitbucket.marrs.sico.actor.lib.input.JsonFileEncoder;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
-import ptolemy.actor.TypedIORelation;
+import ptolemy.actor.lib.Discard;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
@@ -28,16 +29,8 @@ public final class Encoding extends TypedCompositeActor {
 
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
-    private static final String FEATURE_RELATION = "featureRelation";
-
-    private static final String ETHICS_ENCODER = "ethics";
-    private static final String ETHICS_ENCODER_DISP = "Ethics";
-    private static final String AFFORDANCES_ENCODER = "affordances";
-    private static final String AFFORDANCES_ENCODER_DISP = "Affordances";
-    private static final String AESTHETICS_ENCODER = "aesthetics";
-    private static final String AESTHETICS_ENCODER_DISP = "Aesthetics";
-    private static final String EPISTEMICS_ENCODER = "epistemics";
-    private static final String EPISTEMICS_ENCODER_DISP = "Epistemics";
+    private static final String FEATURE_SINK = "featureSink";
+    private static final String FEATURE_SINK_DISP = "Discard";
 
     /**
      * Input for the features. The input expects a {@link BaseType#RECORD} with
@@ -105,12 +98,8 @@ public final class Encoding extends TypedCompositeActor {
      */
     public TypedIOPort epistemicsOutputTotal;
 
-    public TypedIORelation featureRelation;
-
-    public DomainEncoder ethicsEncoder;
-    public DomainEncoder affordancesEncoder;
-    public DomainEncoder aestheticsEncoder;
-    public DomainEncoder epistemicsEncoder;
+    public JsonFileEncoder jsonFileEncoder;
+    public Discard featureSink;
 
     public Encoding(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
@@ -126,8 +115,8 @@ public final class Encoding extends TypedCompositeActor {
         this.featuresInput = createRecordInputPort(this, FEATURES_IN);
         this.featuresInput.setDisplayName(FEATURES_IN_DISP);
 
-        this.featureRelation = new TypedIORelation(this, FEATURE_RELATION);
-        this.featuresInput.link(featureRelation);
+        this.featureSink = new Discard(this, FEATURE_SINK);
+        this.featureSink.setDisplayName(FEATURE_SINK_DISP);
 
         this.ethicsOutput = createRecordOutputPort(this, DomainPort.ETHICS.outputName);
         this.ethicsOutput.setDisplayName(DomainPort.ETHICS.outputDisplayName);
@@ -149,27 +138,13 @@ public final class Encoding extends TypedCompositeActor {
         this.epistemicsOutputTotal = createTypedOutputPort(this, DomainPort.EPISTEMICS.outputNameTotal, FUZZY_WEIGHT);
         this.epistemicsOutputTotal.setDisplayName(DomainPort.EPISTEMICS.outputDisplayNameTotal);
 
-        this.ethicsEncoder = new LookupDomainEncoder(this, ETHICS_ENCODER);
-        this.ethicsEncoder.setDisplayName(ETHICS_ENCODER_DISP);
-        this.affordancesEncoder = new LookupDomainEncoder(this, AFFORDANCES_ENCODER);
-        this.affordancesEncoder.setDisplayName(AFFORDANCES_ENCODER_DISP);
-        this.aestheticsEncoder = new LookupDomainEncoder(this, AESTHETICS_ENCODER);
-        this.aestheticsEncoder.setDisplayName(AESTHETICS_ENCODER_DISP);
-        this.epistemicsEncoder = new LookupDomainEncoder(this, EPISTEMICS_ENCODER);
-        this.epistemicsEncoder.setDisplayName(EPISTEMICS_ENCODER_DISP);
+        this.jsonFileEncoder = new JsonFileEncoder(this, "jsonFileEncoder");
 
-        this.ethicsEncoder.getFeatureInput().link(featureRelation);
-        this.affordancesEncoder.getFeatureInput().link(featureRelation);
-        this.aestheticsEncoder.getFeatureInput().link(featureRelation);
-        this.epistemicsEncoder.getFeatureInput().link(featureRelation);
+        connect(this.featuresInput, this.featureSink.input);
 
-        connect(ethicsOutput, ethicsEncoder.getOutput());
-        connect(ethicsOutputTotal, ethicsEncoder.getOutputAggregate());
-        connect(affordancesOutput, affordancesEncoder.getOutput());
-        connect(affordancesOutputTotal, affordancesEncoder.getOutputAggregate());
-        connect(aestheticsOutput, aestheticsEncoder.getOutput());
-        connect(aestheticsOutputTotal, aestheticsEncoder.getOutputAggregate());
-        connect(epistemicsOutput, epistemicsEncoder.getOutput());
-        connect(epistemicsOutputTotal, epistemicsEncoder.getOutputAggregate());
+        connect(ethicsOutput, jsonFileEncoder.ethicsOutput);
+        connect(affordancesOutput, jsonFileEncoder.affordancesOutput);
+        connect(aestheticsOutput, jsonFileEncoder.aestheticsOutput);
+        connect(epistemicsOutput, jsonFileEncoder.epistemicsOutput);
     }
 }
