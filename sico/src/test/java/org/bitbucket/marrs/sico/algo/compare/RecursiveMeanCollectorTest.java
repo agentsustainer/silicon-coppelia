@@ -1,7 +1,6 @@
 package org.bitbucket.marrs.sico.algo.compare;
 
 import static junit.framework.Assert.assertEquals;
-import static org.bitbucket.marrs.sico.algo.util.RecursiveMeanCollector.RECURSIVE_MEAN;
 
 import java.util.stream.Stream;
 
@@ -19,7 +18,7 @@ public class RecursiveMeanCollectorTest {
 
     @Before
     public void setupCollector() {
-        weightMeanCollector = RECURSIVE_MEAN;
+        weightMeanCollector = RecursiveMeanCollector.INSTANCE;
     }
 
     @Test

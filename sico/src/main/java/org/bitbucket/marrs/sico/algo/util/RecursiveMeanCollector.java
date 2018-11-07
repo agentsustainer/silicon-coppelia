@@ -14,7 +14,7 @@ import java.util.stream.Collector;
 import com.google.common.collect.ImmutableSet;
 
 public enum RecursiveMeanCollector implements Collector<Double, List<Double>, Double> {
-    RECURSIVE_MEAN;
+    INSTANCE;
 
     @Override
     public Supplier<List<Double>> supplier() {

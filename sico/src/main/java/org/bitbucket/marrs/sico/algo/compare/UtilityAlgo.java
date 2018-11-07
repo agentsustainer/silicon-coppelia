@@ -45,7 +45,8 @@ public final class UtilityAlgo {
 
             allTransitions.addAll(transitions);
 
-            UtilityResult.FeatureEntry utilityResult = UtilityFunction.INSTANCE.calculate(transitions);
+            UtilityResult.FeatureEntry utilityResult = UtilityFunction.AVG.calculate(transitions);
+//            UtilityResult.FeatureEntry utilityResult = UtilityFunction.RECURSIVE_MEAN.calculate(transitions);
             featureUtilities.put(featureName, utilityResult);
             maxActionNames.add(utilityResult.getMaxUtilityAction());
         }

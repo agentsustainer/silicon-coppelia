@@ -10,7 +10,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.1724794216029608">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.03027343749943, 418.82016470918705}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0302734374993, 418.82016470918705}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -190,7 +190,7 @@
         </port>
         <port name="Ethics" class="ptolemy.actor.TypedIOPort">
             <property name="input"/>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="{-52.0, 355.60264587402344}">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[-50.0, 370.0]">
             </property>
             <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
             </property>
@@ -341,7 +341,7 @@
             </property>
             <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.2984606107304997">
             </property>
-            <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{303.25330668604647, 213.0229015261628}">
+            <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{303.2533066860465, 213.0229015261628}">
             </property>
             <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
                 <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
@@ -359,7 +359,7 @@
                 </property>
                 <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="[-8.666999816894531, 240.0009536743164]">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[-20.0, 240.0]">
                 </property>
             </property>
             <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="$epistemicsUrl">
@@ -827,13 +827,13 @@
         <relation name="relation" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="[385.0, 375.0]">
+            <vertex name="vertex1" value="[385.0, 370.0]">
             </vertex>
         </relation>
         <relation name="relation2" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{583.6671295166016, 195.6015625}">
+            <vertex name="vertex1" value="{580.0, 195.0}">
             </vertex>
         </relation>
         <relation name="relation3" class="ptolemy.actor.TypedIORelation">
@@ -845,7 +845,7 @@
         <relation name="relation4" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{593.6671295166016, 185.6015625}">
+            <vertex name="vertex1" value="{595.0, 185.0}">
             </vertex>
         </relation>
         <relation name="relation5" class="ptolemy.actor.TypedIORelation">
@@ -891,31 +891,31 @@
         <relation name="relation12" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{300.0, 375.0}">
+            <vertex name="vertex1" value="[300.0, 370.0]">
             </vertex>
         </relation>
         <relation name="relation13" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{308.66712951660156, 500.6015625}">
+            <vertex name="vertex1" value="[310.0, 500.0]">
             </vertex>
         </relation>
         <relation name="relation14" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{330.0, 395.0}">
+            <vertex name="vertex1" value="[330.0, 405.0]">
             </vertex>
         </relation>
         <relation name="relation15" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{338.66712951660156, 490.6015625}">
+            <vertex name="vertex1" value="[340.0, 450.0]">
             </vertex>
         </relation>
         <relation name="relation17" class="ptolemy.actor.TypedIORelation">
             <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
             </property>
-            <vertex name="vertex1" value="{498.66712951660156, 395.6015625}">
+            <vertex name="vertex1" value="[500.0, 405.0]">
             </vertex>
         </relation>
         <relation name="relation18" class="ptolemy.actor.TypedIORelation">
@@ -954,23 +954,23 @@
         </relation>
         <relation name="relation31" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation16" class="ptolemy.actor.TypedIORelation">
-        </relation>
         <relation name="relation20" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation16" class="ptolemy.actor.TypedIORelation">
         </relation>
         <link port="Features" relation="relation5"/>
         <link port="Aesthetics" relation="relation14"/>
         <link port="Ethics" relation="relation12"/>
         <link port="Epistemics" relation="relation15"/>
         <link port="Affordances" relation="relation13"/>
-        <link port="Action" relation="relation8"/>
+        <link port="Action" relation="relation16"/>
         <link port="Relevance" relation="relation11"/>
         <link port="Valence" relation="relation10"/>
         <link port="Relevance total" relation="relation20"/>
         <link port="Valence total" relation="relation22"/>
         <link port="Similarity" relation="relation9"/>
         <link port="Similarity total" relation="relation31"/>
-        <link port="Use intentions" relation="relation16"/>
+        <link port="Use intentions" relation="relation8"/>
         <link port="Use Intentions total" relation="relation28"/>
         <link port="Tradeoff total" relation="relation29"/>
         <link port="Tradeoff" relation="relation30"/>
