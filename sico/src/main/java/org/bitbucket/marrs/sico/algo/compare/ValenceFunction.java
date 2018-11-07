@@ -25,12 +25,12 @@ public enum ValenceFunction {
         Map<Integer, Optional<Double>> totalTransitionWeight = transitions.stream().collect(
                 groupingBy(this::valenceSignature, mapping(this::ruleStrength, maxBy(naturalOrder()))));
 
-        double featureStrenght = max(aidWeight, obstacleWeight);
+        double featureStrength = max(aidWeight, obstacleWeight);
 
         double positiveWeight = totalTransitionWeight.containsKey(1) ?
-                min(featureStrenght, totalTransitionWeight.get(1).get()) : 0.0;
+                min(featureStrength, totalTransitionWeight.get(1).get()) : 0.0;
         double negativeWeight = totalTransitionWeight.containsKey(-1) ?
-                min(featureStrenght, totalTransitionWeight.get(-1).get()) : 0.0;
+                min(featureStrength, totalTransitionWeight.get(-1).get()) : 0.0;
 
         return new ValenceResult(positiveWeight, negativeWeight);
     }
