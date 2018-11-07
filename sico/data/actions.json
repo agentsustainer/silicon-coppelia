@@ -2,43 +2,43 @@
 "Weakness" : [ {
         "concept1": {
             "name" : "Weakness",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     }, {
         "concept1": {
             "name" : "Weakness",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     } ],
 "Money" : [ {
         "concept1": {
             "name" : "Money",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     }, {
         "concept1": {
             "name" : "action_3",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "Money",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     } ]
 }

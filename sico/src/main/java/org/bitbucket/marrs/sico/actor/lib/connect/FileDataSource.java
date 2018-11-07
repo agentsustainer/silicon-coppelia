@@ -45,7 +45,7 @@ final class FileDataSource implements DataSource {
     @SuppressWarnings("serial")
     private static final Type ASSOCIATION_META_MAP_TYPE = new TypeToken<Map<String, List<AssociationMeta>>>() {/**/}.getType();
 
-    private static final String ASSOCIATRION_KEY_FORMAT = "[%s,%s]";
+    private static final String ASSOCIATION_KEY_FORMAT = "[%s,%s]";
 
     private static final String ACTION_TYPE_RELATION = "action_type";
     private static final String GOAL_TYPE_RELATION = "goal_ambition";
@@ -98,14 +98,14 @@ final class FileDataSource implements DataSource {
 
     @Override
     public AssociationMeta queryActionGoalMeta(String actionName, String goalName) throws IllegalActionException {
-        String key = String.format(ASSOCIATRION_KEY_FORMAT, actionName, goalName);
+        String key = String.format(ASSOCIATION_KEY_FORMAT, actionName, goalName);
 
         return actionGoalsMetaLookup.get(key)
-                .orElseThrow(() -> new IllegalActionException("No metadata for " + actionName + ", " + goalName))
+                .orElseThrow(() -> new IllegalActionException("No metadata for " + key))
                 .stream()
                 .filter(m -> m.getRelation().equalsIgnoreCase(TRANSITION_WEIGTH_RELATION))
                 .findFirst()
-                .orElseThrow(() -> new IllegalActionException("No metadata with relation " + TRANSITION_WEIGTH_RELATION + " for " + actionName + ", " + goalName));
+                .orElseThrow(() -> new IllegalActionException("No metadata with relation " + TRANSITION_WEIGTH_RELATION + " for " + key));
     }
 
     @Override
