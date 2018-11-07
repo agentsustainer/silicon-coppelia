@@ -15,7 +15,7 @@ def run_scenario(scenario, template_dir,
         output_dir='generated',
         step_prefix='step',
         sico_bin='../sico',
-        model='silicon-coppelia.json.xml'):
+        model='silicon-coppelia.pub.xml'):
     scenario_path = os.path.abspath(scenario)
     template_path = os.path.abspath(template_dir)
     output_path = os.path.abspath(os.path.join(scenario_path, output_dir))
@@ -75,7 +75,7 @@ if __name__ == '__main__':
     ch.setFormatter(formatter)
     logger.addHandler(ch)
 
-    run_scenario('../scenarios/scenario_1', '../scenarios/scenario_1/data_template',
+    run_scenario('../scenarios/pub_example', '../scenarios/pub_example/data_template',
             sico_bin = "/Users/tkb/automatic/workspaces/java/sico/sico-bin")
 # input: scenario name
 # do:

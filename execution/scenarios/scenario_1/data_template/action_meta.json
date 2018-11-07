@@ -2,7 +2,7 @@
 "$ACTION_POS_1" : [ {
         "concept": {
             "name" : "$ACTION_POS_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "positive"
@@ -10,7 +10,7 @@
 "$ACTION_NEG_1" : [ {
         "concept": {
             "name" : "$ACTION_NEG_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "negative"
@@ -18,7 +18,7 @@
 "$ACTION_AVOID_1" : [ {
         "concept": {
             "name" : "$ACTION_AVOID_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "avoid"
@@ -26,7 +26,7 @@
 "$ACTION_POS_2" : [ {
         "concept": {
             "name" : "$ACTION_POS_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "positive"
@@ -34,7 +34,7 @@
 "$ACTION_NEG_2" : [ {
         "concept": {
             "name" : "$ACTION_NEG_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "negative"
@@ -42,7 +42,7 @@
 "$ACTION_AVOID_2" : [ {
         "concept": {
             "name" : "$ACTION_AVOID_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "avoid"

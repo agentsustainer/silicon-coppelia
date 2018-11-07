@@ -2,7 +2,7 @@
 "$GOAL_1" : [ {
         "concept": {
             "name" : "$GOAL_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "goal_ambition",
         "value": "$GOAL_1_AMBITION"
@@ -10,7 +10,7 @@
 "$GOAL_2" : [ {
         "concept": {
           "name" : "$GOAL_2",
-          "truthValue" : 0.9
+          "truthValue" : 1.0
         },
         "relation": "goal_ambition",
         "value": "$GOAL_2_AMBITION"
