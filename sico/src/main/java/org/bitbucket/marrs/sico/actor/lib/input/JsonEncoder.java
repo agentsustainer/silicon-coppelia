@@ -61,8 +61,9 @@ public final class JsonEncoder extends TypedAtomicActor {
     public void fire() throws IllegalActionException {
         super.fire();
 
+        String jsonInput = null;
         try {
-            String jsonInput = normalize(rawInput.get(0).toString());
+            jsonInput = normalize(rawInput.get(0).toString());
 
             Map<String, Token> featureWeights = new HashMap<>();
             Map<String, Token> aestheticsWeights = new HashMap<>();
@@ -87,7 +88,7 @@ public final class JsonEncoder extends TypedAtomicActor {
             epistemicsOutput.send(0, new RecordToken(epistemicsWeights));
             affordancesOutput.send(0, new RecordToken(affordancesWeights));
         } catch (Exception e) {
-            throw new IllegalActionException(e.getMessage());
+            throw new IllegalActionException(this, e, "Error parsing JSON: " + jsonInput);
         }
     }
 

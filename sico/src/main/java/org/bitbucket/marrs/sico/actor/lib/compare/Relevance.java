@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -8,17 +9,18 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
+import org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator;
 import org.bitbucket.marrs.sico.algo.compare.RelevanceAlgo;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
+import com.google.common.collect.ImmutableList;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 
 import ptolemy.actor.TypedIOPort;
-import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
 import ptolemy.data.StringToken;
 import ptolemy.data.Token;
@@ -35,6 +37,8 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
 
     public static final int MODEL_DIM = 7;
 
+    private static final String FEATURES_IN = "features";
+    private static final String FEATURES_IN_DISP = "Features";
     private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
     private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";
     private static final String ACTION_IN = "actionInput";
@@ -43,6 +47,17 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     private static final String ACTION_TO_GOAL_IN_DISP = "Action - Goals";
     private static final String GOAL_IN = "goalInput";
     private static final String GOAL_IN_DISP = "Goals";
+
+    /**
+     * Input port for feature - action associations. The port is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
+     */
+    public TypedIOPort featuresInput;
 
     /**
      * Input port for feature - action associations. The port is of type
@@ -96,16 +111,19 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     public TypedIOPort goalInput;
 
     public Relevance(Workspace workspace) throws IllegalActionException, NameDuplicationException {
-        super(workspace);
+        super(workspace, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, FUZZY_WEIGHT);
         init();
     }
 
     public Relevance(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name);
+        super(container, name, ImmutableList.of(FEATURES_IN), FUZZY_WEIGHT, FUZZY_WEIGHT);
         init();
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
+        featuresInput = getInput(0);
+        featuresInput.setDisplayName(FEATURES_IN_DISP);
+
         featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_IN);
         featureToActionInput.setDisplayName(FEATURE_TO_ACTION_IN_DISP);
 
@@ -143,9 +161,8 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     }
 
     @Override
-    protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
-        return new DoubleToken(0.0);
-//        return new FuzzyWeightToken(outputs.stream().map(FuzzyWeightToken::getPositiveWeight).max(naturalOrder()).orElse(0.0), 0.0);
+    protected FuzzyWeightToken aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
+        return FuzzyWeightCalculator.calculateMax(outputs);
     }
 
     private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {

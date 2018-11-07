@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.algo.compare;
 
 import static java.lang.Math.abs;
+import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.Comparator.naturalOrder;
 import static java.util.stream.Collectors.groupingBy;
@@ -34,7 +35,8 @@ public enum IrrelevanceFunction {
     }
 
     private double affects(ActionGoalTransition transition) {
-        return abs(transition.getWeight());
+        return max(abs(transition.getTransitionWeight().getPositiveWeight()),
+                abs(transition.getTransitionWeight().getNegativeWeight()));
     }
 
     private double and(double val1, double val2) {

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.DoubleStream;
 
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.selemca.entity.Association;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.Concept;
@@ -65,18 +66,20 @@ public final class ActionGoalTransition {
         return new ActionType(action.getName(), actionType);
     }
 
-    public double getWeight() {
-        return transitionWeight;
+    public FuzzyWeight getTransitionWeight() {
+        return transitionWeight > 0 ?
+                new FuzzyWeight(transitionWeight, 0.0) :
+                new FuzzyWeight(0.0, -transitionWeight);
     }
 
     public double getGoalAmbition() {
         return goalAmbition;
     }
 
-	public static final class ActionType extends ArrayList<String> {
-		private static final long serialVersionUID = 1L;
+    public static final class ActionType extends ArrayList<String> {
+        private static final long serialVersionUID = 1L;
 
-		public ActionType(String name, String type) {
+        public ActionType(String name, String type) {
             super(2);
             add(name);
             add(type);
@@ -89,5 +92,12 @@ public final class ActionGoalTransition {
         public String getType() {
             return get(1);
         }
+    }
+
+    @Override
+    public String toString() {
+        return "ActionGoalTransition [action=" + action + ", goal=" + goal + ", truthValue=" + truthValue
+                + ", actionType=" + actionType + ", transitionWeight=" + transitionWeight + ", goalAmbition="
+                + goalAmbition + "]";
     }
 }

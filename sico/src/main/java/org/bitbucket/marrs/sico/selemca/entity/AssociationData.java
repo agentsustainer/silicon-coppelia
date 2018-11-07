@@ -33,4 +33,9 @@ public final class AssociationData {
 
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "AssociationData [association=" + association + ", metadata=" + metadata + "]";
+    }
 }

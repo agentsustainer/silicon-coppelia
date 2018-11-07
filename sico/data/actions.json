@@ -1,42 +1,52 @@
 {
-"Weakness" : [ {
+"lost 10$" : [ {
         "concept1": {
-            "name" : "Weakness",
+            "name" : "lost 10$",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "action_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     }, {
         "concept1": {
-            "name" : "Weakness",
+            "name" : "lost 10$",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "action_2",
+            "name" : "keep",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "lost 10$",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "ignore",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     } ],
-"Money" : [ {
+"blond hair" : [ {
         "concept1": {
-            "name" : "Money",
+            "name" : "blond hair",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "action_1",
+            "name" : "approach",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     }, {
         "concept1": {
-            "name" : "action_3",
+            "name" : "blond hair",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "Money",
+            "name" : "avoid",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0

@@ -36,11 +36,15 @@ public enum ValenceFunction {
     }
 
     private int valenceSignature(ActionGoalTransition transition) {
-        return (int) signum(transition.getWeight() * transition.getGoalAmbition() * transition.getTruthValue());
+        double transitionWeight = transition.getTransitionWeight().getPositiveWeight() - transition.getTransitionWeight().getNegativeWeight();
+
+        return (int) signum(transitionWeight * transition.getGoalAmbition() * transition.getTruthValue());
     }
 
     private Double ruleStrength(ActionGoalTransition transition) {
-        return absMin(transition.getWeight(), transition.getGoalAmbition(), transition.getTruthValue());
+        double transitionWeight = transition.getTransitionWeight().getPositiveWeight() - transition.getTransitionWeight().getNegativeWeight();
+
+        return absMin(transitionWeight, transition.getGoalAmbition(), transition.getTruthValue());
     }
 
     private double absMin(double... values) {

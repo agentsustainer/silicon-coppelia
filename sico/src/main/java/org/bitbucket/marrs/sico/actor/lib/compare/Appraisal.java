@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
@@ -9,6 +10,7 @@ import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
+import ptolemy.actor.lib.Discard;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
@@ -51,12 +53,22 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String VALENCE_ACTOR_DISP = "Valence";
     private static final String CONNECTOR = "connector";
     private static final String CONNECTOR_DISP = "Epistemics connector";
+    private static final String ETHICS_DISCARD_ACTOR = "ethicssink";
+    private static final String ETHICS_DISCARD_ACTOR_DISP = "ethicssink";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}
      * with values of type {@link BaseType#DOUBLE}.
      */
     public TypedIOPort featuresInput;
+
+    /**
+     * Input port for the encoded values of the features in the ethics
+     * domain. The input port is of type {@link BaseType#RECORD} with values of
+     * type {@link FuzzyWeightType} containing the encoded weights of the
+     * ethics domains.
+     */
+    public TypedIOPort ethicsInput;
 
     /**
      * Input port for the encoded values of the features in the affordances
@@ -101,6 +113,7 @@ public final class Appraisal extends TypedCompositeActor {
     public Utility utility;
     public Relevance relevance;
     public Valence valence;
+    public Discard ethicsSink;
 
     public Appraisal(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
@@ -115,6 +128,9 @@ public final class Appraisal extends TypedCompositeActor {
     private void init() throws IllegalActionException, NameDuplicationException {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
+
+        ethicsInput = createRecordInputPort(this, ETHICS.inputName);
+        ethicsInput.setDisplayName(ETHICS.inputDisplayName);
 
         affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
@@ -146,7 +162,11 @@ public final class Appraisal extends TypedCompositeActor {
         valence = new Valence(this, VALENCE_ACTOR);
         valence.setDisplayName(VALENCE_ACTOR_DISP);
 
-        connect(featuresInput, dataConnector.featuresInput);
+        ethicsSink = new Discard(this, ETHICS_DISCARD_ACTOR);
+        ethicsSink.setDisplayName(ETHICS_DISCARD_ACTOR_DISP);
+
+        ComponentRelation featureConnection = connect(featuresInput, relevance.featuresInput);
+
         ComponentRelation featureToActionConn = connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
         ComponentRelation actionConn = connect(dataConnector.actionOutput, utility.actionInput);
         ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
@@ -158,6 +178,7 @@ public final class Appraisal extends TypedCompositeActor {
         connect(valence.output, valenceOutput);
         connect(valence.outputAggregate, valenceOutputTotal);
 
+        dataConnector.featuresInput.link(featureConnection);
         relevance.featureToActionInput.link(featureToActionConn);
         relevance.actionInput.link(actionConn);
         relevance.actionToGoalInput.link(actionToGoalConn);
@@ -166,5 +187,7 @@ public final class Appraisal extends TypedCompositeActor {
         connect(relevance.outputAggregate, relevanceOutputTotal);
 
         maxUtilityActionsOutput.link(maxUtilityActionConn);
+
+        connect(ethicsInput, ethicsSink.input);
     }
 }
