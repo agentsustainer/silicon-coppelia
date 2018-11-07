@@ -1,32 +1,18 @@
 {
-"goal_1" : [ {
+"social contacts" : [ {
         "concept": {
-            "name" : "goal_1",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "relation": "goal_ambition",
         "value": "0.5"
-    }, {
-        "concept": {
-            "name" : "goal_1",
-            "truthValue" : 1.0
-        },
-        "relation": "other",
-        "value": ""
     } ],
-"goal_2" : [ {
+"prosperity" : [ {
         "concept": {
-            "name" : "goal_2",
-            "truthValue" : 1.0
-        },
-        "relation": "some",
-        "value": ""
-    }, {
-        "concept": {
-            "name" : "goal_3",
-            "truthValue" : 1.0
+          "name" : "prosperity",
+          "truthValue" : 1.0
         },
         "relation": "goal_ambition",
-        "value": "0.5"
+        "value": "0.75"
     } ]
 }

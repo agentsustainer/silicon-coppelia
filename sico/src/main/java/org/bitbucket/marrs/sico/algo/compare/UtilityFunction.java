@@ -39,7 +39,13 @@ public enum UtilityFunction {
 
     private double calculateUtility(Map.Entry<?, List<ActionGoalTransition>> transitionEntry) {
         return transitionEntry.getValue().stream()
-                .map(transition -> transition.getWeight() * transition.getGoalAmbition())
+                .map(this::calculateUtility)
                 .collect(RECURSIVE_MEAN);
+    }
+
+    private double calculateUtility(ActionGoalTransition transition) {
+        return transition.getGoalAmbition()
+                * (transition.getTransitionWeight().getPositiveWeight()
+                        - transition.getTransitionWeight().getNegativeWeight());
     }
 }

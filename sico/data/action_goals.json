@@ -1,53 +1,105 @@
 {
-"action_1" : [ {
+"return" : [ {
         "concept1": {
-            "name" : "action_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_1",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     }, {
         "concept1": {
-            "name" : "action_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_2",
+            "name" : "prosperity",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     } ],
-"action_2" : [ {
+"keep" : [ {
         "concept1": {
-            "name" : "goal_3",
+            "name" : "keep",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "action_2",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     }, {
         "concept1": {
-            "name" : "action_2",
+            "name" : "keep",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_2",
+            "name" : "prosperity",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0
     } ],
-"action_3" : [ {
+"ignore" : [ {
         "concept1": {
-            "name" : "action_3",
+            "name" : "ignore",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_4",
+            "name" : "social contacts",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "ignore",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"approach" : [ {
+        "concept1": {
+            "name" : "approach",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "social contacts",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "approach",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"avoid" : [ {
+        "concept1": {
+            "name" : "avoid",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "social contacts",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "avoid",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0

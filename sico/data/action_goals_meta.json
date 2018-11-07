@@ -1,73 +1,122 @@
 {
-"[action_1,goal_1]" : [ {
+"[return,social contacts]" : [ {
         "concept1": {
-            "name" : "goal_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "action_1",
-            "truthValue" : 1.0
-        },
-        "relation" : "other",
-        "value" : ""
-    }, {
-        "concept1": {
-            "name" : "goal_1",
-            "truthValue" : 1.0
-        },
-        "concept2": {
-            "name" : "action_1",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : 0.9
+        "value" : 0.75
     } ],
-"[action_1,goal_2]" : [ {
+"[return,prosperity]" : [ {
         "concept1": {
-            "name" : "action_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_2",
+            "name" : "prosperity",
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : 0.9
+        "value" : -0.5
     } ],
-"[action_2,goal_2]" : [ {
+"[keep,social contacts]" : [ {
         "concept1": {
-            "name" : "action_2",
+            "name" : "keep",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_2",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : 0.9
+        "value" : -1.0
     } ],
-"[action_2,goal_3]" : [ {
+"[keep,prosperity]" : [ {
         "concept1": {
-            "name" : "action_2",
+            "name" : "keep",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_3",
+            "name" : "prosperity",
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : 0.9
+        "value" : 1.0
     } ],
-"[action_3,goal_4]" : [ {
+"[ignore,social contacts]" : [ {
         "concept1": {
-            "name" : "action_3",
+            "name" : "ignore",
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "goal_4",
+            "name" : "social contacts",
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : 0.9
+        "value" : 0.0
+    } ],
+"[ignore,prosperity]" : [ {
+        "concept1": {
+            "name" : "ignore",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[approach,social contacts]" : [ {
+        "concept1": {
+            "name" : "approach",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "social contacts",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.5
+    } ],
+"[approach,prosperity]" : [ {
+        "concept1": {
+            "name" : "approach",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : -0.25
+    } ],
+"[avoid,social contacts]" : [ {
+        "concept1": {
+            "name" : "avoid",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "social contacts",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[avoid,prosperity]" : [ {
+        "concept1": {
+            "name" : "avoid",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "prosperity",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
     } ]
 }

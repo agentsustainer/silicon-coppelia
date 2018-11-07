@@ -67,7 +67,13 @@ public final class JsonFileLookup<T, A> {
             throw new JsonFileException("Could not read file \"" + filePath + "\". Please specify a file containing JSON lookup data.", e);
         }
 
-        Map<String, A> rawLookupMap = GSON.fromJson(lookupJSON, valueType);
+        Map<String, A> rawLookupMap;
+        try {
+            rawLookupMap = GSON.fromJson(lookupJSON, valueType);
+        } catch (Exception e) {
+            throw new RuntimeException("Could not parse JSON: " + lookupJSON, e);
+        }
+
         if (valueTransformation != null) {
             lookupMap = rawLookupMap.entrySet().stream()
                     .collect(toMap(Entry::getKey, this::transformValue));

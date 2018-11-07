@@ -112,9 +112,7 @@
             "truthValue" : 1.0
         },
         "relation": "features",
-        "value": "{
-                \"Money\" : 0.0
-            }"
+        "value": "{}"
     }, {
         "concept": {
             "name" : "self",

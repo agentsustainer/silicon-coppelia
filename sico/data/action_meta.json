@@ -1,32 +1,42 @@
 {
-"action_1" : [ {
+"return" : [ {
         "concept": {
-            "name" : "action_1",
+            "name" : "return",
             "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "positive"
-    }, {
+    } ],
+"keep" : [ {
         "concept": {
-            "name" : "action_1",
+            "name" : "keep",
             "truthValue" : 1.0
         },
-        "relation": "other",
-        "value": ""
+        "relation": "action_type",
+        "value": "negative"
     } ],
-"action_2" : [ {
+"ignore" : [ {
         "concept": {
-            "name" : "action_2",
+            "name" : "ignore",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "do nothting"
+    } ],
+"approach" : [ {
+        "concept": {
+            "name" : "approach",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "positive"
+    } ],
+"avoid" : [ {
+        "concept": {
+            "name" : "avoid",
             "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "avoid"
-    }, {
-        "concept": {
-            "name" : "action_2",
-            "truthValue" : 1.0
-        },
-        "relation": "other",
-        "value": ""
     } ]
 }
