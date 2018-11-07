@@ -10,7 +10,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.1724794216029608">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0302734375001, 403.82016470918694}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0302734375001, 418.82016470918694}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -80,15 +80,15 @@
         </property>
     </property>
     <entity name="CompositeActor" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="{425.0, 250.0}">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[530.0, 250.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 23, 1440, 877}, maximized=true}">
         </property>
         <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1206, 767]">
         </property>
-        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.5625">
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0450050149369627">
         </property>
-        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{603.0, 383.4999999999999}">
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{507.2460576287979, 400.40234375}">
         </property>
         <property name="Encode" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
             <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
@@ -1977,7 +1977,7 @@
         </port>
     </entity>
     <entity name="OutputWriter" class="ptolemy.actor.TypedCompositeActor">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="{815.0, 250.0}">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[815.0, 250.0]">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
         </property>
@@ -2287,7 +2287,7 @@
         <link port="RecordAssembler.Action" relation="relation15"/>
     </entity>
     <entity name="JsonFileEncoder" class="org.bitbucket.marrs.sico.actor.lib.input.JsonFileEncoder">
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[240.0, 250.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[345.0, 250.0]">
         </property>
         <property name="input" class="ptolemy.data.expr.StringParameter" value="$input">
             <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
@@ -2398,19 +2398,19 @@
         </vertex>
     </relation>
     <relation name="relation15" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[660.0, 90.0]">
-        </vertex>
-    </relation>
-    <relation name="relation16" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[660.0, 135.0]">
-        </vertex>
-    </relation>
-    <relation name="relation17" class="ptolemy.actor.TypedIORelation">
         <vertex name="vertex1" value="[660.0, 105.0]">
         </vertex>
     </relation>
-    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
+    <relation name="relation16" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[660.0, 150.0]">
+        </vertex>
+    </relation>
+    <relation name="relation17" class="ptolemy.actor.TypedIORelation">
         <vertex name="vertex1" value="[660.0, 120.0]">
+        </vertex>
+    </relation>
+    <relation name="relation18" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex1" value="[660.0, 135.0]">
         </vertex>
     </relation>
     <relation name="relation11" class="ptolemy.actor.TypedIORelation">
@@ -2422,11 +2422,11 @@
         </vertex>
     </relation>
     <relation name="relation14" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[660.0, 150.0]">
+        <vertex name="vertex1" value="[660.0, 165.0]">
         </vertex>
     </relation>
     <relation name="relation24" class="ptolemy.actor.TypedIORelation">
-        <vertex name="vertex1" value="[660.0, 165.0]">
+        <vertex name="vertex1" value="[660.0, 180.0]">
         </vertex>
     </relation>
     <relation name="relation6" class="ptolemy.actor.TypedIORelation">
@@ -2461,9 +2461,9 @@
     <link port="CompositeActor.Engagement total" relation="relation11"/>
     <link port="ActionMonitor.input" relation="relation21"/>
     <link port="Input.input" relation="relation6"/>
-    <link port="OutputWriter.Relevance" relation="relation17"/>
+    <link port="OutputWriter.Relevance" relation="relation15"/>
     <link port="OutputWriter.RelevanceTotal" relation="relation18"/>
-    <link port="OutputWriter.Valence" relation="relation15"/>
+    <link port="OutputWriter.Valence" relation="relation17"/>
     <link port="OutputWriter.ValenceTotal" relation="relation16"/>
     <link port="OutputWriter.Similarity" relation="relation14"/>
     <link port="OutputWriter.SimilarityTotal" relation="relation24"/>

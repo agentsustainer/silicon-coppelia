@@ -2,54 +2,54 @@
 "action_1" : [ {
         "concept1": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     }, {
         "concept1": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     } ],
 "action_2" : [ {
         "concept1": {
             "name" : "goal_3",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     }, {
         "concept1": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     } ],
 "action_3" : [ {
         "concept1": {
             "name" : "action_3",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_4",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
-        "truthValue" : 0.9
+        "truthValue" : 1.0
     } ]
 }

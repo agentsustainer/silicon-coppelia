@@ -57,7 +57,7 @@ public class FeatureInfo {
 
 	private void validate(Double weightValue) {
 		checkNotNull(weightValue);
-		checkState(weightValue >= 0.0 && weightValue <= 1.0);
+		checkState(weightValue >= 0.0 && weightValue <= 1.0, "Illegal weight value: " + weightValue);
 	}
 
 	public String getName() {

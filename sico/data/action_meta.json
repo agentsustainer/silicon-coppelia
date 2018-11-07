@@ -2,14 +2,14 @@
 "action_1" : [ {
         "concept": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "positive"
     }, {
         "concept": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "other",
         "value": ""
@@ -17,14 +17,14 @@
 "action_2" : [ {
         "concept": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "action_type",
         "value": "avoid"
     }, {
         "concept": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation": "other",
         "value": ""

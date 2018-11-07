@@ -2,22 +2,22 @@
 "[action_1,goal_1]" : [ {
         "concept1": {
             "name" : "goal_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "other",
         "value" : ""
     }, {
         "concept1": {
             "name" : "goal_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "transition_weight",
         "value" : 0.9
@@ -25,11 +25,11 @@
 "[action_1,goal_2]" : [ {
         "concept1": {
             "name" : "action_1",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "transition_weight",
         "value" : 0.9
@@ -37,11 +37,11 @@
 "[action_2,goal_2]" : [ {
         "concept1": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "transition_weight",
         "value" : 0.9
@@ -49,11 +49,11 @@
 "[action_2,goal_3]" : [ {
         "concept1": {
             "name" : "action_2",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_3",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "transition_weight",
         "value" : 0.9
@@ -61,11 +61,11 @@
 "[action_3,goal_4]" : [ {
         "concept1": {
             "name" : "action_3",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "concept2": {
             "name" : "goal_4",
-            "truthValue" : 0.9
+            "truthValue" : 1.0
         },
         "relation" : "transition_weight",
         "value" : 0.9
