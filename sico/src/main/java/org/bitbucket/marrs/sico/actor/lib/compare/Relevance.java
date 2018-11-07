@@ -182,21 +182,4 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
 
         return result;
     }
-
-    public static final class RelevanceContext {
-        Map<String, Collection<AssociationData>> featureActionAssociations;
-        Map<String, ConceptMeta> actionMeta;
-        Map<String, Collection<AssociationData>> actionGoalTransitions;
-        Map<String, ConceptMeta> goalMeta;
-
-        public RelevanceContext(Map<String, Collection<AssociationData>> featureActionAssociations,
-                Map<String, ConceptMeta> actionMeta,
-                Map<String, Collection<AssociationData>> actionGoalTransitions,
-                Map<String, ConceptMeta> goalMeta) {
-            this.featureActionAssociations = featureActionAssociations;
-            this.actionMeta = actionMeta;
-            this.actionGoalTransitions = actionGoalTransitions;
-            this.goalMeta = goalMeta;
-        }
-    }
 }

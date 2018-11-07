@@ -1,9 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toList;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
-import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
+import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateMax;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
@@ -14,18 +12,18 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
-import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
 import org.bitbucket.marrs.sico.algo.compare.ValenceAlgo;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
+import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
+import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 
 import ptolemy.actor.TypedIOPort;
-import ptolemy.data.ArrayToken;
-import ptolemy.data.ObjectToken;
 import ptolemy.data.RecordToken;
 import ptolemy.data.StringToken;
 import ptolemy.data.Token;
@@ -37,12 +35,21 @@ import ptolemy.kernel.util.Workspace;
 
 public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     private static final Gson GSON = new Gson();
+    @SuppressWarnings("serial")
+    private static final java.lang.reflect.Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
 
-    private static final String TRANSITIONS_IN = "transitionsInput";
-    private static final String TRANSITIONS_IN_DISP = "Transitions";
-    private static final String MAX_UTIL_ACTION_IN = "maxUtilityActionInput";
-    private static final String MAX_UTIL_ACTION_IN_DISP = "Max Utility Actions";
-    private static final List<String> INPUTS = ImmutableList.of(AFFORDANCES.inputName);
+    private static final String FEATURES_IN = "features";
+    private static final String FEATURES_IN_DISP = "Features";
+    private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
+    private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";
+    private static final String ACTION_IN = "actionInput";
+    private static final String ACTION_IN_DISP = "Actions";
+    private static final String ACTION_TO_GOAL_IN = "actionToGoalInput";
+    private static final String ACTION_TO_GOAL_IN_DISP = "Action - Goals";
+    private static final String GOAL_IN = "goalInput";
+    private static final String GOAL_IN_DISP = "Goals";
+
+    private static final List<String> INPUTS = ImmutableList.of(FEATURES_IN);
 
     /**
      * Input port for the encoded values of the features in the affordances
@@ -53,21 +60,66 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     public TypedIOPort affordancesInput;
 
     /**
-     * Input port for transition weights from actions to goals. The input is of
-     * type {@link BaseType#RECORD} where the keys are action names and the
-     * values are {@link ActionGoalTransition} objects. The contained actions
-     * are limited to the actions that have maximum utility for at least one
-     * feature.
+     * Input port for feature - action associations. The port is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
      */
-    public TypedIOPort transitionsInput;
+    public TypedIOPort featuresInput;
 
     /**
-     * Input port for actions with maximum utility for a feature. The input
-     * is of type {@link BaseType#RECORD} where the keys are feature names and
-     * the values the names of the action that maximize the utility for that
-     * feature.
+     * Input port for feature - action associations. The port is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
      */
-    public TypedIOPort maxUtilityActionInput;
+    public TypedIOPort featureToActionInput;
+
+    /**
+     * Input port for data about the actions. The port is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are JSON strings that hold data about the actions. The JSON strings
+     * contain a JSON object describing the action in the property "concept",
+     * the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort actionInput;
+
+    /**
+     * Input port for action - goal associations. The port is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are arrays of JSON string tuples that describe the associations of
+     * actions with the goals.
+     * <p>
+     * The first entry in the tuple is a JSON object that contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2" and the truth value of
+     * the association in the property "truthValue".
+     * <p>
+     * The second entry in the tuple is a JSON object that contains a JSON
+     * object describing data related to the association. It contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2", the name of the data in
+     * the property "relation" and a string representation of the value of the
+     * data in the property "value".
+     */
+    public TypedIOPort actionToGoalInput;
+
+    /**
+     * Input port for data about the goals. The port is of type
+     * {@link BaseType#RECORD} where the keys are goal names and the values
+     * are arrays of JSON strings that hold data about the goals. The JSON
+     * strings contain a JSON object describing the goal in the property
+     * "concept", the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort goalInput;
 
     public Valence(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
@@ -80,37 +132,64 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
-        affordancesInput = getInput(0);
+        featuresInput = getInput(0);
+        featuresInput.setDisplayName(FEATURES_IN_DISP);
+
+        affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
-        transitionsInput = createRecordInputPort(this, TRANSITIONS_IN);
-        transitionsInput.setDisplayName(TRANSITIONS_IN_DISP);
+        featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_IN);
+        featureToActionInput.setDisplayName(FEATURE_TO_ACTION_IN_DISP);
 
-        maxUtilityActionInput = createRecordInputPort(this, MAX_UTIL_ACTION_IN);
-        maxUtilityActionInput.setDisplayName(MAX_UTIL_ACTION_IN_DISP);
+        actionInput = createRecordInputPort(this, ACTION_IN);
+        actionInput.setDisplayName(ACTION_IN_DISP);
+
+        actionToGoalInput = createRecordInputPort(this, ACTION_TO_GOAL_IN);
+        actionToGoalInput.setDisplayName(ACTION_TO_GOAL_IN_DISP);
+
+        goalInput = createRecordInputPort(this, GOAL_IN);
+        goalInput.setDisplayName(GOAL_IN_DISP);
+
     }
 
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
-        RecordToken transitionsRecord = (RecordToken) transitionsInput.get(0);
-        Map<String, List<ActionGoalTransition>> transitions = parseTransitions(transitionsRecord);
+        RecordToken featureToActions = (RecordToken) featureToActionInput.get(0);
+        Map<String, Collection<AssociationData>> featureActionAssociations = parse(featureToActions, ASSOCIATION_COLLECTION);
 
-        RecordToken maxUtilityActionRecord = (RecordToken) maxUtilityActionInput.get(0);
-        Map<String, String> maxUtilityActions = parse(maxUtilityActionRecord, String.class);
+        RecordToken actions = (RecordToken) actionInput.get(0);
+        Map<String, ConceptMeta> actionMeta = parse(actions, ConceptMeta.class);
 
-        ValenceAlgo valenceAlgo = new ValenceAlgo(transitions, maxUtilityActions);
+        RecordToken actionsToGoals = (RecordToken) actionToGoalInput.get(0);
+        Map<String, Collection<AssociationData>> actionGoalTransitions = parse(actionsToGoals, ASSOCIATION_COLLECTION);
+
+        RecordToken goals = (RecordToken) goalInput.get(0);
+        Map<String, ConceptMeta> goalMeta = parse(goals, ConceptMeta.class);
+
+        RecordToken affordances = (RecordToken) affordancesInput.get(0);
+
+        ValenceAlgo valenceAlgo = new ValenceAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
 
         return (feature, args) -> {
-                FuzzyWeight affordances = FUZZY_WEIGHT.convert(args.get(0)).toFuzzyWeight();
+                FuzzyWeight affordanceWeight = FUZZY_WEIGHT.convert(affordances.get(feature)).toFuzzyWeight();
 
-                FuzzyWeight valence = valenceAlgo.calculateValence(feature, affordances);
+                FuzzyWeight valence = valenceAlgo.calculateValence(feature, affordanceWeight);
 
-                return new FuzzyWeightToken(valence.getPositiveWeight(), valence.getNegativeWeight());
+                return new FuzzyWeightToken(valence);
         };
+    }
+
+    @Override
+    protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
+        return calculateMax(outputs);
     }
 
     private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
         return parse(record, json -> GSON.fromJson(json, clazz));
+    }
+
+    private <T> Map<String, T> parse(RecordToken record, java.lang.reflect.Type type) throws IllegalActionException {
+        return parse(record, json -> GSON.fromJson(json, type));
     }
 
     private <T> Map<String, T> parse(RecordToken record, Function<String, T> parse) throws IllegalActionException {
@@ -121,27 +200,5 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
         }
 
         return result;
-    }
-
-    private Map<String, List<ActionGoalTransition>> parseTransitions(RecordToken record) throws IllegalActionException {
-        Map<String, List<ActionGoalTransition>> result = new HashMap<>();
-        for (String label : record.labelSet()) {
-            Token[] tokens = ((ArrayToken) record.get(label)).arrayValue();
-
-            List<ActionGoalTransition> transitions = stream(tokens)
-                    .map(t -> (ObjectToken) t)
-                    .map(ObjectToken::getValue)
-                    .map(obj -> (ActionGoalTransition) obj)
-                    .collect(toList());
-
-            result.put(label, transitions);
-        }
-
-        return result;
-    }
-
-    @Override
-    protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
-        return calculateAverage(outputs);
     }
 }

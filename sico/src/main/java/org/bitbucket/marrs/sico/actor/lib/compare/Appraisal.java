@@ -53,8 +53,8 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String VALENCE_ACTOR_DISP = "Valence";
     private static final String CONNECTOR = "connector";
     private static final String CONNECTOR_DISP = "Epistemics connector";
-    private static final String ETHICS_DISCARD_ACTOR = "ethicssink";
-    private static final String ETHICS_DISCARD_ACTOR_DISP = "ethicssink";
+    private static final String ETHICS_DISCARD_ACTOR = "ethicsdisc";
+    private static final String ETHICS_DISCARD_ACTOR_DISP = "Ethics Discard";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}
@@ -165,20 +165,15 @@ public final class Appraisal extends TypedCompositeActor {
         ethicsSink = new Discard(this, ETHICS_DISCARD_ACTOR);
         ethicsSink.setDisplayName(ETHICS_DISCARD_ACTOR_DISP);
 
-        ComponentRelation featureConnection = connect(featuresInput, relevance.featuresInput);
+        ComponentRelation featureConnection = connect(featuresInput, dataConnector.featuresInput);
 
         ComponentRelation featureToActionConn = connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
         ComponentRelation actionConn = connect(dataConnector.actionOutput, utility.actionInput);
         ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
         ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
+        connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
 
-        ComponentRelation maxUtilityActionConn = connect(utility.maxUtilityActionOutput, valence.maxUtilityActionInput);
-        connect(affordancesInput, valence.affordancesInput);
-        connect(utility.transitionsOutput, valence.transitionsInput);
-        connect(valence.output, valenceOutput);
-        connect(valence.outputAggregate, valenceOutputTotal);
-
-        dataConnector.featuresInput.link(featureConnection);
+        relevance.featuresInput.link(featureConnection);
         relevance.featureToActionInput.link(featureToActionConn);
         relevance.actionInput.link(actionConn);
         relevance.actionToGoalInput.link(actionToGoalConn);
@@ -186,7 +181,14 @@ public final class Appraisal extends TypedCompositeActor {
         connect(relevance.output, relevanceOutput);
         connect(relevance.outputAggregate, relevanceOutputTotal);
 
-        maxUtilityActionsOutput.link(maxUtilityActionConn);
+        valence.featuresInput.link(featureConnection);
+        connect(affordancesInput, valence.affordancesInput);
+        valence.featureToActionInput.link(featureToActionConn);
+        valence.actionInput.link(actionConn);
+        valence.actionToGoalInput.link(actionToGoalConn);
+        valence.goalInput.link(goalConn);
+        connect(valence.output, valenceOutput);
+        connect(valence.outputAggregate, valenceOutputTotal);
 
         connect(ethicsInput, ethicsSink.input);
     }

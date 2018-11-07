@@ -31,6 +31,10 @@ public class FuzzyWeightToken extends RecordToken {
         this(new DoubleToken(positive), new DoubleToken(negative));
     }
 
+    public FuzzyWeightToken(FuzzyWeight fuzzyWeight) throws IllegalActionException {
+        this(fuzzyWeight.getPositiveWeight(), fuzzyWeight.getNegativeWeight());
+    }
+
     public FuzzyWeightToken(Token positive, Token negative) throws IllegalActionException {
         this(DoubleToken.convert(positive), DoubleToken.convert(negative));
     }
