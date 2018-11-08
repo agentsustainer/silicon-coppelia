@@ -32,6 +32,8 @@ public final class UseIntentions extends TypedCompositeActor {
 
     private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
+    private static final String UTILITIES_IN = "utilitiesInput";
+    private static final String UTILITIES_IN_DISP = "Utilities";
     private static final String SIMILARITY_IN = "similarityInput";
     private static final String SIMILARITY_IN_DISP = "Similarity";
     private static final String RELEVANCE_IN = "relevanceInput";
@@ -55,6 +57,13 @@ public final class UseIntentions extends TypedCompositeActor {
     private static final String ROW_MAPPING_PROPERTY = "use_intentions_row_mapping";
 
     public TypedIOPort featuresInput;
+
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
+    public TypedIOPort utilitiesInput;
 
     /**
      * Input port for the relevance values of the features. The input port is
@@ -118,6 +127,9 @@ public final class UseIntentions extends TypedCompositeActor {
     private void init() throws IllegalActionException, NameDuplicationException {
         featuresInput = createRecordInputPort(this, FEATURES_IN);
         featuresInput.setDisplayName(FEATURES_IN_DISP);
+
+        utilitiesInput = createRecordInputPort(this, UTILITIES_IN);
+        utilitiesInput.setDisplayName(UTILITIES_IN_DISP);
 
         aestheticsInput = createRecordInputPort(this, AESTHETICS.inputName);
         aestheticsInput.setDisplayName(AESTHETICS.inputDisplayName);

@@ -32,22 +32,22 @@ public enum UtilityFunction {
             return null;
         }
 
-        Map<String, Double> utilitesByActionType = transitions.stream()
-                .collect(groupingBy(trans -> trans.getActionType().getType(),
+        Map<String, Double> utilitesByAction = transitions.stream()
+                .collect(groupingBy(trans -> trans.getActionName(),
                         mapping(this::calculateUtility, averagingCollector)));
 
-        Entry<String, Double> maxUtilityAction = utilitesByActionType.entrySet().stream()
+        Entry<String, Double> maxUtilityAction = utilitesByAction.entrySet().stream()
                 .max(UTILITY_VALUE_COMP)
                 .get();
 
-        Entry<String, Double> minUtilityAction = utilitesByActionType.entrySet().stream()
+        Entry<String, Double> minUtilityAction = utilitesByAction.entrySet().stream()
                 .min(UTILITY_VALUE_COMP)
                 .get();
 
         FuzzyWeight featureUtility = new FuzzyWeight(positiveOrZero(maxUtilityAction.getValue()),
                 positiveOrZero(minUtilityAction.getValue()));
 
-        return new UtilityResult.FeatureEntry(utilitesByActionType,
+        return new UtilityResult.FeatureEntry(utilitesByAction,
                 maxUtilityAction.getKey(), maxUtilityAction.getValue(),
                 featureUtility);
     }

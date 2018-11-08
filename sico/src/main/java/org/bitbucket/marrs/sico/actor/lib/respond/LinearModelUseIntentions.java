@@ -1,5 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
+import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AESTHETICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.createStringParameter;
 import static org.bitbucket.marrs.sico.actor.lib.util.ParameterUtil.stringValue;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
@@ -12,6 +13,8 @@ import org.bitbucket.marrs.sico.actor.lib.base.LinearModel;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.Token;
 import ptolemy.data.expr.Parameter;
@@ -20,8 +23,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * Actor that evaluates the use intentions of the agent based on a generalized
@@ -37,6 +38,7 @@ public final class LinearModelUseIntentions extends LinearModel {
 
     public static final int MODEL_DIM = 10;
 
+    private static final String UTILITIES_IN = "utilitiesInput";
     private static final String RELEVANCE_IN = "relevanceInput";
     private static final String RELEVANCE_IN_DISP = "Relevance";
     private static final String VALENCE_IN = "valenceInput";
@@ -45,9 +47,10 @@ public final class LinearModelUseIntentions extends LinearModel {
     private static final String SIMILARITY_IN_DISP = "Similarity";
 
     private static final List<String> INPUTS = ImmutableList.of(
+            UTILITIES_IN,
             RELEVANCE_IN,
             VALENCE_IN,
-            DomainPort.AESTHETICS.inputName,
+            AESTHETICS.inputName,
             SIMILARITY_IN);
 
     private static final String UI_POS = "uiPos";
@@ -136,6 +139,13 @@ public final class LinearModelUseIntentions extends LinearModel {
      * of type {@link BaseType#RECORD} with values of type
      * {@link FuzzyWeightType}.
      */
+    public TypedIOPort utilitiesInput;
+
+    /**
+     * Input port for the relevance values of the features. The input port is
+     * of type {@link BaseType#RECORD} with values of type
+     * {@link FuzzyWeightType}.
+     */
     public TypedIOPort relevanceInput;
 
     /**
@@ -182,16 +192,16 @@ public final class LinearModelUseIntentions extends LinearModel {
         this.uglUiPosParam = createStringParameter(this, UGL_UI_POS + POSTFIX, UGL_UI_POS);
         this.uglUiNegParam = createStringParameter(this, UGL_UI_NEG + POSTFIX, UGL_UI_NEG);
 
-        this.relevanceInput = getInput(0);
+        this.relevanceInput = getInput(1);
         this.relevanceInput.setDisplayName(RELEVANCE_IN_DISP);
 
-        this.valenceInput = getInput(1);
+        this.valenceInput = getInput(2);
         this.valenceInput.setDisplayName(VALENCE_IN_DISP);
 
-        this.aestheticsInput = getInput(2);
+        this.aestheticsInput = getInput(3);
         this.aestheticsInput.setDisplayName(DomainPort.AESTHETICS.inputDisplayName);
 
-        this.similarityInput = getInput(3);
+        this.similarityInput = getInput(4);
         this.similarityInput.setDisplayName(SIMILARITY_IN_DISP);
     }
 
@@ -199,13 +209,16 @@ public final class LinearModelUseIntentions extends LinearModel {
     protected double[] parseArgumentsOrdered(List<Token> args, Map<String, Integer> rowMapping) throws IllegalActionException {
         double[] orderedArguments = new double[MODEL_DIM];
 
-        FuzzyWeightToken relevanceToken = FUZZY_WEIGHT.convert(args.get(0));
-        FuzzyWeightToken valenceToken = FUZZY_WEIGHT.convert(args.get(1));
-        FuzzyWeightToken similarityToken = FUZZY_WEIGHT.convert(args.get(3));
-        FuzzyWeightToken aestheticsToken = FUZZY_WEIGHT.convert(args.get(2));
+        FuzzyWeightToken utilitiesToken = FUZZY_WEIGHT.convert(args.get(0));
+//        FuzzyWeightToken relevanceToken = FUZZY_WEIGHT.convert(args.get(1));
+//        FuzzyWeightToken valenceToken = FUZZY_WEIGHT.convert(args.get(2));
+        FuzzyWeightToken aestheticsToken = FUZZY_WEIGHT.convert(args.get(3));
+        FuzzyWeightToken similarityToken = FUZZY_WEIGHT.convert(args.get(4));
 
-        double useIntentionsPos = relevanceToken.getPositiveWeight() * valenceToken.getPositiveWeight();
-        double useIntentionsNeg = relevanceToken.getNegativeWeight() * valenceToken.getNegativeWeight();
+        double useIntentionsPos = utilitiesToken.getPositiveWeight();
+        double useIntentionsNeg = utilitiesToken.getNegativeWeight();
+//        double useIntentionsPos = relevanceToken.getPositiveWeight() * valenceToken.getPositiveWeight();
+//        double useIntentionsNeg = relevanceToken.getNegativeWeight() * valenceToken.getNegativeWeight();
         double beatuiful = aestheticsToken.getPositiveWeight();
         double ugly = aestheticsToken.getNegativeWeight();
         double similar = similarityToken.getPositiveWeight();
