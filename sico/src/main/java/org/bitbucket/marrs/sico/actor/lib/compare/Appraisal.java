@@ -42,6 +42,8 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String RELEVANCE_OUT_TOTAL = "relevanceOutputTotal";
     private static final String RELEVANCE_OUT_TOTAL_DISP = "Relevance total";
 
+    private static final String UTILITY_OUTPUT = "utilitiesOutput";
+    private static final String UTILITY_OUTPUT_DISP = "Utilities";
     private static final String MAX_UTILITY_ACTIONS_OUTPUT = "maxUtilityActionsOutput";
     private static final String MAX_UTILITY_ACTIONS_OUTPUT_DISP = "Actions";
 
@@ -103,6 +105,14 @@ public final class Appraisal extends TypedCompositeActor {
     public TypedIOPort relevanceOutputTotal;
 
     /**
+     * Output port for the utility values of the features. The output
+     * is of type {@link BaseType#RECORD} where the keys are feature names and
+     * the values are fuzzy weights with the indicative and counter-indicative
+     * utilities for that feature.
+     */
+    public TypedIOPort utilitiesOutput;
+
+    /**
      * Output port for the actions with maximum utility for each feature. The output
      * port is of type {@link BaseType#RECORD} with values of type
      * {@link BaseType#STRING}. The values represent the action names.
@@ -145,6 +155,9 @@ public final class Appraisal extends TypedCompositeActor {
         relevanceOutputTotal = createRecordOutputPort(this, RELEVANCE_OUT_TOTAL);
         relevanceOutputTotal.setDisplayName(RELEVANCE_OUT_TOTAL_DISP);
 
+        utilitiesOutput = createRecordOutputPort(this, UTILITY_OUTPUT);
+        utilitiesOutput.setDisplayName(UTILITY_OUTPUT_DISP);
+
         maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
 
@@ -171,6 +184,7 @@ public final class Appraisal extends TypedCompositeActor {
         ComponentRelation actionConn = connect(dataConnector.actionOutput, utility.actionInput);
         ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
         ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
+        connect(utility.utilitiesOutput, utilitiesOutput);
         connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
 
         relevance.featuresInput.link(featureConnection);
