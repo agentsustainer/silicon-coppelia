@@ -15,6 +15,8 @@ import org.bitbucket.marrs.sico.actor.lib.base.LinearModel;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
+import com.google.common.collect.ImmutableList;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.Token;
 import ptolemy.data.expr.Parameter;
@@ -23,8 +25,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.common.collect.ImmutableList;
 
 /**
  * Actor that evaluates the engagement of the agent based on a generalized

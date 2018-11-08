@@ -26,4 +26,9 @@ public class FuzzyWeight {
 
         return value;
     }
+
+    @Override
+    public String toString() {
+        return "FuzzyWeight [positive=" + positive + ", negative=" + negative + "]";
+    }
 }
