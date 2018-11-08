@@ -1,6 +1,7 @@
 package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
 import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
@@ -9,6 +10,7 @@ import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 import ptolemy.actor.TypedCompositeActor;
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.type.BaseType;
+import ptolemy.kernel.ComponentRelation;
 import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
@@ -33,6 +35,10 @@ public final class AffectiveDecision extends TypedCompositeActor {
 
     private static final String ACTION_OUT = "actionOutput";
     private static final String ACTION_OUT_DISP = "Action";
+    private static final String SATISFACTION_OUT = "satisfactionOutput";
+    private static final String SATISFACTION_OUT_DISP = "Satisfaction";
+    private static final String SATISFACTION_TOTAL_OUT = "satisfactionTotalOutput";
+    private static final String SATISFACTION_TOTAL_OUT_DISP = "Satisfaction Total";
 
     private static final String SATISFACTION_CONNECTOR = "satisfactionConnector";
     private static final String SATISFACTION_CONNECTOR_DISP = "Epistemics Connector";
@@ -64,10 +70,22 @@ public final class AffectiveDecision extends TypedCompositeActor {
     public TypedIOPort actionsInput;
 
     /**
-     * Output port for selected action. The output is of type
+     * Output port for the selected action. The output is of type
      * {@link BaseType#STRING}.
      */
     public TypedIOPort actionOutput;
+
+    /**
+     * Output port for the satisfaction. The output is of type
+     * {@link BaseType#RECORD} with values of type {@link Double}.
+     */
+    public TypedIOPort satisfactionOutput;
+
+    /**
+     * Output port for the total satisfaction. The output is of type
+     * {@link BaseType#DOUBLE}.
+     */
+    public TypedIOPort satisfactionTotalOutput;
 
     public WeightDataConnector satisfactionConnector;
     public Satisfaction satisfaction;
@@ -93,6 +111,10 @@ public final class AffectiveDecision extends TypedCompositeActor {
 
         actionOutput = createTypedOutputPort(this, ACTION_OUT, BaseType.STRING);
         actionOutput.setDisplayName(ACTION_OUT_DISP);
+        satisfactionOutput = createRecordOutputPort(this, SATISFACTION_OUT);
+        satisfactionOutput.setDisplayName(SATISFACTION_OUT_DISP);
+        satisfactionTotalOutput = createTypedOutputPort(this, SATISFACTION_TOTAL_OUT, BaseType.DOUBLE);
+        satisfactionTotalOutput.setDisplayName(SATISFACTION_TOTAL_OUT_DISP);
 
         satisfactionConnector = new WeightDataConnector(this, SATISFACTION_CONNECTOR);
         satisfactionConnector.setDisplayName(SATISFACTION_CONNECTOR_DISP);
@@ -109,8 +131,10 @@ public final class AffectiveDecision extends TypedCompositeActor {
         connect(tradeoffInput, satisfaction.tradeoffInput);
 
         connect(actionsInput, decision.actionInput);
-        connect(satisfaction.output, decision.satisfactionInput);
+        ComponentRelation satisfactionRelation = connect(satisfaction.output, decision.satisfactionInput);
 
         connect(actionOutput, decision.actionOutput);
+        satisfactionOutput.link(satisfactionRelation);
+        connect(satisfaction.outputAggregate, satisfactionTotalOutput);
     }
 }
