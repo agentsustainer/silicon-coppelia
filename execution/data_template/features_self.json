@@ -1,4 +1,28 @@
-{
-  "$FEATURE_1" : [1.0,1.0],
-  "$FEATURE_2" : [1.0,1.0]
-}
+[
+  {
+    name: '$FEATURE_1',
+    positive: $FEATURE_1_POS,
+    negative: $FEATURE_1_NEG,
+    aesthPos: $FEATURE_1_AESTH_POS,
+    aesthNeg: $FEATURE_1_AESTH_NEG,
+    ethPos: $FEATURE_1_ETH_POS,
+    ethNeg: $FEATURE_1_ETH_NEG,
+    epPos: $FEATURE_1_EP_POS,
+    epNeg: $FEATURE_1_EP_NEG,
+    affPos: $FEATURE_1_AFF_POS,
+    affNeg: $FEATURE_1_AFF_NEG
+  },
+  {
+    name: '$FEATURE_2',
+    positive: $FEATURE_2_POS,
+    negative: $FEATURE_2_NEG,
+    aesthPos: $FEATURE_2_AESTH_POS,
+    aesthNeg: $FEATURE_2_AESTH_NEG,
+    ethPos: $FEATURE_2_ETH_POS,
+    ethNeg: $FEATURE_2_ETH_NEG,
+    epPos: $FEATURE_2_EP_POS,
+    epNeg: $FEATURE_2_EP_NEG,
+    affPos: $FEATURE_2_AFF_POS,
+    affNeg: $FEATURE_2_AFF_NEG
+  }
+]

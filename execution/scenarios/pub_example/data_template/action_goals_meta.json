@@ -97,7 +97,7 @@
     } ],
 "[$ACTION_NEG_2,$GOAL_1]" : [ {
         "concept1": {
-            "name" : "$ACTION_NEG_2",
+            "name" : "$ACTION_NEG_1",
             "truthValue" : 1.0
         },
         "concept2": {
@@ -105,11 +105,11 @@
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : $ACTION_GOAL_NEG1_1
+        "value" : $ACTION_GOAL_NEG2_1
     } ],
 "[$ACTION_NEG_2,$GOAL_2]" : [ {
         "concept1": {
-            "name" : "$ACTION_NEG_2",
+            "name" : "$ACTION_NEG_1",
             "truthValue" : 1.0
         },
         "concept2": {
@@ -117,7 +117,7 @@
             "truthValue" : 1.0
         },
         "relation" : "transition_weight",
-        "value" : $ACTION_GOAL_NEG1_2
+        "value" : $ACTION_GOAL_NEG2_2
     } ],
 "[$ACTION_AVOID_2,$GOAL_1]" : [ {
         "concept1": {

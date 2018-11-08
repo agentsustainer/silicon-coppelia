@@ -15,7 +15,7 @@
             "truthValue" : 1.0
         },
         "concept2": {
-            "name" : "$ACTION_POS_1",
+            "name" : "$ACTION_NEG_1",
             "truthValue" : 1.0
         },
         "truthValue" : 1.0

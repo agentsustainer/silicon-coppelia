@@ -1,6 +1,6 @@
 [
   {
-    name: '$FEATURE_1_NAME',
+    name: '$FEATURE_1',
     positive: $FEATURE_1_POS,
     negative: $FEATURE_1_NEG,
     aesthPos: $FEATURE_1_AESTH_POS,
@@ -13,7 +13,7 @@
     affNeg: $FEATURE_1_AFF_NEG
   },
   {
-    name: '$FEATURE_2_NAME',
+    name: '$FEATURE_2',
     positive: $FEATURE_2_POS,
     negative: $FEATURE_2_NEG,
     aesthPos: $FEATURE_2_AESTH_POS,
