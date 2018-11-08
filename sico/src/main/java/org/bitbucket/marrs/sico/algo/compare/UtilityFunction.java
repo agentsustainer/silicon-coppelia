@@ -2,26 +2,26 @@ package org.bitbucket.marrs.sico.algo.compare;
 
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.mapping;
-import static java.util.stream.Collectors.toMap;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.function.Function;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
-import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition.ActionType;
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult.FeatureEntry;
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.algo.util.RecursiveMeanCollector;
 
 public enum UtilityFunction {
     RECURSIVE_MEAN(RecursiveMeanCollector.INSTANCE),
     AVG(Collectors.averagingDouble(Double::doubleValue));
 
-    private static final Function<Map.Entry<ActionType, Double>, Double> GET_VALUE = e -> e.getValue();
+    private static final Comparator<Entry<String, Double>> UTILITY_VALUE_COMP = (entry1, entry2) ->
+            Double.compare(entry1.getValue(), entry2.getValue());
 
-    private final Collector<Double, ?, Double> averagingCollector;
+            private final Collector<Double, ?, Double> averagingCollector;
 
     private UtilityFunction(Collector<Double,?, Double> averagingCollector) {
         this.averagingCollector = averagingCollector;
@@ -32,24 +32,28 @@ public enum UtilityFunction {
             return null;
         }
 
-        Map<ActionType, Double> utilitesByActionType = transitions.stream()
-                .collect(groupingBy(ActionGoalTransition::getActionType)).entrySet().stream()
-                .collect(toMap(Entry::getKey, this::calculateUtility));
+        Map<String, Double> utilitesByActionType = transitions.stream()
+                .collect(groupingBy(trans -> trans.getActionType().getType(),
+                        mapping(this::calculateUtility, averagingCollector)));
 
-        Map<String, Double> actionTendencies = utilitesByActionType.entrySet().stream()
-                .collect(groupingBy(e -> e.getKey().getType(), mapping(GET_VALUE, averagingCollector)));
-
-        Entry<ActionType, Double> maxUtilityAction = utilitesByActionType.entrySet().stream()
-                .max((entry1, entry2) -> Double.compare(entry1.getValue(), entry2.getValue()))
+        Entry<String, Double> maxUtilityAction = utilitesByActionType.entrySet().stream()
+                .max(UTILITY_VALUE_COMP)
                 .get();
 
-        return new UtilityResult.FeatureEntry(actionTendencies, maxUtilityAction.getKey().getName(), maxUtilityAction.getValue());
+        Entry<String, Double> minUtilityAction = utilitesByActionType.entrySet().stream()
+                .min(UTILITY_VALUE_COMP)
+                .get();
+
+        FuzzyWeight featureUtility = new FuzzyWeight(positiveOrZero(maxUtilityAction.getValue()),
+                positiveOrZero(minUtilityAction.getValue()));
+
+        return new UtilityResult.FeatureEntry(utilitesByActionType,
+                maxUtilityAction.getKey(), maxUtilityAction.getValue(),
+                featureUtility);
     }
 
-    private double calculateUtility(Map.Entry<?, List<ActionGoalTransition>> transitionEntry) {
-        return transitionEntry.getValue().stream()
-                .map(this::calculateUtility)
-                .collect(averagingCollector);
+    private Double positiveOrZero(double value) {
+        return value > 0 ? value : 0.0;
     }
 
     private double calculateUtility(ActionGoalTransition transition) {

@@ -11,11 +11,14 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
 import org.bitbucket.marrs.sico.algo.compare.UtilityAlgo;
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult;
+import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
+import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
@@ -51,6 +54,8 @@ public class Utility extends TypedAtomicActor {
 
     private static final String TRANSITIONS_OUT = "transitionsOutput";
     private static final String TRANSITIONS_OUT_DISP = "Transitions";
+    private static final String UTILITIES_OUT = "utilitiesOutput";
+    private static final String UTILITIES_OUT_DISP = "Utilities";
     private static final String MAX_UTIL_ACTION_OUT = "maxUtilityActionOutput";
     private static final String MAX_UTIL_ACTION_OUT_DISP = "Max Utility Actions";
     private static final String ACTION_TENDENCIES_OUT = "actionTendenciesOutput";
@@ -119,10 +124,18 @@ public class Utility extends TypedAtomicActor {
     /**
      * Output port for actions with maximum utility for a feature. The output
      * is of type {@link BaseType#RECORD} where the keys are feature names and
-     * the values the names of the action that maximize the utility for that
+     * the values are the names of the action that maximize the utility for that
      * feature.
      */
     public TypedIOPort maxUtilityActionOutput;
+
+    /**
+     * Output port for the utility values of the features. The output
+     * is of type {@link BaseType#RECORD} where the keys are feature names and
+     * the values are fuzzy weights with the indicative and counter-indicative
+     * utilities for that feature.
+     */
+    public TypedIOPort utilitiesOutput;
 
     /**
      * Output port for action tendencies of the features. The output is of type
@@ -158,6 +171,9 @@ public class Utility extends TypedAtomicActor {
         transitionsOutput = createRecordOutputPort(this, TRANSITIONS_OUT);
         transitionsOutput.setDisplayName(TRANSITIONS_OUT_DISP);
 
+        utilitiesOutput = createRecordOutputPort(this, UTILITIES_OUT);
+        utilitiesOutput.setDisplayName(UTILITIES_OUT_DISP);
+
         maxUtilityActionOutput = createRecordOutputPort(this, MAX_UTIL_ACTION_OUT);
         maxUtilityActionOutput.setDisplayName(MAX_UTIL_ACTION_OUT_DISP);
 
@@ -184,6 +200,10 @@ public class Utility extends TypedAtomicActor {
         UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
         UtilityResult utilityResult = utility.calcluateUtility(featureActionAssociations.keySet());
 
+        Map<String, Token> featureUtilities= utilityResult.getFeatureUtilitiesResult().entrySet().stream()
+                .collect(toMap(Map.Entry::getKey, mapEntry -> createFuzzyWeightToken(mapEntry)));
+        utilitiesOutput.send(0, new RecordToken(featureUtilities));
+
         Map<String, Token> featureActions = utilityResult.getFeatureActionResult().entrySet().stream()
                 .collect(toMap(Map.Entry::getKey, mapEntry -> new StringToken(mapEntry.getValue())));
         maxUtilityActionOutput.send(0, new RecordToken(featureActions));
@@ -195,6 +215,14 @@ public class Utility extends TypedAtomicActor {
         Map<String, Token> actionTransitions = utilityResult.getActionTransitionsResult().entrySet().stream()
                 .collect(toMap(Map.Entry::getKey, this::createArrayTokenFromTransitions));
         transitionsOutput.send(0, new RecordToken(actionTransitions));
+    }
+
+    private FuzzyWeightToken createFuzzyWeightToken(Entry<String, FuzzyWeight> mapEntry) {
+        try {
+            return new FuzzyWeightToken(mapEntry.getValue());
+        } catch (IllegalActionException e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
     private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
