@@ -10,7 +10,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.1724794216029608">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.0302734374982, 418.82016470918705}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{350.03027343749807, 418.82016470918705}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -22,7 +22,7 @@
         <property name="_location" class="ptolemy.kernel.util.Location" value="[-80.0, 190.0]">
         </property>
     </property>
-    <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="/Users/tkb/automatic/workspaces/java/sico/silicon-copp-lia/sico/data">
+    <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="data/">
         <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
         </property>
         <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
@@ -489,6 +489,8 @@
                 </property>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
+                </property>
             </port>
             <port name="maxUtilityActionsOutput" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
@@ -781,7 +783,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 200.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 225.0]">
                 </property>
             </port>
             <port name="ethicsInput" class="ptolemy.actor.TypedIOPort">
@@ -791,7 +793,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 240.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[80.0, 270.0]">
                 </property>
             </port>
             <port name="affordancesInput" class="ptolemy.actor.TypedIOPort">
@@ -801,7 +803,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 280.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[36.46977996826172, 308.4679412841797]">
                 </property>
             </port>
             <port name="aestheticsInput" class="ptolemy.actor.TypedIOPort">
@@ -811,7 +813,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 320.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 350.0]">
                 </property>
             </port>
             <port name="epistemicsInput" class="ptolemy.actor.TypedIOPort">
@@ -821,7 +823,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="SOUTH">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{20.0, 360.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[75.0, 390.0]">
                 </property>
             </port>
             <port name="similarityOutput" class="ptolemy.actor.TypedIOPort">
@@ -831,7 +833,7 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 200.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[510.0, 215.0]">
                 </property>
             </port>
             <port name="similarityOutputTotal" class="ptolemy.actor.TypedIOPort">
@@ -841,12 +843,12 @@
                 </property>
                 <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="{580.0, 240.0}">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[565.0, 235.0]">
                 </property>
             </port>
             <entity name="featureSink" class="ptolemy.actor.lib.Discard">
                 <display name="Discard"/>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="[310.0, 410.0]">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[340.0, 335.0]">
                 </property>
             </entity>
             <entity name="similarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.DummySimilarityDistance">
@@ -854,7 +856,7 @@
                 <property name="similarity" class="ptolemy.data.expr.Parameter" value="0.55">
                     <display name="Similarity"/>
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="[305.0, 225.0]">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[285.0, 225.0]">
                 </property>
             </entity>
         </entity>
@@ -868,6 +870,44 @@
             <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
             </property>
             <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 214.0}">
+            </property>
+            <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{90.0, 397.0}">
+                </property>
+            </property>
+            <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="$epistemicsUrl">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{90.0, 417.0}">
+                </property>
             </property>
             <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -952,6 +992,9 @@
             </entity>
             <entity name="useIntentionsConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector">
                 <display name="Epistemics Connector"/>
+                <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
+                    <display name="Data Directory"/>
+                </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[295.0, 340.0]">
                 </property>
             </entity>
@@ -1044,6 +1087,44 @@
             <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
             </property>
             <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 204.0}">
+            </property>
+            <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{394.0, 378.0}">
+                </property>
+            </property>
+            <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="$epistemicsUrl">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="{394.0, 398.0}">
+                </property>
             </property>
             <port name="featuresInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -1162,6 +1243,9 @@
             </entity>
             <entity name="engagementConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector">
                 <display name="Epistemics Connector"/>
+                <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
+                    <display name="Data Directory"/>
+                </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 395.0]">
                 </property>
                 <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
@@ -1258,6 +1342,9 @@
             </entity>
             <entity name="idtConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector">
                 <display name="Epistemics Connector"/>
+                <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
+                    <display name="Data Directory"/>
+                </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[210.0, 80.0]">
                 </property>
                 <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
@@ -1316,6 +1403,44 @@
             <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
             </property>
             <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{292.0, 215.796875}">
+            </property>
+            <property name="dataDir" class="ptolemy.data.expr.StringParameter" value="$dataDir">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 330.0]">
+                </property>
+            </property>
+            <property name="epistemicsUrl" class="ptolemy.data.expr.StringParameter" value="$epistemicsUrl">
+                <property name="_hideName" class="ptolemy.kernel.util.SingletonAttribute">
+                </property>
+                <property name="_icon" class="ptolemy.vergil.icon.ValueIcon">
+                    <property name="_color" class="ptolemy.actor.gui.ColorAttribute" value="{1.0, 0.0, 0.0, 1.0}">
+                    </property>
+                </property>
+                <property name="_smallIconDescription" class="ptolemy.kernel.util.SingletonConfigurableAttribute">
+                    <configure>
+      <svg>
+        <text x="20" style="font-size:14; font-family:SansSerif; fill:red" y="20">-S-</text>
+      </svg>
+    </configure>
+                </property>
+                <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+                </property>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 350.0]">
+                </property>
             </property>
             <port name="useIntentionsInput" class="ptolemy.actor.TypedIOPort">
                 <property name="input"/>
@@ -1379,6 +1504,9 @@
             </port>
             <entity name="satisfactionConnector" class="org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector">
                 <display name="Epistemics Connector"/>
+                <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
+                    <display name="Data Directory"/>
+                </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 15.0]">
                 </property>
             </entity>
