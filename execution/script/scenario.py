@@ -7,6 +7,8 @@ from collections import OrderedDict
 from pprint import pprint, pformat
 import subprocess
 import shutil
+import json
+import re
 from template import process_template
 
 logger = logging.getLogger()
@@ -39,16 +41,20 @@ def run_scenario(scenario=None, templates=None,
 
         process_template(template_path, parameter_path, step_data)
 
-        with open(step_output, 'w') as file:
-            command = [os.path.join(sico_path, 'bin', 'sicoCmd'),
-                    '-dataDir', step_data,
-                    '-input', os.path.join(step_data, 'input.json'),
-                    os.path.join(sico_path, 'examples', model) ]
+        command = [os.path.join(sico_path, 'bin', 'sicoCmd'),
+                '-dataDir', step_data,
+                '-input', os.path.join(step_data, 'input.json'),
+                os.path.join(sico_path, 'examples', model) ]
 
-            logger.info("Execute " + step)
-            logger.debug("Execute " + str(command))
+        logger.info("Execute " + step)
+        logger.debug("Execute " + str(command))
+
+        resultString = subprocess.check_output(command)
+        result = json.loads(re.findall('[{].*[}]', resultString)[0])
+
+        with open(step_output, 'w') as file:
             logger.debug("Output: " + file.name)
-            subprocess.call(command, stdout=file)
+            json.dump(result, file)
 
 
 def is_step(scenario_path, dir, step_prefix):
