@@ -46,6 +46,8 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String UTILITY_OUTPUT_DISP = "Utilities";
     private static final String MAX_UTILITY_ACTIONS_OUTPUT = "maxUtilityActionsOutput";
     private static final String MAX_UTILITY_ACTIONS_OUTPUT_DISP = "Actions";
+    private static final String ACTION_TENDENCIES_OUTPUT = "actionTendenciesOutput";
+    private static final String ACTION_TENDENCIES_OUTPUT_DISP = "Action tendencies";
 
     private static final String UTILITY_ACTOR = "utility";
     private static final String UTILITY_ACTOR_DISP = "Utility";
@@ -119,6 +121,13 @@ public final class Appraisal extends TypedCompositeActor {
      */
     public TypedIOPort maxUtilityActionsOutput;
 
+    /**
+     * Output port for the action tendencies (utilities) for each feature. The output
+     * port is of type {@link BaseType#RECORD}. The values represent the action names
+     * with the related utility.
+     */
+    public TypedIOPort actionTendenciesOutput;
+
     public AppraisalDataConnector dataConnector;
     public Utility utility;
     public Relevance relevance;
@@ -160,6 +169,8 @@ public final class Appraisal extends TypedCompositeActor {
 
         maxUtilityActionsOutput = createRecordOutputPort(this, MAX_UTILITY_ACTIONS_OUTPUT);
         maxUtilityActionsOutput.setDisplayName(MAX_UTILITY_ACTIONS_OUTPUT_DISP);
+        actionTendenciesOutput = createRecordOutputPort(this, ACTION_TENDENCIES_OUTPUT);
+        actionTendenciesOutput.setDisplayName(ACTION_TENDENCIES_OUTPUT_DISP);
 
         dataConnector = new AppraisalDataConnector(this, CONNECTOR);
         dataConnector.setRows(7);
@@ -186,6 +197,7 @@ public final class Appraisal extends TypedCompositeActor {
         ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
         connect(utility.utilitiesOutput, utilitiesOutput);
         connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
+        connect(utility.actionTendenciesOutput, actionTendenciesOutput);
 
         relevance.featuresInput.link(featureConnection);
         relevance.featureToActionInput.link(featureToActionConn);
