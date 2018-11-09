@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 import logging
 import os
 import sys
@@ -10,21 +12,20 @@ from template import process_template
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
-def run_scenario(scenario, template_dir,
+def run_scenario(scenario=None, templates=None,
         parameter_file='template_parameters.txt',
-        output_dir='generated',
+        output_dir=None,
         step_prefix='step',
-        sico_bin='../../bin',
+        sico_dir='../../bin',
         model='silicon-coppelia.pub.xml'):
     scenario_path = os.path.abspath(scenario)
-    template_path = os.path.abspath(template_dir)
-    output_path = os.path.abspath(os.path.join(scenario_path, output_dir))
-    sico_path = os.path.abspath(sico_bin)
-
+    template_path = os.path.abspath(templates)
+    output_path = os.path.abspath(output_dir) if output_dir is not None else \
+            os.path.abspath(os.path.join(scenario_path, 'generated'))
+    sico_path = os.path.abspath(sico_dir)
 
     logger.info("Clean " + output_path)
     shutil.rmtree(output_path, ignore_errors = True)
-
 
     steps = [ dir for dir in os.listdir(scenario_path)
             if is_step(scenario_path, dir, step_prefix) ]
@@ -69,17 +70,30 @@ def mkdirs(*parts):
 
 
 if __name__ == '__main__':
+    import argparse
+
     ch = logging.StreamHandler(sys.stdout)
     ch.setLevel(logging.DEBUG)
     formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
     ch.setFormatter(formatter)
     logger.addHandler(ch)
 
-    run_scenario('../scenarios/pub_example', '../scenarios/pub_example/data_template')
-# input: scenario name
-# do:
-#  get steps for scenario and for each step:
-#    create data files from template if necessary
-#    copy data files to input folder
-#    execute Sico
-#    copy output files to scenario folder
+    parser = argparse.ArgumentParser(description='Run scenarios for Silicon Coppélia.',
+            formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument('model',
+                        help='the model file to run')
+    parser.add_argument('scenario',
+                        help='the directory containing the steps of the scenario')
+    parser.add_argument('templates',
+                        help='the directory containing the template files')
+    parser.add_argument('--sico', default='../../bin', dest='sico_dir',
+                        help='the directory containing the Silicon Coppélia binaries')
+    parser.add_argument('--step-prefix', default='step', dest='step_prefix',
+                        help='the common prefix of the step directories')
+    parser.add_argument('--parameter-file', default='template_parameters.txt', dest='parameter_file',
+                        help='the file name of the template parameter file')
+    parser.add_argument('--output', dest='output_dir',
+                        help='the common prefix of the step directories')
+    args = parser.parse_args()
+
+    run_scenario(**vars(args))
