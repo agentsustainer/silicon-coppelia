@@ -54,7 +54,7 @@ def run_scenario(scenario=None, templates=None,
 
         with open(step_output, 'w') as file:
             logger.debug("Output: " + file.name)
-            json.dump(result, file)
+            json.dump(result, file, indent=2)
 
 
 def is_step(scenario_path, dir, step_prefix):
