@@ -49,7 +49,7 @@ def run_scenario(scenario=None, templates=None,
         logger.info("Execute " + step)
         logger.debug("Execute " + str(command))
 
-        resultString = subprocess.check_output(command)
+        resultString = subprocess.check_output(command).decode('ascii')
         result = json.loads(re.findall('[{].*[}]', resultString)[0])
 
         with open(step_output, 'w') as file:
@@ -79,7 +79,7 @@ if __name__ == '__main__':
     import argparse
 
     ch = logging.StreamHandler(sys.stdout)
-    ch.setLevel(logging.DEBUG)
+    ch.setLevel(logging.INFO)
     formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
     ch.setFormatter(formatter)
     logger.addHandler(ch)

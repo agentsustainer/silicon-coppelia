@@ -11,8 +11,8 @@ def process_template(template_path, parameter_path, output_path):
     logger.info("Processing template " + template_path + " to " + output_path)
 
     with open(parameter_path) as parameter_file:
-        sorted_lines = sorted( [ (__parseKey(line), __parseValue(line))
-            for line in parameter_file ], reverse = True )
+        lines = ( line.strip().split('=') for line in parameter_file )
+        sorted_lines = sorted([ (key, value) for key, value in lines ], reverse = True)
         parameters = OrderedDict(sorted_lines)
 
     logger.info("Read parameters from template")
@@ -28,13 +28,6 @@ def process_template(template_path, parameter_path, output_path):
             __processFile(current, output, parameters)
 
     logger.info("Processed template " + template_path + " to " + output_path)
-
-
-def __parseKey(line):
-    return line.strip().split('=')[0]
-
-def __parseValue(line):
-    return line.strip().split('=')[1]
 
 def __processFile(path, output_path, parameters):
     with open(path, 'r') as input, open(output_path, 'w') as output:
