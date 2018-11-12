@@ -21,7 +21,7 @@
             "truthValue" : 1.0
         },
         "relation": "action_type",
-        "value": "do nothting"
+        "value": "nil"
     } ],
 "approach" : [ {
         "concept": {

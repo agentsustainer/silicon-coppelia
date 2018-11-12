@@ -196,8 +196,9 @@ public final class Appraisal extends TypedCompositeActor {
         ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
         ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
         connect(utility.utilitiesOutput, utilitiesOutput);
-        connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
+//        connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
         connect(utility.actionTendenciesOutput, actionTendenciesOutput);
+        maxUtilityActionsOutput.link(actionConn);
 
         relevance.featuresInput.link(featureConnection);
         relevance.featureToActionInput.link(featureToActionConn);
