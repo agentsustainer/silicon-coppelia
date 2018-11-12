@@ -51,7 +51,7 @@ public class WeightDataConnector extends SwitchableDataSourceConnector {
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
-        weightOutput = createTypedOutputPort(this, "weightMatrixOutput", BaseType.DOUBLE);
+        weightOutput = createTypedOutputPort(this, "weightOutput", BaseType.DOUBLE);
     }
 
     @Override

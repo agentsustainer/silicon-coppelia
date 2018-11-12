@@ -63,9 +63,10 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
      */
     public TypedIOPort weightMatrixOutput;
 
-    private int rows;
     private String matrixRelation;
     private String rowMappingRelation;
+    private int rows;
+    private int columns = 2;
 
     public LinearModelDataConnector(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
@@ -101,12 +102,16 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
         Map<String, Token> tokenMapping = mappingValues.entrySet().stream()
                 .collect(toMap(Entry::getKey, e -> new IntToken(e.getValue())));
 
-        weightMatrixOutput.send(0, new DoubleMatrixToken(matrixValueArray, rows, 2));
+        weightMatrixOutput.send(0, new DoubleMatrixToken(matrixValueArray, rows, columns));
         rowMappingOutput.send(0, new RecordToken(tokenMapping));
     }
 
     public void setRows(int rows) {
         this.rows = rows;
+    }
+
+    public void setColumns(int columns) {
+        this.columns = columns;
     }
 
     public void setMatrixRelation(String matrixRelation) {
