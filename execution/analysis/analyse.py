@@ -24,16 +24,16 @@ COL_MAP = {
     '$ACTION_NEG_2': '$ACTION_NEG_2',
     '$ACTION_POS_1': '$ACTION_POS_1',
     '$ACTION_POS_2': '$ACTION_POS_2',
-    '$ENG_MIX_WEIGHT': '$ENG_MIX_WEIGHT',
-    '$ENG_NEG_WEIGH': '$ENG_NEG_WEIGH',
-    '$ENG_POS_WEIGHT': '$ENG_POS_WEIGHT',
+    '$ENG_MIX_WEIGHT': 'eng.weight.mix',
+    '$ENG_NEG_WEIGHT': 'eng.weight.neg',
+    '$ENG_POS_WEIGHT': 'eng.weight.pos',
     '$FEATURE_1': '$FEATURE_1',
-    '$FEATURE_1_AESTH_NEG': '$FEATURE_1_AESTH_NEG',
-    '$FEATURE_1_AESTH_POS': '$FEATURE_1_AESTH_POS',
-    '$FEATURE_1_AFF_NEG': '$FEATURE_1_AFF_NEG',
-    '$FEATURE_1_AFF_POS': '$FEATURE_1_AFF_POS',
-    '$FEATURE_1_EP_NEG': '$FEATURE_1_EP_NEG',
-    '$FEATURE_1_EP_POS': '$FEATURE_1_EP_POS',
+    '$FEATURE_1_AESTH_NEG': 'aest.player.neg',
+    '$FEATURE_1_AESTH_POS': 'aest.player.pos',
+    '$FEATURE_1_AFF_NEG': 'aff.player.neg',
+    '$FEATURE_1_AFF_POS': 'aff.player.pos',
+    '$FEATURE_1_EP_NEG': 'ep.player.neg',
+    '$FEATURE_1_EP_POS': 'ep.player.pos',
     '$FEATURE_1_ETH_NEG': '$FEATURE_1_ETH_NEG',
     '$FEATURE_1_ETH_POS': '$FEATURE_1_ETH_POS',
     '$FEATURE_1_NEG': '$FEATURE_1_NEG',
@@ -49,10 +49,10 @@ COL_MAP = {
     '$FEATURE_2_ETH_POS': '$FEATURE_2_ETH_POS',
     '$FEATURE_2_NEG': '$FEATURE_2_NEG',
     '$FEATURE_2_POS': '$FEATURE_2_POS',
-    '$GOAL_1': 'goal1',
-    '$GOAL_1_AMBITION': 'goal1.amb',
-    '$GOAL_2': 'goal2',
-    '$GOAL_2_AMBITION': 'goal2.amb',
+    '$GOAL_1': 'goal.win',
+    '$GOAL_1_AMBITION': 'goal.win.amb',
+    '$GOAL_2': 'goal.loose',
+    '$GOAL_2_AMBITION': 'goal.loose.amb',
     'Action': 'Action',
     'ActionTendencies.nil_feat2.nil_av2': 'ActionTendencies.nil_feat2.nil_av2',
     'ActionTendencies.nil_feat2.nil_neg2': 'ActionTendencies.nil_feat2.nil_neg2',
@@ -97,7 +97,12 @@ COL_MAP = {
     'Valence.player.counter-indicative': 'val.player.neg',
     'Valence.player.indicative': 'val.player.pos',
     'ValenceTotal.counter-indicative': 'val.neg',
-    'ValenceTotal.indicative': 'val.pos'
+    'ValenceTotal.indicative': 'val.pos',
+    'FeatureSatisfaction.positive': 'sat.feat.pos',
+    'FeatureSatisfaction.negative': 'sat.feat.neg',
+    'FeatureSatisfaction.avoid': 'sat.feat.av',
+    'FeatureSatisfaction.change': 'sat.feat.cha',
+    'FeatureSatisfaction.nil': 'sat.feat.nil'
 }
 
 def tictactoe_for_money(data_frame):
@@ -107,33 +112,63 @@ def tictactoe_for_money(data_frame):
 
     data = data_frame.loc['for_money']
     data = data.filter(column_filter)
-    pprint(data)
+    print(data)
 
 def tictactoe_involved(data_frame):
-    column_filter = ['Action', 'goal1', 'goal1.amb', 'goal2', 'goal2.amb',
+    column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
+            'aest.player.pos', 'aest.player.neg', 'aff.player.pos', 'aff.player.neg',
+            'ep.player.pos', 'ep.player.neg',
             'rel.player.pos', 'rel.player.neg', 'rel.pos', 'rel.neg',
             'val.player.pos', 'val.player.neg', 'val.pos', 'val.neg',
             'eng.player.pos', 'eng.player.neg', 'eng.pos', 'eng.neg',
-            'tradeoff.pos', 'tradeoff.neg', 'sat.player']
+            'tradeoff.pos', 'tradeoff.neg',
+            'sat.feat.pos', 'sat.feat.neg', 'sat.feat.av']
 
     data = data_frame.loc['involved']
     data = data.filter(column_filter)
-    pprint(data)
+    print(data)
 
+def tictactoe_balanced(data_frame):
+    column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
+            'aest.player.pos', 'aest.player.neg', 'aff.player.pos', 'aff.player.neg',
+            'ep.player.pos', 'ep.player.neg',
+            'rel.player.pos', 'rel.player.neg', 'rel.pos', 'rel.neg',
+            'val.player.pos', 'val.player.neg', 'val.pos', 'val.neg',
+            'eng.player.pos', 'eng.player.neg', 'eng.pos', 'eng.neg',
+            'tradeoff.pos', 'tradeoff.neg',
+            'sat.feat.pos', 'sat.feat.neg', 'sat.feat.av']
 
+    data = data_frame.loc['balanced']
+    data = data.filter(column_filter)
+    print(data)
 
 
 if __name__ == '__main__':
+    import pandas as pd
+
+    pd.set_option('display.width', 180)
+    pd.set_option('display.max_columns', 180)
+
     data = load_data_frame("/Users/tkb/automatic/workspaces/java/sico/silicon-copp-lia/execution/scenarios/pub_tictactoe")
     data = data.rename(columns=COL_MAP)
 
+    print("")
     print('######################')
     print("# Scenario: For money")
     print('######################')
     print("")
     tictactoe_for_money(data)
+
+    print("")
     print('######################')
     print("# Scenario: Involved")
     print('######################')
     print("")
     tictactoe_involved(data)
+
+    print("")
+    print('######################')
+    print("# Scenario: Balanced")
+    print('######################')
+    print("")
+    tictactoe_balanced(data)
