@@ -179,5 +179,29 @@
                 \"epistemicsIndicative\" = 0.1,
                 \"epistemicsCounter\" = 0.1
             }"
+    }, {
+        "concept": {
+                "name" : "self",
+                "truthValue" : 1.0
+            },
+        "relation": "decision_weight_matrix",
+        "value": "[ 0.0, 0.0, 1.0,
+                    0.0, 0.0, 1.0,
+                    0.0, 0.0, 1.0,
+                    0.0, 0.0, 1.0,
+                    0.0, 0.0, 1.0 ]"
+    }, {
+        "concept": {
+                "name" : "self",
+                "truthValue" : 1.0
+            },
+        "relation": "decision_row_mapping",
+        "value": "{
+                \"positive\" : 0,
+                \"negative\" : 1,
+                \"avoid\" : 2,
+                \"change\" : 3,
+                \"nil\" : 4
+            }"
     } ]
 }
