@@ -105,42 +105,61 @@ COL_MAP = {
     'FeatureSatisfaction.nil': 'sat.feat.nil'
 }
 
+def tictactoe_win(data_frame):
+    column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
+            'at.player.pos', 'at.player.neg', 'at.player.av',
+            'ui.player.pos', 'ui.player.neg', 'ui.pos', 'ui.neg','sat.player']
+
+    data = data_frame.loc['win']
+    data = data.filter(column_filter)
+    print(data)
+    data.to_csv('tictactoe_win.csv')
+
+def tictactoe_loose(data_frame):
+    column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
+            'at.player.pos', 'at.player.neg', 'at.player.av',
+            'ui.player.pos', 'ui.player.neg', 'ui.pos', 'ui.neg','sat.player']
+
+    data = data_frame.loc['loose']
+    data = data.filter(column_filter)
+    print(data)
+    data.to_csv('tictactoe_loose.csv')
+
 def tictactoe_for_money(data_frame):
-    column_filter = ['Action', 'goal1', 'goal1.amb', 'goal2', 'goal2.amb',
+    column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
             'at.player.pos', 'at.player.neg', 'at.player.av',
             'ui.player.pos', 'ui.player.neg', 'ui.pos', 'ui.neg','sat.player']
 
     data = data_frame.loc['for_money']
     data = data.filter(column_filter)
     print(data)
+    data.to_csv('tictactoe_for_money.csv')
 
 def tictactoe_involved(data_frame):
     column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
-            'aest.player.pos', 'aest.player.neg', 'aff.player.pos', 'aff.player.neg',
-            'ep.player.pos', 'ep.player.neg',
-            'rel.player.pos', 'rel.player.neg', 'rel.pos', 'rel.neg',
-            'val.player.pos', 'val.player.neg', 'val.pos', 'val.neg',
-            'eng.player.pos', 'eng.player.neg', 'eng.pos', 'eng.neg',
-            'tradeoff.pos', 'tradeoff.neg',
-            'sat.feat.pos', 'sat.feat.neg', 'sat.feat.av']
+            'aest.player.pos', 'aest.player.neg',
+            'rel.player.pos', 'rel.player.neg',
+            'val.player.pos', 'val.player.neg',
+            'eng.player.pos', 'eng.player.neg',
+            'sat.feat.pos', 'sat.feat.neg' ]
 
     data = data_frame.loc['involved']
     data = data.filter(column_filter)
     print(data)
+    data.to_csv('tictactoe_involved.csv')
 
 def tictactoe_balanced(data_frame):
     column_filter = ['Action', 'goal.win.amb', 'goal.loose.amb',
-            'aest.player.pos', 'aest.player.neg', 'aff.player.pos', 'aff.player.neg',
-            'ep.player.pos', 'ep.player.neg',
-            'rel.player.pos', 'rel.player.neg', 'rel.pos', 'rel.neg',
-            'val.player.pos', 'val.player.neg', 'val.pos', 'val.neg',
-            'eng.player.pos', 'eng.player.neg', 'eng.pos', 'eng.neg',
-            'tradeoff.pos', 'tradeoff.neg',
-            'sat.feat.pos', 'sat.feat.neg', 'sat.feat.av']
+            'aest.player.pos', 'aest.player.neg',
+            'rel.player.pos', 'rel.player.neg',
+            'val.player.pos', 'val.player.neg',
+            'eng.player.pos', 'eng.player.neg',
+            'sat.feat.pos', 'sat.feat.neg' ]
 
     data = data_frame.loc['balanced']
     data = data.filter(column_filter)
     print(data)
+    data.to_csv('tictactoe_balanced.csv')
 
 
 if __name__ == '__main__':
@@ -151,6 +170,20 @@ if __name__ == '__main__':
 
     data = load_data_frame("/Users/tkb/automatic/workspaces/java/sico/silicon-copp-lia/execution/scenarios/pub_tictactoe")
     data = data.rename(columns=COL_MAP)
+
+    print("")
+    print('######################')
+    print("# Scenario: Win")
+    print('######################')
+    print("")
+    tictactoe_win(data)
+
+    print("")
+    print('######################')
+    print("# Scenario: Loose")
+    print('######################')
+    print("")
+    tictactoe_loose(data)
 
     print("")
     print('######################')
