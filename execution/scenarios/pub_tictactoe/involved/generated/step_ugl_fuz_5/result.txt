@@ -1,0 +1,102 @@
+{
+  "Satisfaction": {
+    "player": 0.5,
+    "nil_feat2": 0
+  },
+  "Relevance": {
+    "player": {
+      "indicative": 1,
+      "counter-indicative": 0
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 1
+    }
+  },
+  "ActionTendencies": {
+    "player": {
+      "good move": 1,
+      "bad move": -1,
+      "give up": -1
+    },
+    "nil_feat2": {
+      "nil_pos2": 0,
+      "nil_neg2": 0,
+      "nil_av2": 0
+    }
+  },
+  "RelevanceTotal": {
+    "indicative": 1,
+    "counter-indicative": 1
+  },
+  "Similarity": {
+    "player": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "nil_feat2": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "FeatureSatisfaction": {
+    "positive": 0.66,
+    "negative": 0.33999999999999997,
+    "change": 0,
+    "avoid": 0.20399999999999996,
+    "nil": 0
+  },
+  "Action": "bad move",
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "SatisfactionTotal": 0.25,
+  "Engagement": {
+    "player": {
+      "indicative": 0.5800000000000001,
+      "counter-indicative": 0.26
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0.2
+    }
+  },
+  "UseIntentionsTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 0
+  },
+  "UseIntentions": {
+    "player": {
+      "indicative": 1,
+      "counter-indicative": 0
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "ValenceTotal": {
+    "indicative": 0.3,
+    "counter-indicative": 0.3
+  },
+  "EngagementTotal": {
+    "indicative": 0.29000000000000004,
+    "counter-indicative": 0.23
+  },
+  "Valence": {
+    "player": {
+      "indicative": 0.3,
+      "counter-indicative": 0.3
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "Tradeoff": {
+    "player": 0.5,
+    "nil_feat2": 0.15000000000000002
+  },
+  "TradeoffTotal": 0.325
+}

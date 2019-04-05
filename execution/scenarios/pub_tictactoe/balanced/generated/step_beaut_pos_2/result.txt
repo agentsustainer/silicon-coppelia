@@ -1,0 +1,102 @@
+{
+  "EngagementTotal": {
+    "counter-indicative": 0,
+    "indicative": 0.4700000000000001
+  },
+  "UseIntentions": {
+    "player": {
+      "counter-indicative": 0,
+      "indicative": 0.7437499999999999
+    },
+    "nil_feat2": {
+      "counter-indicative": 0,
+      "indicative": 0
+    }
+  },
+  "ValenceTotal": {
+    "counter-indicative": 0.85,
+    "indicative": 0.85
+  },
+  "RelevanceTotal": {
+    "counter-indicative": 1,
+    "indicative": 0.85
+  },
+  "SatisfactionTotal": 0.26921875,
+  "Relevance": {
+    "player": {
+      "counter-indicative": 0.15000000000000002,
+      "indicative": 0.85
+    },
+    "nil_feat2": {
+      "counter-indicative": 1,
+      "indicative": 0
+    }
+  },
+  "ActionTendencies": {
+    "player": {
+      "give up": -0.85,
+      "good move": 0.85,
+      "bad move": -0.85
+    },
+    "nil_feat2": {
+      "nil_av2": 0,
+      "nil_neg2": 0,
+      "nil_pos2": 0
+    }
+  },
+  "TradeoffTotal": 0.35250000000000004,
+  "Engagement": {
+    "player": {
+      "counter-indicative": 0,
+      "indicative": 0.9400000000000002
+    },
+    "nil_feat2": {
+      "counter-indicative": 0,
+      "indicative": 0
+    }
+  },
+  "Tradeoff": {
+    "player": 0.7050000000000001,
+    "nil_feat2": 0
+  },
+  "Valence": {
+    "player": {
+      "counter-indicative": 0.85,
+      "indicative": 0.85
+    },
+    "nil_feat2": {
+      "counter-indicative": 0,
+      "indicative": 0
+    }
+  },
+  "FeatureSatisfaction": {
+    "nil": 0,
+    "positive": 0.06000000000000005,
+    "change": 0,
+    "negative": 0.43999999999999995,
+    "avoid": -0.24600000000000002
+  },
+  "Satisfaction": {
+    "player": 0.5384375,
+    "nil_feat2": 0
+  },
+  "SimilarityTotal": {
+    "counter-indicative": 0.44999999999999996,
+    "indicative": 0.55
+  },
+  "Action": "good move",
+  "Similarity": {
+    "player": {
+      "counter-indicative": 0.44999999999999996,
+      "indicative": 0.55
+    },
+    "nil_feat2": {
+      "counter-indicative": 0.44999999999999996,
+      "indicative": 0.55
+    }
+  },
+  "UseIntentionsTotal": {
+    "counter-indicative": 0,
+    "indicative": 0.37187499999999996
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "TradeoffTotal": 0.5125,
+  "FeatureSatisfaction": {
+    "change": 0,
+    "positive": -0.25,
+    "nil": 0,
+    "negative": 0.25,
+    "avoid": -0.125
+  },
+  "Engagement": {
+    "nil_feat2": {
+      "counter-indicative": 0.2,
+      "indicative": 0
+    },
+    "player": {
+      "counter-indicative": 0.5,
+      "indicative": 1
+    }
+  },
+  "Valence": {
+    "nil_feat2": {
+      "counter-indicative": 0,
+      "indicative": 0
+    },
+    "player": {
+      "counter-indicative": 1,
+      "indicative": 1
+    }
+  },
+  "Action": "good move",
+  "UseIntentions": {
+    "nil_feat2": {
+      "counter-indicative": 0,
+      "indicative": 0
+    },
+    "player": {
+      "counter-indicative": 0,
+      "indicative": 0.25
+    }
+  },
+  "RelevanceTotal": {
+    "counter-indicative": 1,
+    "indicative": 1
+  },
+  "ValenceTotal": {
+    "counter-indicative": 1,
+    "indicative": 1
+  },
+  "EngagementTotal": {
+    "counter-indicative": 0.35,
+    "indicative": 0.5
+  },
+  "ActionTendencies": {
+    "nil_feat2": {
+      "nil_av2": 0,
+      "nil_pos2": 0,
+      "nil_neg2": 0
+    },
+    "player": {
+      "bad move": -0.25,
+      "good move": 0.25,
+      "give up": -0.25
+    }
+  },
+  "UseIntentionsTotal": {
+    "counter-indicative": 0,
+    "indicative": 0.125
+  },
+  "Satisfaction": {
+    "nil_feat2": 0.15000000000000002,
+    "player": 0.875
+  },
+  "SatisfactionTotal": 0.5125,
+  "Relevance": {
+    "nil_feat2": {
+      "counter-indicative": 1,
+      "indicative": 0
+    },
+    "player": {
+      "counter-indicative": 0.5,
+      "indicative": 1
+    }
+  },
+  "Tradeoff": {
+    "nil_feat2": 0.15000000000000002,
+    "player": 0.875
+  },
+  "SimilarityTotal": {
+    "counter-indicative": 0.44999999999999996,
+    "indicative": 0.55
+  },
+  "Similarity": {
+    "nil_feat2": {
+      "counter-indicative": 0.44999999999999996,
+      "indicative": 0.55
+    },
+    "player": {
+      "counter-indicative": 0.44999999999999996,
+      "indicative": 0.55
+    }
+  }
+}
