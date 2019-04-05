@@ -1,0 +1,102 @@
+{
+  "Satisfaction": {
+    "player": 0.25,
+    "nil_feat2": 0
+  },
+  "Relevance": {
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 0.5
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 1
+    }
+  },
+  "ActionTendencies": {
+    "player": {
+      "good move": 0.5,
+      "bad move": -0.5,
+      "give up": -0.5
+    },
+    "nil_feat2": {
+      "nil_pos2": 0,
+      "nil_neg2": 0,
+      "nil_av2": 0
+    }
+  },
+  "RelevanceTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 1
+  },
+  "Similarity": {
+    "player": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "nil_feat2": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "FeatureSatisfaction": {
+    "positive": 0.5599999999999999,
+    "negative": 0.44000000000000006,
+    "change": 0,
+    "avoid": 0.264,
+    "nil": 0
+  },
+  "Action": "bad move",
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "SatisfactionTotal": 0.125,
+  "Engagement": {
+    "player": {
+      "indicative": 0.48000000000000004,
+      "counter-indicative": 0.36000000000000004
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0.2
+    }
+  },
+  "UseIntentionsTotal": {
+    "indicative": 0.25,
+    "counter-indicative": 0
+  },
+  "UseIntentions": {
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 0
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "ValenceTotal": {
+    "indicative": 0.3,
+    "counter-indicative": 0.3
+  },
+  "EngagementTotal": {
+    "indicative": 0.24000000000000002,
+    "counter-indicative": 0.28
+  },
+  "Valence": {
+    "player": {
+      "indicative": 0.3,
+      "counter-indicative": 0.3
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "Tradeoff": {
+    "player": 0.45000000000000007,
+    "nil_feat2": 0.15000000000000002
+  },
+  "TradeoffTotal": 0.30000000000000004
+}
