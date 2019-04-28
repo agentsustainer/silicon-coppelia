@@ -1,0 +1,102 @@
+{
+  "EngagementTotal": {
+    "indicative": 0.21999999999999997,
+    "counter-indicative": 0.35
+  },
+  "UseIntentionsTotal": {
+    "indicative": 0.109375,
+    "counter-indicative": 0
+  },
+  "FeatureSatisfaction": {
+    "change": 0,
+    "avoid": 0.084,
+    "nil": 0,
+    "positive": 0.10999999999999999,
+    "negative": 0.39
+  },
+  "Action": "good move",
+  "TradeoffTotal": 0.3175,
+  "Relevance": {
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 1
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 1
+    }
+  },
+  "Similarity": {
+    "player": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "nil_feat2": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "SatisfactionTotal": 0.18609375,
+  "UseIntentions": {
+    "player": {
+      "indicative": 0.21875,
+      "counter-indicative": 0
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "Engagement": {
+    "player": {
+      "indicative": 0.43999999999999995,
+      "counter-indicative": 0.5
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0.2
+    }
+  },
+  "ValenceTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 0.5
+  },
+  "RelevanceTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 1
+  },
+  "Satisfaction": {
+    "player": 0.2971875,
+    "nil_feat2": 0.07500000000000001
+  },
+  "Valence": {
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 0.5
+    },
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    }
+  },
+  "Tradeoff": {
+    "player": 0.485,
+    "nil_feat2": 0.15000000000000002
+  },
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "ActionTendencies": {
+    "player": {
+      "good move": 0.25,
+      "bad move": -0.25,
+      "give up": -0.25
+    },
+    "nil_feat2": {
+      "nil_pos2": 0,
+      "nil_av2": 0,
+      "nil_neg2": 0
+    }
+  }
+}

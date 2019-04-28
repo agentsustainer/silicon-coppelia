@@ -1,0 +1,28 @@
+[
+  {
+    name: 'player',
+    positive: 0.0,
+    negative: 0.0,
+    aesthPos: 0.0,
+    aesthNeg: 0.8,
+    ethPos: 0.0,
+    ethNeg: 0.0,
+    epPos: 0.6,
+    epNeg: 0.0,
+    affPos: 0.6,
+    affNeg: 0.0
+  },
+  {
+    name: 'nil_feat2',
+    positive: 0.0,
+    negative: 0.0,
+    aesthPos: 0.0,
+    aesthNeg: 0.0,
+    ethPos: 0.0,
+    ethNeg: 0.0,
+    epPos: 0.0,
+    epNeg: 0.0,
+    affPos: 0.0,
+    affNeg: 0.0
+  }
+]

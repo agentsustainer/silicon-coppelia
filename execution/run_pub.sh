@@ -12,7 +12,7 @@ bin="$base/bin"
 model="$base/sico/examples/silicon-coppelia.pub.xml"
 scenario_base="$base/execution/scenarios/pub_tictactoe/"
 
-scenarios="balanced for_money involved loose win"
+scenarios="balanced for_money involved fuzzy"
 
 cd script
 
