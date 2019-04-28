@@ -1,0 +1,50 @@
+{
+"bad move" : [ {
+        "concept": {
+            "name" : "bad move",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "positive"
+    } ],
+"good move" : [ {
+        "concept": {
+            "name" : "good move",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "negative"
+    } ],
+"give up" : [ {
+        "concept": {
+            "name" : "give up",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "avoid"
+    } ],
+"nil_pos2" : [ {
+        "concept": {
+            "name" : "nil_pos2",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "positive"
+    } ],
+"nil_neg2" : [ {
+        "concept": {
+            "name" : "nil_neg2",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "negative"
+    } ],
+"nil_av2" : [ {
+        "concept": {
+            "name" : "nil_av2",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "avoid"
+    } ]
+}

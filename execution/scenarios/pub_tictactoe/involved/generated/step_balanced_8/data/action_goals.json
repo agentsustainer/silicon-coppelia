@@ -1,0 +1,128 @@
+{
+"bad move" : [ {
+        "concept1": {
+            "name" : "bad move",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "bad move",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"good move" : [ {
+        "concept1": {
+            "name" : "good move",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "good move",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"give up" : [ {
+        "concept1": {
+            "name" : "give up",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "give up",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"nil_pos2" : [ {
+        "concept1": {
+            "name" : "nil_pos2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "nil_pos2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"nil_neg2" : [ {
+        "concept1": {
+            "name" : "nil_neg2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "nil_neg2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"nil_av2" : [ {
+        "concept1": {
+            "name" : "nil_av2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "win",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "nil_av2",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "loose",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ]
+}

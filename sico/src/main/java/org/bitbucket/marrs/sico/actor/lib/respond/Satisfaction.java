@@ -98,7 +98,7 @@ public final class Satisfaction extends MultiRecordTransformation<DoubleToken> {
                 Token idtToken = values.get(1);
                 double idt = idtToken.isNil() ? 0.0 : DoubleToken.convert(values.get(1)).doubleValue();
 
-                return new DoubleToken(satisfaction.apply(avgUseIntentions, idt));
+                return new DoubleToken(satisfaction.apply(idt, avgUseIntentions));
         };
     }
 

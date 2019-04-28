@@ -81,7 +81,7 @@
     </property>
     <entity name="siliconCoppelia" class="ptolemy.actor.TypedCompositeActor">
         <display name="Silicon Coppélia"/>
-        <property name="_location" class="ptolemy.kernel.util.Location" value="[385.0, 275.0]">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="{385.0, 275.0}">
         </property>
         <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={0, 23, 1440, 877}, maximized=true}">
         </property>
@@ -1106,7 +1106,7 @@
             <link port="useIntentions.utilitiesInput" relation="relation"/>
         </entity>
         <entity name="Engagement" class="org.bitbucket.marrs.sico.actor.lib.respond.Engagement">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[585.0, 475.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{585.0, 475.0}">
             </property>
             <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
             </property>
@@ -1373,7 +1373,7 @@
                 <property name="dataDirParameter" class="ptolemy.data.expr.Parameter" value="$dataDir">
                     <display name="Data Directory"/>
                 </property>
-                <property name="_location" class="ptolemy.kernel.util.Location" value="[210.0, 80.0]">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[210.0, 90.0]">
                 </property>
                 <port name="weightMatrixOutput" class="ptolemy.actor.TypedIOPort">
                     <property name="output"/>
@@ -1422,7 +1422,7 @@
             </relation>
         </entity>
         <entity name="AffectiveDecision" class="org.bitbucket.marrs.sico.actor.lib.respond.AffectiveDecision">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[785.0, 595.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{785.0, 595.0}">
             </property>
             <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={253, 134, 934, 632}, maximized=false}">
             </property>

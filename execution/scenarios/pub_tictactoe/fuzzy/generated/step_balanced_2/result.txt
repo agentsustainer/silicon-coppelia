@@ -1,0 +1,102 @@
+{
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "ActionTendencies": {
+    "nil_feat2": {
+      "nil_av2": 0,
+      "nil_pos2": 0,
+      "nil_neg2": 0
+    },
+    "player": {
+      "bad move": -0.25,
+      "good move": 0.25,
+      "give up": -0.25
+    }
+  },
+  "EngagementTotal": {
+    "indicative": 0.3,
+    "counter-indicative": 0.24999999999999997
+  },
+  "Similarity": {
+    "nil_feat2": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "player": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "TradeoffTotal": 0.3375,
+  "UseIntentionsTotal": {
+    "indicative": 0.125,
+    "counter-indicative": 0
+  },
+  "ValenceTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 0.5
+  },
+  "FeatureSatisfaction": {
+    "positive": 0.6499999999999999,
+    "negative": 0.35000000000000003,
+    "avoid": 0.21000000000000002,
+    "change": 0,
+    "nil": 0
+  },
+  "SatisfactionTotal": 0.3375,
+  "UseIntentions": {
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    },
+    "player": {
+      "indicative": 0.25,
+      "counter-indicative": 0
+    }
+  },
+  "RelevanceTotal": {
+    "indicative": 0.5,
+    "counter-indicative": 1
+  },
+  "Relevance": {
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 1
+    },
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 1
+    }
+  },
+  "Engagement": {
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0.2
+    },
+    "player": {
+      "indicative": 0.6,
+      "counter-indicative": 0.30000000000000004
+    }
+  },
+  "Valence": {
+    "nil_feat2": {
+      "indicative": 0,
+      "counter-indicative": 0
+    },
+    "player": {
+      "indicative": 0.5,
+      "counter-indicative": 0.5
+    }
+  },
+  "Satisfaction": {
+    "nil_feat2": 0.15000000000000002,
+    "player": 0.525
+  },
+  "Action": "bad move",
+  "Tradeoff": {
+    "nil_feat2": 0.15000000000000002,
+    "player": 0.525
+  }
+}
