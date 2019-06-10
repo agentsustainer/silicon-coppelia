@@ -1,18 +1,44 @@
 {
-  "TradeoffTotal": 0.36500000000000005,
-  "Similarity": {
+  "SatisfactionTotal": 0.2,
+  "Relevance": {
     "player": {
-      "counter-indicative": 0.44999999999999996,
-      "indicative": 0.55
+      "counter-indicative": 0.19999999999999996,
+      "indicative": 0.8
     },
     "nil_feat2": {
-      "counter-indicative": 0.44999999999999996,
-      "indicative": 0.55
+      "counter-indicative": 1,
+      "indicative": 0
     }
+  },
+  "Satisfaction": {
+    "player": 0.4,
+    "nil_feat2": 0
   },
   "ValenceTotal": {
     "counter-indicative": 0.6,
     "indicative": 0.6
+  },
+  "UseIntentionsTotal": {
+    "counter-indicative": 0,
+    "indicative": 0.4
+  },
+  "Action": "good move",
+  "Similarity": {
+    "player": {
+      "counter-indicative": 0.55,
+      "indicative": 0.45
+    },
+    "nil_feat2": {
+      "counter-indicative": 0.55,
+      "indicative": 0.45
+    }
+  },
+  "FeatureSatisfaction": {
+    "positive": -0.8,
+    "negative": 0.8,
+    "avoid": -0.4,
+    "change": 0,
+    "nil": 0
   },
   "UseIntentions": {
     "player": {
@@ -24,9 +50,19 @@
       "indicative": 0
     }
   },
-  "UseIntentionsTotal": {
-    "counter-indicative": 0,
-    "indicative": 0.4
+  "Engagement": {
+    "player": {
+      "counter-indicative": 0.15999999999999998,
+      "indicative": 0.7200000000000001
+    },
+    "nil_feat2": {
+      "counter-indicative": 0.2,
+      "indicative": 0
+    }
+  },
+  "EngagementTotal": {
+    "counter-indicative": 0.18,
+    "indicative": 0.36000000000000004
   },
   "Valence": {
     "player": {
@@ -38,65 +74,29 @@
       "indicative": 0
     }
   },
-  "Action": "good move",
-  "Relevance": {
+  "SimilarityTotal": {
+    "counter-indicative": 0.55,
+    "indicative": 0.45
+  },
+  "ActionTendencies": {
     "player": {
-      "counter-indicative": 0.19999999999999996,
-      "indicative": 0.8
+      "good move": 0.8,
+      "bad move": -0.8,
+      "give up": -0.8
     },
     "nil_feat2": {
-      "counter-indicative": 1,
-      "indicative": 0
+      "nil_pos2": 0,
+      "nil_av2": 0,
+      "nil_neg2": 0
     }
   },
-  "EngagementTotal": {
-    "counter-indicative": 0.18,
-    "indicative": 0.36000000000000004
-  },
-  "Satisfaction": {
-    "player": 0.4,
-    "nil_feat2": 0
-  },
-  "SatisfactionTotal": 0.2,
+  "TradeoffTotal": 0.36500000000000005,
   "RelevanceTotal": {
     "counter-indicative": 1,
     "indicative": 0.8
   },
-  "ActionTendencies": {
-    "player": {
-      "bad move": -0.8,
-      "give up": -0.8,
-      "good move": 0.8
-    },
-    "nil_feat2": {
-      "nil_av2": 0,
-      "nil_pos2": 0,
-      "nil_neg2": 0
-    }
-  },
-  "FeatureSatisfaction": {
-    "avoid": -0.4,
-    "positive": -0.8,
-    "change": 0,
-    "negative": 0.8,
-    "nil": 0
-  },
-  "Engagement": {
-    "player": {
-      "counter-indicative": 0.15999999999999998,
-      "indicative": 0.7200000000000001
-    },
-    "nil_feat2": {
-      "counter-indicative": 0.2,
-      "indicative": 0
-    }
-  },
   "Tradeoff": {
     "player": 0.5800000000000001,
     "nil_feat2": 0.15000000000000002
-  },
-  "SimilarityTotal": {
-    "counter-indicative": 0.44999999999999996,
-    "indicative": 0.55
   }
 }
