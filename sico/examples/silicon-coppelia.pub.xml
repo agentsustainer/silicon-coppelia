@@ -877,7 +877,7 @@
             </entity>
             <entity name="similarityDistance" class="org.bitbucket.marrs.sico.actor.lib.compare.DummySimilarityDistance">
                 <display name="Similarity Distance"/>
-                <property name="similarity" class="ptolemy.data.expr.Parameter" value="0.55">
+                <property name="similarity" class="ptolemy.data.expr.Parameter" value="0.45">
                     <display name="Similarity"/>
                 </property>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[285.0, 225.0]">
