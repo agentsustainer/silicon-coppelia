@@ -1,3 +1,13 @@
+buildscript {
+    repositories {
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.github.jengelman.gradle.plugins:shadow:1.2.4'
+    }
+}
+
+apply plugin: 'com.github.johnrengelman.shadow'
 apply plugin: "java"
 apply plugin: "application"
 apply plugin: "eclipse"
@@ -30,12 +40,17 @@ jar {
      from javadoc.destinationDir
 }
 
+assemble.dependsOn shadowJar
+
 configurations {
     ptDoclet
 }
 
 dependencies {
-    compile "org.ptolemy:ptII:10.0.1.sico"
+    compile("org.ptolemy:ptII:10.0.1.sico") {
+        exclude group: 'junit', module: 'junit'
+        exclude group: 'commons-codec', module: 'commons-codec'
+    }
     compile "com.google.guava:guava:18.0"
     compile 'org.apache.commons:commons-math3:3.5'
     compile 'org.apache.httpcomponents:httpclient:4.5'
