@@ -1,19 +1,58 @@
 buildscript {
+    ext['dependencyPluginVersion'] = '0.6.1.RELEASE'
+    ext['springBootVersion'] = '1.4.1.RELEASE'
+    ext['platformVersion'] = '2.0.8.RELEASE'
+    ext['slf4jVersion'] = '1.7.21'
+    ext['logbackVersion'] = '1.1.7'
+
     repositories {
         jcenter()
+        mavenCentral()
     }
+
     dependencies {
-        classpath 'com.github.jengelman.gradle.plugins:shadow:1.2.4'
+//        classpath 'com.github.jengelman.gradle.plugins:shadow:1.2.4'
+        classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+//        classpath "io.spring.gradle:dependency-management-plugin:${dependencyPluginVersion}"
+    }
+
+    configurations {
+        compile.exclude module: "spring-boot-starter-tomcat"
     }
 }
 
-apply plugin: 'com.github.johnrengelman.shadow'
+//apply plugin: 'com.github.johnrengelman.shadow'
+apply plugin: 'io.spring.dependency-management'
 apply plugin: "java"
+// apply plugin: 'groovy'
+apply plugin: 'spring-boot'
 apply plugin: "application"
+apply plugin: 'war'
 apply plugin: "eclipse"
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+war {
+    baseName = 'undertow.springmvc'
+    version = '0.1'
+}
 
 repositories {
     mavenCentral()
+    maven {
+        url "http://repo.spring.io/snapshot"
+    }
+    maven {
+        url "http://repo.spring.io/milestone"
+    }
+    maven {
+        url "http://repo.spring.io/libs-snapshot"
+    }
+}
+
+configurations.all {
+    exclude group: 'commons-logging', module: 'commons-logging'
 }
 
 archivesBaseName = "sico"
@@ -25,7 +64,8 @@ task ptDoc(type: Javadoc) {
     }
 }
 
-mainClassName = "ptolemy.vergil.VergilApplication"
+mainClassName = "org.bitbucket.marrs.sico.SiliconCoppeliaApplication"
+// mainClassName = "ptolemy.vergil.VergilApplication"
 // mainClassName = "ptolemy.moml.MoMLCommandLineApplication"
 
 task createCmdStartScripts(type: CreateStartScripts) {
@@ -39,14 +79,18 @@ jar {
      from sourceSets.main.allSource
      from javadoc.destinationDir
 }
-
-assemble.dependsOn shadowJar
+bootRepackage.dependsOn("jar")
 
 configurations {
     ptDoclet
 }
 
 dependencies {
+    dependencyManagement {
+        imports {
+            mavenBom "io.spring.platform:platform-bom:${platformVersion}"
+        }
+    }
     compile("org.ptolemy:ptII:10.0.1.sico") {
         exclude group: 'junit', module: 'junit'
         exclude group: 'commons-codec', module: 'commons-codec'
@@ -55,9 +99,22 @@ dependencies {
     compile 'org.apache.commons:commons-math3:3.5'
     compile 'org.apache.httpcomponents:httpclient:4.5'
     compile 'com.google.code.gson:gson:2.3.1'
-    compile 'org.slf4j:slf4j-api:1.7.12'
-    compile 'org.slf4j:slf4j-simple:1.7.12'
+    compile "org.slf4j:slf4j-api:${slf4jVersion}"
+    compile "org.slf4j:jcl-over-slf4j:${slf4jVersion}"
+    compile "ch.qos.logback:logback-core:${logbackVersion}"
+    compile "ch.qos.logback:logback-classic:${logbackVersion}"
     compile 'com.amazonaws:aws-lambda-java-core:1.2.0'
+    compile "org.springframework.boot:spring-boot:${springBootVersion}"
+    compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+    compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+    compile "org.springframework.boot:spring-boot-starter-logging:${springBootVersion}"
+    compile("org.springframework.boot:spring-boot-starter-web:${springBootVersion}") {
+        exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"
+    }
+    compile "org.springframework.boot:spring-boot-starter-undertow:${springBootVersion}"
+    compile "org.springframework.boot:spring-boot-devtools:${springBootVersion}"
+
+    testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
     testCompile "org.mockito:mockito-all:1.+"
     testCompile "com.github.tomakehurst:wiremock:1.56"
 }
