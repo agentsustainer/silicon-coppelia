@@ -54,3 +54,8 @@ dependencies {
 	compile "com.google.guava:guava:18.0"
 	compile 'com.google.code.gson:gson:2.8.2'
 }
+
+applicationDistribution.into("bin") {
+	from(createCmdStartScripts)
+	fileMode = 0755
+}
