@@ -1,72 +1,29 @@
-buildscript {
-    ext['dependencyPluginVersion'] = '0.6.1.RELEASE'
-    ext['springBootVersion'] = '1.4.1.RELEASE'
-    ext['platformVersion'] = '2.0.8.RELEASE'
-    ext['slf4jVersion'] = '1.7.21'
-    ext['logbackVersion'] = '1.1.7'
-
-    repositories {
-        jcenter()
-        mavenCentral()
-    }
-
-    dependencies {
-//        classpath 'com.github.jengelman.gradle.plugins:shadow:1.2.4'
-        classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
-//        classpath "io.spring.gradle:dependency-management-plugin:${dependencyPluginVersion}"
-    }
-
-    configurations {
-        compile.exclude module: "spring-boot-starter-tomcat"
-    }
+plugins {
+	id 'org.springframework.boot' version '2.1.6.RELEASE'
+	id 'java'
 }
 
-//apply plugin: 'com.github.johnrengelman.shadow'
 apply plugin: 'io.spring.dependency-management'
-apply plugin: "java"
-// apply plugin: 'groovy'
-apply plugin: 'spring-boot'
-apply plugin: "application"
-apply plugin: 'war'
-apply plugin: "eclipse"
+apply plugin: 'application'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+group = 'org.bitbucket.marrs.sico'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '1.8'
 
-war {
-    baseName = 'undertow.springmvc'
-    version = '0.1'
+configurations {
+	developmentOnly
+	runtimeClasspath {
+		extendsFrom developmentOnly
+	}
+	compile.exclude module: "spring-boot-starter-tomcat"
 }
 
 repositories {
-    mavenCentral()
-    maven {
-        url "http://repo.spring.io/snapshot"
-    }
-    maven {
-        url "http://repo.spring.io/milestone"
-    }
-    maven {
-        url "http://repo.spring.io/libs-snapshot"
-    }
-}
-
-configurations.all {
-    exclude group: 'commons-logging', module: 'commons-logging'
-}
-
-archivesBaseName = "sico"
-
-task ptDoc(type: Javadoc) {
-    ext {
-        baseDir = "$project.buildDir/ptDocs"
-        docPath = "doc/codeDoc"
-    }
+	mavenCentral()
+	jcenter()
 }
 
 mainClassName = "org.bitbucket.marrs.sico.SiliconCoppeliaApplication"
-// mainClassName = "ptolemy.vergil.VergilApplication"
-// mainClassName = "ptolemy.moml.MoMLCommandLineApplication"
 
 task createCmdStartScripts(type: CreateStartScripts) {
   outputDir = file('build/sico/cmd')
@@ -75,111 +32,25 @@ task createCmdStartScripts(type: CreateStartScripts) {
   classpath = jar.outputs.files + project.configurations.runtime
 }
 
-jar {
-     from sourceSets.main.allSource
-     from javadoc.destinationDir
-}
-bootRepackage.dependsOn("jar")
-
-configurations {
-    ptDoclet
-}
-
 dependencies {
-    dependencyManagement {
-        imports {
-            mavenBom "io.spring.platform:platform-bom:${platformVersion}"
-        }
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-logging'
+	implementation('org.springframework.boot:spring-boot-starter-web') {
+        exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"
     }
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation "org.mockito:mockito-all:1.+"
+	testImplementation "com.github.tomakehurst:wiremock:1.56"
+
     compile("org.ptolemy:ptII:10.0.1.sico") {
         exclude group: 'junit', module: 'junit'
         exclude group: 'commons-codec', module: 'commons-codec'
+		exclude group: 'org.eclipse.jetty', module: 'jetty-all'
     }
-    compile "com.google.guava:guava:18.0"
-    compile 'org.apache.commons:commons-math3:3.5'
-    compile 'org.apache.httpcomponents:httpclient:4.5'
-    compile 'com.google.code.gson:gson:2.3.1'
-    compile "org.slf4j:slf4j-api:${slf4jVersion}"
-    compile "org.slf4j:jcl-over-slf4j:${slf4jVersion}"
-    compile "ch.qos.logback:logback-core:${logbackVersion}"
-    compile "ch.qos.logback:logback-classic:${logbackVersion}"
-    compile 'com.amazonaws:aws-lambda-java-core:1.2.0'
-    compile "org.springframework.boot:spring-boot:${springBootVersion}"
-    compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-    compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-    compile "org.springframework.boot:spring-boot-starter-logging:${springBootVersion}"
-    compile("org.springframework.boot:spring-boot-starter-web:${springBootVersion}") {
-        exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"
-    }
-    compile "org.springframework.boot:spring-boot-starter-undertow:${springBootVersion}"
-    compile "org.springframework.boot:spring-boot-devtools:${springBootVersion}"
-
-    testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    testCompile "org.mockito:mockito-all:1.+"
-    testCompile "com.github.tomakehurst:wiremock:1.56"
-}
-
-sourceSets {
-    test {
-        resources {
-            srcDir "examples"
-        }
-    }
-}
-
-ptDoc {
-    description = "Generates the documentation for actors in the Ptolemy user interface."
-    group = "documentation"
-
-    title = ""
-
-    source = sourceSets.main.allJava
-    destinationDir = new File(baseDir as String, docPath as String)
-
-    options.classpath = configurations.compile.files.asType(List)
-    options.docletpath = options.classpath
-    options.doclet = "doc.doclets.PtDoclet"
-
-    doLast {
-        copy {
-            into destinationDir
-            from javadoc.destinationDir
-        }
-
-        copy {
-            into sourceSets.main.output.resourcesDir
-            from(baseDir) {
-                include "**/*.xml"
-                include "**/*.html"
-            }
-        }
-    }
-}
-ptDoc.dependsOn(javadoc)
-jar.dependsOn(ptDoc)
-run.dependsOn(ptDoc)
-
-run {
-    args(["-configuration", "$projectDir/configs/configuration.xml"])
-}
-
-applicationDistribution.from("configs/") {
-    into "configs"
-}
-
-applicationDistribution.from("data/") {
-    into "data"
-}
-
-applicationDistribution.from("examples/") {
-    into "examples"
-}
-
-applicationDistribution.from("../doc/") {
-    into "doc"
-}
-
-applicationDistribution.into("bin") {
-    from(createCmdStartScripts)
-    fileMode = 0755
+	compile "org.springframework.boot:spring-boot-starter-undertow"
+	compile 'org.apache.commons:commons-math3:3.5'
+	compile 'org.apache.httpcomponents:httpclient:4.5'
+	compile "com.google.guava:guava:18.0"
+	compile 'com.google.code.gson:gson:2.8.2'
 }
