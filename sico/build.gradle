@@ -1,6 +1,7 @@
 plugins {
-	id 'org.springframework.boot' version '2.1.6.RELEASE'
 	id 'java'
+	id 'org.springframework.boot' version '2.1.6.RELEASE'
+	id "com.palantir.docker" version "0.22.1"
 }
 
 apply plugin: 'io.spring.dependency-management'
@@ -59,3 +60,10 @@ applicationDistribution.into("bin") {
 	from(createCmdStartScripts)
 	fileMode = 0755
 }
+
+docker {
+	name = 'robopop/silicon-coppelia'
+	files tasks.distTar.outputs
+}
+
+docker.dependsOn distTar

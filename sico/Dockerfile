@@ -1,5 +1,5 @@
 FROM openjdk:8
-ADD build/distributions/sico-0.1-SNAPSHOT.tar ./
+# ADD build/distributions/sico-0.1-SNAPSHOT.tar ./
 
 EXPOSE 8080
 ENV SICO_DATA_SOURCE="file"
