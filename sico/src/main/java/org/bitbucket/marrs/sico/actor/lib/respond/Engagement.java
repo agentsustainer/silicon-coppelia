@@ -5,11 +5,10 @@ import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.EPISTEMICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
-import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -56,18 +55,17 @@ public final class Engagement extends TypedCompositeActor {
 
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
-    private static final String ENGAGEMENT_CONNECTOR = "engagementConnector";
-    private static final String ENGAGEMENT_CONNECTOR_DISP = "Epistemics Connector";
-    private static final String IDT_CONNECTOR = "idtConnector";
-    private static final String IDT_CONNECTOR_DISP = "Epistemics Connector";
     private static final String ENGAGEMENT_ACTOR = "engagement";
     private static final String ENGAGEMENT_ACTOR_DISP = "Engagement";
     private static final String IDT_ACTOR = "tradeoff";
     private static final String IDT_ACTOR_DISP = "Tradeoff";
 
-    private static final String WEIGHT_MATRIX_PROPERTY = "engagement_weight_matrix";
-    private static final String ROW_MAPPING_PROPERTY = "engagement_row_mapping";
-    private static final String IDT_WEIGHT_PROPERTY = "idt_weight";
+    private static final String SATISFACTION_WEIGHT_IN = "idtWeightInput";
+    private static final String SATISFACTION_WEIGHT_IN_DISP = "IDT weight";
+    private static final String DECISION_WEIGHT_MATRIX_IN = "engagementWeightMatrixInput";
+    private static final String DECISION_WEIGHT_MATRIX_IN_DISP = "Engagement weight matrix";
+    private static final String DECISION_ROW_MAPPING_IN = "engagementRowMappingInput";
+    private static final String DECISION_ROW_MAPPING_IN_DISP = "Engagement row mapping";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}
@@ -148,9 +146,22 @@ public final class Engagement extends TypedCompositeActor {
      */
     public TypedIOPort tradeoffOutputTotal;
 
+    /**
+     * Input port for satisfaction weights.
+     */
+    public TypedIOPort idtWeightInput;
+
+    /**
+     * Input port for the decision weights.
+     */
+    public TypedIOPort engagementWeightMatrixInput;
+
+    /**
+     * Input port for the row mapping of the {@code decisionWeightMatrixInput}.
+     */
+    public TypedIOPort engagementRowMappingInput;
+
     public Discard featureSink;
-    public LinearModelDataConnector engagementConnector;
-    public WeightDataConnector idtConnector;
     public LinearModelEngagement engagement;
     public IDT tradeoff;
 
@@ -195,17 +206,16 @@ public final class Engagement extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        engagementConnector = new LinearModelDataConnector(this, ENGAGEMENT_CONNECTOR);
-        engagementConnector.setDisplayName(ENGAGEMENT_CONNECTOR_DISP);
-        engagementConnector.setRows(MODEL_DIM);
-        engagementConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
-        engagementConnector.setRowMappingRelation(ROW_MAPPING_PROPERTY);
+        idtWeightInput = createTypedInputPort(this, SATISFACTION_WEIGHT_IN, BaseType.DOUBLE);
+        idtWeightInput.setDisplayName(SATISFACTION_WEIGHT_IN_DISP);
+        engagementWeightMatrixInput = createTypedInputPort(this, DECISION_WEIGHT_MATRIX_IN, BaseType.DOUBLE_MATRIX);
+        engagementWeightMatrixInput.setDisplayName(DECISION_WEIGHT_MATRIX_IN_DISP);
+        engagementRowMappingInput = createRecordInputPort(this, DECISION_ROW_MAPPING_IN);
+        engagementRowMappingInput.setDisplayName(DECISION_ROW_MAPPING_IN_DISP);
+
         engagement = new LinearModelEngagement(this, ENGAGEMENT_ACTOR);
         engagement.setDisplayName(ENGAGEMENT_ACTOR_DISP);
 
-        idtConnector = new WeightDataConnector(this, IDT_CONNECTOR);
-        idtConnector.setDisplayName(IDT_CONNECTOR_DISP);
-        idtConnector.setWeightRelation(IDT_WEIGHT_PROPERTY);
         tradeoff = new IDT(this, IDT_ACTOR);
         tradeoff.setDisplayName(IDT_ACTOR_DISP);
 
@@ -218,9 +228,9 @@ public final class Engagement extends TypedCompositeActor {
         connect(valenceInput, engagement.valenceInput);
         connect(similarityInput, engagement.similarityInput);
 
-        connect(idtConnector.weightOutput, tradeoff.weightInput);
-        connect(engagementConnector.weightMatrixOutput, engagement.weightMatrixInput);
-        connect(engagementConnector.rowMappingOutput, engagement.rowMappingInput);
+        connect(idtWeightInput, tradeoff.weightInput);
+        connect(engagementWeightMatrixInput, engagement.weightMatrixInput);
+        connect(engagementRowMappingInput, engagement.rowMappingInput);
 
         ComponentRelation connect = connect(engagement.output, tradeoff.getEngagementInput());
         engagementOutput.link(connect);

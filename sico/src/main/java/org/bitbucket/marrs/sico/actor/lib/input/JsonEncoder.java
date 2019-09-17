@@ -71,6 +71,9 @@ public final class JsonEncoder extends TypedAtomicActor {
             Map<String, Token> epistemicsWeights = new HashMap<>();
             Map<String, Token> affordancesWeights = new HashMap<>();
 
+            Map<String, Token> beliefs = new HashMap<>();
+            Map<String, Token> weightParameters = new HashMap<>();
+
             List<FeatureInfo> featureInfoList = GSON.fromJson(jsonInput, FEATURE_INFO_LIST);
             for (FeatureInfo info : featureInfoList) {
                 info.validate();

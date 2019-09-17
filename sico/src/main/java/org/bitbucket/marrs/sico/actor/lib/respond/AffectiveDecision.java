@@ -2,10 +2,9 @@ package org.bitbucket.marrs.sico.actor.lib.respond;
 
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
-import org.bitbucket.marrs.sico.actor.lib.connect.WeightDataConnector;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -47,18 +46,17 @@ public final class AffectiveDecision extends TypedCompositeActor {
     private static final String FEATURE_SAT_OUT = "featureSatisfactionOutput";
     private static final String FEATURE_SAT_OUT_DISP = "Feature Satisfaction";
 
-    private static final String SATISFACTION_CONNECTOR = "satisfactionConnector";
-    private static final String SATISFACTION_CONNECTOR_DISP = "Epistemics Connector Satisfaction";
     private static final String SATISFACTION_ACTOR = "satisfaction";
     private static final String SATISFACTION_ACTOR_DISP = "Satisfaction";
-    private static final String DECISION_CONNECTOR = "decisionConnector";
-    private static final String DECISION_CONNECTOR_DISP = "Epistemics Connector Decision";
     private static final String DECISION_ACTOR = "decision";
     private static final String DECISION_ACTOR_DISP = "Decision";
 
-    private static final String SATISFACTION_WEIGHT_PROPERTY = "satisfaction_weight";
-    private static final String DECISION_WEIGHT_MATRIX_PROPERTY = "decision_weight_matrix";
-    private static final String DECISION_ROW_MAPPING_PROPERTY = "decision_row_mapping";
+    private static final String SATISFACTION_WEIGHT_IN = "satisfactionWeightInput";
+    private static final String SATISFACTION_WEIGHT_IN_DISP = "Satisfaction weight";
+    private static final String DECISION_WEIGHT_MATRIX_IN = "decisionWeightMatrixInput";
+    private static final String DECISION_WEIGHT_MATRIX_IN_DISP = "Decision weight matrix";
+    private static final String DECISION_ROW_MAPPING_IN = "decisionRowMappingInput";
+    private static final String DECISION_ROW_MAPPING_IN_DISP = "Decision row mapping";
 
     /**
      * Input port for the use intentions values. The input is of type
@@ -111,8 +109,21 @@ public final class AffectiveDecision extends TypedCompositeActor {
     public TypedIOPort satisfactionTotalOutput;
     public TypedIOPort featureSatisfactionOutput;
 
-    public WeightDataConnector satisfactionConnector;
-    public LinearModelDataConnector decisionConnector;
+    /**
+     * Input port for satisfaction weights.
+     */
+    public TypedIOPort satisfactionWeightInput;
+
+    /**
+     * Input port for the decision weights.
+     */
+    public TypedIOPort decisionWeightMatrixInput;
+
+    /**
+     * Input port for the row mapping of the {@code decisionWeightMatrixInput}.
+     */
+    public TypedIOPort decisionRowMappingInput;
+
     public Satisfaction satisfaction;
     public MaxSatisfactionDecision decision;
 
@@ -147,16 +158,12 @@ public final class AffectiveDecision extends TypedCompositeActor {
         featureSatisfactionOutput = createRecordOutputPort(this, FEATURE_SAT_OUT);
         featureSatisfactionOutput.setDisplayName(FEATURE_SAT_OUT_DISP);
 
-        satisfactionConnector = new WeightDataConnector(this, SATISFACTION_CONNECTOR);
-        satisfactionConnector.setDisplayName(SATISFACTION_CONNECTOR_DISP);
-        satisfactionConnector.setWeightRelation(SATISFACTION_WEIGHT_PROPERTY);
-
-        decisionConnector = new LinearModelDataConnector(this, DECISION_CONNECTOR);
-        decisionConnector.setDisplayName(DECISION_CONNECTOR_DISP);
-        decisionConnector.setMatrixRelation(DECISION_WEIGHT_MATRIX_PROPERTY);
-        decisionConnector.setRowMappingRelation(DECISION_ROW_MAPPING_PROPERTY);
-        decisionConnector.setRows(5);
-        decisionConnector.setColumns(3);
+        satisfactionWeightInput = createTypedInputPort(this, SATISFACTION_WEIGHT_IN, BaseType.DOUBLE);
+        satisfactionWeightInput.setDisplayName(SATISFACTION_WEIGHT_IN_DISP);
+        decisionWeightMatrixInput = createTypedInputPort(this, DECISION_WEIGHT_MATRIX_IN, BaseType.DOUBLE_MATRIX);
+        decisionWeightMatrixInput.setDisplayName(DECISION_WEIGHT_MATRIX_IN_DISP);
+        decisionRowMappingInput = createRecordInputPort(this, DECISION_ROW_MAPPING_IN);
+        decisionRowMappingInput.setDisplayName(DECISION_ROW_MAPPING_IN_DISP);
 
         satisfaction = new Satisfaction(this, SATISFACTION_ACTOR);
         satisfaction.setDisplayName(SATISFACTION_ACTOR_DISP);
@@ -164,12 +171,12 @@ public final class AffectiveDecision extends TypedCompositeActor {
         decision = new MaxSatisfactionDecision(this, DECISION_ACTOR);
         decision.setDisplayName(DECISION_ACTOR_DISP);
 
-        connect(satisfactionConnector.weightOutput, satisfaction.weightInput);
+        connect(satisfactionWeightInput, satisfaction.weightInput);
         connect(useIntentionsInput, satisfaction.useIntentionsInput);
         connect(tradeoffInput, satisfaction.tradeoffInput);
 
-        connect(decisionConnector.weightMatrixOutput, decision.weightsInput);
-        connect(decisionConnector.rowMappingOutput, decision.rowMappingInput);
+        connect(decisionWeightMatrixInput, decision.weightsInput);
+        connect(decisionRowMappingInput, decision.rowMappingInput);
         connect(engagementInput, decision.engagementInput);
         connect(actionsInput, decision.actionInput);
         connect(actionTendenciesInput, decision.actionTendenciesInput);

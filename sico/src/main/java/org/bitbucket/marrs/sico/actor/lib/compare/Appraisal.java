@@ -5,7 +5,6 @@ import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.AppraisalDataConnector;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -55,11 +54,17 @@ public final class Appraisal extends TypedCompositeActor {
     private static final String RELEVANCE_ACTOR_DISP = "Relevance";
     private static final String VALENCE_ACTOR = "valence";
     private static final String VALENCE_ACTOR_DISP = "Valence";
-    private static final String CONNECTOR = "connector";
-    private static final String CONNECTOR_DISP = "Epistemics connector";
     private static final String ETHICS_DISCARD_ACTOR = "ethicsdisc";
     private static final String ETHICS_DISCARD_ACTOR_DISP = "Ethics Discard";
 
+    private static final String FEATURE_TO_ACTION_INPUT = "featureToActionInput";
+    private static final String FEATURE_TO_ACTION_INPUT_DISP = "Feature to action";
+    private static final String GOAL_INPUT = "goalInput";
+    private static final String GOAL_INPUT_DISP = "Goals";
+    private static final String ACTION_TO_GOAL_INPUT = "actionToGoalInput";
+    private static final String ACTION_TO_GOAL_INPUT_DISP = "Action to goal";
+    private static final String ACTION_INPUT = "actionInput";
+    private static final String ACTION_INPUT_DISP = "Actions";
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}
      * with values of type {@link BaseType#DOUBLE}.
@@ -128,7 +133,59 @@ public final class Appraisal extends TypedCompositeActor {
      */
     public TypedIOPort actionTendenciesOutput;
 
-    public AppraisalDataConnector dataConnector;
+    
+    /**
+     * Input port for feature - action associations. The input is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
+     */
+    public TypedIOPort featureToActionInput;
+
+    /**
+     * Input port for data about the actions. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are JSON strings that hold data about the actions. The JSON strings
+     * contain a JSON object describing the action in the property "concept",
+     * the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort actionInput;
+
+    /**
+     * Input port for action - goal associations. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are arrays of JSON string tuples that describe the associations of
+     * actions with the goals.
+     * <p>
+     * The first entry in the tuple is a JSON object that contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2" and the truth value of
+     * the association in the property "truthValue".
+     * <p>
+     * The second entry in the tuple is a JSON object that contains a JSON
+     * object describing data related to the association. It contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2", the name of the data in
+     * the property "relation" and a string representation of the value of the
+     * data in the property "value".
+     */
+    public TypedIOPort actionToGoalInput;
+
+    /**
+     * Input port for data about the goals. The input is of type
+     * {@link BaseType#RECORD} where the keys are goal names and the values
+     * are arrays of JSON strings that hold data about the goals. The JSON
+     * strings contain a JSON object describing the goal in the property
+     * "concept", the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort goalInput;
+
+
     public Utility utility;
     public Relevance relevance;
     public Valence valence;
@@ -172,11 +229,14 @@ public final class Appraisal extends TypedCompositeActor {
         actionTendenciesOutput = createRecordOutputPort(this, ACTION_TENDENCIES_OUTPUT);
         actionTendenciesOutput.setDisplayName(ACTION_TENDENCIES_OUTPUT_DISP);
 
-        dataConnector = new AppraisalDataConnector(this, CONNECTOR);
-        dataConnector.setRows(7);
-        dataConnector.setMatrixRelation("relevance_weight_matrix");
-        dataConnector.setRowMappingRelation("relevance_row_mapping");
-        dataConnector.setDisplayName(CONNECTOR_DISP);
+        featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_INPUT);
+        featureToActionInput.setDisplayName(FEATURE_TO_ACTION_INPUT_DISP);
+        actionInput = createRecordInputPort(this, ACTION_INPUT);
+        actionInput.setDisplayName(ACTION_INPUT_DISP);
+        actionToGoalInput = createRecordInputPort(this, ACTION_TO_GOAL_INPUT);
+        actionToGoalInput.setDisplayName(ACTION_TO_GOAL_INPUT_DISP);
+        goalInput = createRecordInputPort(this, GOAL_INPUT);
+        goalInput.setDisplayName(GOAL_INPUT_DISP);
 
         utility = new Utility(this, UTILITY_ACTOR);
         utility.setDisplayName(UTILITY_ACTOR_DISP);
@@ -189,18 +249,15 @@ public final class Appraisal extends TypedCompositeActor {
         ethicsSink = new Discard(this, ETHICS_DISCARD_ACTOR);
         ethicsSink.setDisplayName(ETHICS_DISCARD_ACTOR_DISP);
 
-        ComponentRelation featureConnection = connect(featuresInput, dataConnector.featuresInput);
-
-        ComponentRelation featureToActionConn = connect(dataConnector.featureToActionOutput, utility.featureToActionInput);
-        ComponentRelation actionConn = connect(dataConnector.actionOutput, utility.actionInput);
-        ComponentRelation actionToGoalConn = connect(dataConnector.actionToGoalOutput, utility.actionToGoalInput);
-        ComponentRelation goalConn = connect(dataConnector.goalOutput, utility.goalInput);
+        ComponentRelation featureToActionConn = connect(featureToActionInput, utility.featureToActionInput);
+        ComponentRelation actionConn = connect(actionInput, utility.actionInput);
+        ComponentRelation actionToGoalConn = connect(actionToGoalInput, utility.actionToGoalInput);
+        ComponentRelation goalConn = connect(goalInput, utility.goalInput);
         connect(utility.utilitiesOutput, utilitiesOutput);
-//        connect(utility.maxUtilityActionOutput, maxUtilityActionsOutput);
         connect(utility.actionTendenciesOutput, actionTendenciesOutput);
         maxUtilityActionsOutput.link(actionConn);
 
-        relevance.featuresInput.link(featureConnection);
+        ComponentRelation featureConnection = connect(featuresInput, relevance.featuresInput);
         relevance.featureToActionInput.link(featureToActionConn);
         relevance.actionInput.link(actionConn);
         relevance.actionToGoalInput.link(actionToGoalConn);

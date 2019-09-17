@@ -6,7 +6,6 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
-import org.bitbucket.marrs.sico.actor.lib.connect.SimilarityDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.encode.Encoding;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
@@ -29,12 +28,17 @@ public final class Similarity extends TypedCompositeActor {
 
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
-    private static final String SIMILARITY_DATA_CONNECTOR = "similarityDataConnector";
-    private static final String SIMILARITY_DATA_CONNECTOR_DISP = "Epistemics Connector";
     private static final String SELF_ENCODER_ACTOR = "selfEncoding";
     private static final String SELF_ENCODER_ACTOR_DISP = "Encoding Self";
     private static final String DISTANCE_ACTOR = "similarityDistance";
     private static final String DISTANCE_ACTOR_DISP = "Similarity Distance";
+
+    private static final String FEATURES_SELF_INPUT = "featuresSelfInput";
+    private static final String FEATURES_SELF_INPUT_DISP = "Features Self";
+    private static final String SIMILARITY_WEIGHTS_INPUT = "similarityWeightsInput";
+    private static final String SIMILARITY_WEIGHTS_INPUT_DISP = "Similarity Weights";
+    private static final String DISSIMILARITY_WEIGHTS_INPUT = "dissimilarityWeightsInput";
+    private static final String DISSIMILARITY_WEIGHTS_INPUT_DISP = "Dissimilarity Weights";
 
     /**
      * Input port for the features. The port is of type {@link BaseType#RECORD}
@@ -81,7 +85,48 @@ public final class Similarity extends TypedCompositeActor {
      */
     public TypedIOPort similarityOutputTotal;
 
-    public SimilarityDataConnector similarityDataConnector;
+
+    /**
+     * Input port for feature - action associations. The input is of type
+     * {@link BaseType#RECORD} where the keys are feature names and the values
+     * are arrays of JSON strings that describe the associations of features
+     * with actions. The JSON strings contain a JSON object describing the
+     * feature in the property "concept1", a JSON object describing the action
+     * in the property "concept2" and the truth value of the association in the
+     * property "truthValue".
+     */
+    public TypedIOPort featuresSelfInput;
+
+    /**
+     * Input port for data about the actions. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are JSON strings that hold data about the actions. The JSON strings
+     * contain a JSON object describing the action in the property "concept",
+     * the name of the data in the property "relation" and a string
+     * representation of the value of the data in the property "value".
+     */
+    public TypedIOPort similarityWeightsInput;
+
+    /**
+     * Input port for action - goal associations. The input is of type
+     * {@link BaseType#RECORD} where the keys are action names and the values
+     * are arrays of JSON string tuples that describe the associations of
+     * actions with the goals.
+     * <p>
+     * The first entry in the tuple is a JSON object that contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2" and the truth value of
+     * the association in the property "truthValue".
+     * <p>
+     * The second entry in the tuple is a JSON object that contains a JSON
+     * object describing data related to the association. It contains a JSON
+     * object describing the action in the property "concept1", a JSON object
+     * describing the goal in the property "concept2", the name of the data in
+     * the property "relation" and a string representation of the value of the
+     * data in the property "value".
+     */
+    public TypedIOPort dissimilarityWeightsInput;
+
     public Discard featureSink;
     public Encoding selfEncoding;
     public SimilarityDistance similarityDistance;
@@ -109,19 +154,23 @@ public final class Similarity extends TypedCompositeActor {
         this.featureSink = new Discard(this, FEATURE_SINK);
         this.featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        this.similarityDataConnector = new SimilarityDataConnector(this, SIMILARITY_DATA_CONNECTOR);
-        this.similarityDataConnector.setDisplayName(SIMILARITY_DATA_CONNECTOR_DISP);
-
         this.selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
         this.selfEncoding.setDisplayName(SELF_ENCODER_ACTOR_DISP);
         this.similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
         this.similarityDistance.setDisplayName(DISTANCE_ACTOR_DISP);
 
+        this.featuresSelfInput = createRecordInputPort(this, FEATURES_SELF_INPUT);
+        this.featuresSelfInput.setDisplayName(FEATURES_SELF_INPUT_DISP);
+        this.similarityWeightsInput = createRecordInputPort(this, SIMILARITY_WEIGHTS_INPUT);
+        this.similarityWeightsInput.setDisplayName(SIMILARITY_WEIGHTS_INPUT_DISP);
+        this.dissimilarityWeightsInput = createRecordInputPort(this, DISSIMILARITY_WEIGHTS_INPUT);
+        this.dissimilarityWeightsInput.setDisplayName(DISSIMILARITY_WEIGHTS_INPUT_DISP);
+
         connect(featuresInput, featureSink.input);
 
-        connect(similarityDataConnector.featuresSelfOutput, selfEncoding.featuresInput);
-        connect(similarityDataConnector.similarityWeightsOutput, similarityDistance.simmilarityWeightInput);
-        connect(similarityDataConnector.dissimilarityWeightsOutput, similarityDistance.dissimmilarityWeightInput);
+        connect(featuresSelfInput, selfEncoding.featuresInput);
+        connect(similarityWeightsInput, similarityDistance.simmilarityWeightInput);
+        connect(dissimilarityWeightsInput, similarityDistance.dissimmilarityWeightInput);
 
         connect(selfEncoding.ethicsOutput, similarityDistance.ethicsInputSelf);
         connect(selfEncoding.affordancesOutput, similarityDistance.affordancesInputSelf);

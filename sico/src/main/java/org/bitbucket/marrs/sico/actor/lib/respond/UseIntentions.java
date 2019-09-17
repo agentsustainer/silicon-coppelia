@@ -3,10 +3,10 @@ package org.bitbucket.marrs.sico.actor.lib.respond;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AESTHETICS;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.actor.lib.connect.LinearModelDataConnector;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -48,13 +48,13 @@ public final class UseIntentions extends TypedCompositeActor {
 
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
-    private static final String USE_INTENTIONS_CONNECTOR_ACTOR = "useIntentionsConnector";
-    private static final String USE_INTENTIONS_CONNECTOR_ACTOR_DISP = "Epistemics Connector";
     private static final String USE_INTENTIONS_ACTOR = "useIntentions";
     private static final String USE_INTENTIONS_ACTOR_DISP = "Use intentions";
 
-    private static final String WEIGHT_MATRIX_PROPERTY = "use_intentions_weight_matrix";
-    private static final String ROW_MAPPING_PROPERTY = "use_intentions_row_mapping";
+    private static final String DECISION_WEIGHT_MATRIX_IN = "useIntentionsWeightMatrixInput";
+    private static final String DECISION_WEIGHT_MATRIX_IN_DISP = "Use intentions weight matrix";
+    private static final String DECISION_ROW_MAPPING_IN = "useIntentionsRowMappingInput";
+    private static final String DECISION_ROW_MAPPING_IN_DISP = "Use intentions row mapping";
 
     public TypedIOPort featuresInput;
 
@@ -110,8 +110,17 @@ public final class UseIntentions extends TypedCompositeActor {
      */
     public TypedIOPort useIntentionsOutputTotal;
 
+    /**
+     * Input port for the decision weights.
+     */
+    public TypedIOPort useIntentionsWeightMatrixInput;
+
+    /**
+     * Input port for the row mapping of the {@code decisionWeightMatrixInput}.
+     */
+    public TypedIOPort useIntentionsRowMappingInput;
+
     public Discard featureSink;
-    public LinearModelDataConnector useIntentionsConnector;
     public LinearModelUseIntentions useIntentions;
 
     public UseIntentions(Workspace workspace) throws IllegalActionException, NameDuplicationException {
@@ -150,11 +159,10 @@ public final class UseIntentions extends TypedCompositeActor {
         featureSink = new Discard(this, FEATURE_SINK);
         featureSink.setDisplayName(FEATURE_SINK_DISP);
 
-        useIntentionsConnector = new LinearModelDataConnector(this, USE_INTENTIONS_CONNECTOR_ACTOR);
-        useIntentionsConnector.setRows(MODEL_DIM);
-        useIntentionsConnector.setMatrixRelation(WEIGHT_MATRIX_PROPERTY);
-        useIntentionsConnector.setRowMappingRelation(ROW_MAPPING_PROPERTY);
-        useIntentionsConnector.setDisplayName(USE_INTENTIONS_CONNECTOR_ACTOR_DISP);
+        useIntentionsWeightMatrixInput = createTypedInputPort(this, DECISION_WEIGHT_MATRIX_IN, BaseType.DOUBLE_MATRIX);
+        useIntentionsWeightMatrixInput.setDisplayName(DECISION_WEIGHT_MATRIX_IN_DISP);
+        useIntentionsRowMappingInput = createRecordInputPort(this, DECISION_ROW_MAPPING_IN);
+        useIntentionsRowMappingInput.setDisplayName(DECISION_ROW_MAPPING_IN_DISP);
 
         useIntentions = new LinearModelUseIntentions(this, USE_INTENTIONS_ACTOR);
         useIntentions.setDisplayName(USE_INTENTIONS_ACTOR_DISP);
@@ -164,8 +172,8 @@ public final class UseIntentions extends TypedCompositeActor {
         connect(relevanceInput, useIntentions.relevanceInput);
         connect(valenceInput, useIntentions.valenceInput);
         connect(similarityInput, useIntentions.similarityInput);
-        connect(useIntentionsConnector.weightMatrixOutput, useIntentions.weightMatrixInput);
-        connect(useIntentionsConnector.rowMappingOutput, useIntentions.rowMappingInput);
+        connect(useIntentionsWeightMatrixInput, useIntentions.weightMatrixInput);
+        connect(useIntentionsRowMappingInput, useIntentions.rowMappingInput);
         connect(useIntentionsOutput, useIntentions.output);
         connect(useIntentionsOutputTotal, useIntentions.outputAggregate);
     }
