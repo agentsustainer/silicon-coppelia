@@ -12,23 +12,22 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 public final class UtilityAlgo {
-    private Map<String, Collection<AssociationData>> featureActionAssociationsInput;
-    private Map<String, ConceptMeta> actionMetaInput;
-    private Map<String, Collection<AssociationData>> actionGoalTransitionsInput;
-    private Map<String, ConceptMeta> goalMetaInput;
+    private Map<String, Collection<Edge>> featureActionAssociationsInput;
+    private Map<String, String> actionTypesInput;
+    private Map<String, Collection<Edge>> actionGoalTransitionsInput;
+    private Map<String, Double> goalMetaInput;
 
-    public UtilityAlgo(Map<String, Collection<AssociationData>> featureActionAssociationsInput,
-            Map<String, ConceptMeta> actionMetaInput,
-            Map<String, Collection<AssociationData>> actionGoalTransitionsInput,
-            Map<String, ConceptMeta> goalMetaInput) {
+    public UtilityAlgo(Map<String, Collection<Edge>> featureActionAssociationsInput,
+            Map<String, String> actionTypesInput,
+            Map<String, Collection<Edge>> actionGoalTransitionsInput,
+            Map<String, Double> goalAmbitionsInput) {
         this.featureActionAssociationsInput = featureActionAssociationsInput;
-        this.actionMetaInput = actionMetaInput;
+        this.actionTypesInput = actionTypesInput;
         this.actionGoalTransitionsInput = actionGoalTransitionsInput;
-        this.goalMetaInput = goalMetaInput;
+        this.goalMetaInput = goalAmbitionsInput;
     }
 
     public UtilityResult calcluateUtility(Set<String> features) {
@@ -37,7 +36,7 @@ public final class UtilityAlgo {
         Set<String> maxActionNames = new HashSet<>();
         for (String featureName : features) {
             List<ActionGoalTransition> transitions = featureActionAssociationsInput.get(featureName).stream()
-                    .flatMap(resolveTransitions(actionGoalTransitionsInput, actionMetaInput, goalMetaInput))
+                    .flatMap(resolveTransitions(actionGoalTransitionsInput, actionTypesInput, goalMetaInput))
                     .collect(toList());
             if (transitions.isEmpty()) {
                 continue;
@@ -54,16 +53,16 @@ public final class UtilityAlgo {
         return new UtilityResult(featureUtilities, allTransitions);
     }
 
-    private Function<AssociationData, Stream<ActionGoalTransition>> resolveTransitions(
-            Map<String, Collection<AssociationData>> actionGoalTransitions,
-            Map<String, ConceptMeta> actionMeta,
-            Map<String, ConceptMeta> goalMeta) {
+    private Function<Edge, Stream<ActionGoalTransition>> resolveTransitions(
+            Map<String, Collection<Edge>> actionGoalTransitions,
+            Map<String, String> actionTypes,
+            Map<String, Double> goalAmbitions) {
         return association -> {
-                String actionName = association.getAction(actionMeta.keySet()).getName();
-                double truthValue = association.getAssociation().getTruthValue();
+                String actionName = association.getNode(actionTypes.keySet());
+                double truthValue = association.getTruthValue();
 
                 return actionGoalTransitions.get(actionName).stream()
-                        .map(transition -> new ActionGoalTransition(transition, actionMeta, goalMeta, truthValue));
+                        .map(transition -> new ActionGoalTransition(transition, actionTypes, goalAmbitions, truthValue));
         };
     }
 }

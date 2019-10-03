@@ -9,25 +9,24 @@ import java.util.stream.Stream;
 
 import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 import ptolemy.kernel.util.IllegalActionException;
 
 public final class ValenceAlgo {
-    private final Map<String, Collection<AssociationData>> featureActionAssociations;
-    private final Map<String, ConceptMeta> actionMeta;
-    private final Map<String, Collection<AssociationData>> actionGoalTransitions;
-    private final Map<String, ConceptMeta> goalMeta;
+    private final Map<String, Collection<Edge>> featureActionAssociations;
+    private final Map<String, String> actionTypes;
+    private final Map<String, Collection<Edge>> actionGoalTransitions;
+    private final Map<String, Double> goalAmbitions;
 
-    public ValenceAlgo(Map<String, Collection<AssociationData>> featureActionAssociations,
-            Map<String, ConceptMeta> actionMeta,
-            Map<String, Collection<AssociationData>> actionGoalTransitions,
-            Map<String, ConceptMeta> goalMeta) {
+    public ValenceAlgo(Map<String, Collection<Edge>> featureActionAssociations,
+            Map<String, String> actionTypes,
+            Map<String, Collection<Edge>> actionGoalTransitions,
+            Map<String, Double> goalAmbitions) {
         this.featureActionAssociations = featureActionAssociations;
-        this.actionMeta = actionMeta;
+        this.actionTypes = actionTypes;
         this.actionGoalTransitions = actionGoalTransitions;
-        this.goalMeta = goalMeta;
+        this.goalAmbitions = goalAmbitions;
     }
 
     public FuzzyWeight calculateValence(String feature, FuzzyWeight affordances) throws IllegalActionException {
@@ -45,11 +44,11 @@ public final class ValenceAlgo {
         return new FuzzyWeight(valenceResult.getPositive(), valenceResult.getNegative());
     }
 
-    private Stream<ActionGoalTransition> resolveTransitions(AssociationData association) {
-        String actionName = association.getAction(actionMeta.keySet()).getName();
-        double truthValue = association.getAssociation().getTruthValue();
+    private Stream<ActionGoalTransition> resolveTransitions(Edge association) {
+        String actionName = association.getNode(actionTypes.keySet());
+        double truthValue = association.getTruthValue();
 
         return actionGoalTransitions.get(actionName).stream()
-                .map(transition -> new ActionGoalTransition(transition, actionMeta, goalMeta, truthValue));
+                .map(transition -> new ActionGoalTransition(transition, actionTypes, goalAmbitions, truthValue));
     }
 }

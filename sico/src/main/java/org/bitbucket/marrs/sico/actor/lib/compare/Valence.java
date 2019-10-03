@@ -1,5 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
+import static java.util.function.Function.identity;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateMax;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
@@ -16,8 +17,7 @@ import org.bitbucket.marrs.sico.algo.compare.ValenceAlgo;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
-import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.reflect.TypeToken;
@@ -36,7 +36,7 @@ import ptolemy.kernel.util.Workspace;
 public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     private static final Gson GSON = new Gson();
     @SuppressWarnings("serial")
-    private static final java.lang.reflect.Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
+    private static final java.lang.reflect.Type EDGE_COLLECTION = new TypeToken<Collection<Edge>>(){/**/}.getType();
 
     private static final String FEATURES_IN = "features";
     private static final String FEATURES_IN_DISP = "Features";
@@ -155,20 +155,20 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
         RecordToken featureToActions = (RecordToken) featureToActionInput.get(0);
-        Map<String, Collection<AssociationData>> featureActionAssociations = parse(featureToActions, ASSOCIATION_COLLECTION);
+        Map<String, Collection<Edge>> featureActionAssociations = parse(featureToActions, EDGE_COLLECTION);
 
         RecordToken actions = (RecordToken) actionInput.get(0);
-        Map<String, ConceptMeta> actionMeta = parse(actions, ConceptMeta.class);
+        Map<String, String> actionTypes = parse(actions, identity());
 
         RecordToken actionsToGoals = (RecordToken) actionToGoalInput.get(0);
-        Map<String, Collection<AssociationData>> actionGoalTransitions = parse(actionsToGoals, ASSOCIATION_COLLECTION);
+        Map<String, Collection<Edge>> actionGoalTransitions = parse(actionsToGoals, EDGE_COLLECTION);
 
         RecordToken goals = (RecordToken) goalInput.get(0);
-        Map<String, ConceptMeta> goalMeta = parse(goals, ConceptMeta.class);
+        Map<String, Double> goalMeta = parse(goals, Double::parseDouble);
 
         RecordToken affordances = (RecordToken) affordancesInput.get(0);
 
-        ValenceAlgo valenceAlgo = new ValenceAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
+        ValenceAlgo valenceAlgo = new ValenceAlgo(featureActionAssociations, actionTypes, actionGoalTransitions, goalMeta);
 
         return (feature, args) -> {
                 FuzzyWeight affordanceWeight = FUZZY_WEIGHT.convert(affordances.get(feature)).toFuzzyWeight();
@@ -182,10 +182,6 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     @Override
     protected Token aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
         return calculateMax(outputs);
-    }
-
-    private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
-        return parse(record, json -> GSON.fromJson(json, clazz));
     }
 
     private <T> Map<String, T> parse(RecordToken record, java.lang.reflect.Type type) throws IllegalActionException {

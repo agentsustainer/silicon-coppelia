@@ -6,7 +6,6 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
-import org.bitbucket.marrs.sico.actor.lib.connect.SimilarityDataConnector;
 import org.bitbucket.marrs.sico.actor.lib.encode.Encoding;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
@@ -77,7 +76,6 @@ public final class DummySimilarity extends TypedCompositeActor {
      */
     public TypedIOPort similarityOutputTotal;
 
-    public SimilarityDataConnector similarityDataConnector;
     public Discard featureSink;
     public Encoding selfEncoding;
     public DummySimilarityDistance similarityDistance;

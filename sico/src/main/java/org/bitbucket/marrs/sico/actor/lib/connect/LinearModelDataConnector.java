@@ -2,7 +2,7 @@ package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static com.google.common.base.Preconditions.checkState;
 import static java.util.stream.Collectors.toMap;
-import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
+import static org.bitbucket.marrs.sico.actor.lib.connect.ConceptMetaUtil.find;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
@@ -12,6 +12,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleMatrixToken;
@@ -23,9 +26,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
 /**
  * {@code LinearModelDataConnector} provides parameter data for
@@ -39,7 +39,7 @@ import com.google.gson.reflect.TypeToken;
  *      <li>self.json</li>
  * </ul>
  */
-public class LinearModelDataConnector extends SwitchableDataSourceConnector {
+class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     private static final Type DOUBLE_LIST_TYPE = new TypeToken<List<Double>>() {/**/}.getType();
     private static final Type STRING_TO_INT_MAP_TYPE = new TypeToken<Map<String, Integer>>() {/**/}.getType();
@@ -112,14 +112,6 @@ public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     public void setColumns(int columns) {
         this.columns = columns;
-    }
-
-    public void setMatrixRelation(String matrixRelation) {
-        this.matrixRelation = matrixRelation;
-    }
-
-    public void setRowMappingRelation(String rowMappingRelation) {
-        this.rowMappingRelation = rowMappingRelation;
     }
 
     @Override

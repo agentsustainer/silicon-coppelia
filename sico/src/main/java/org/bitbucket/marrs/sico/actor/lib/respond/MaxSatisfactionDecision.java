@@ -21,9 +21,7 @@ import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.linear.RealVector;
 import org.bitbucket.marrs.sico.actor.lib.base.LinearModel;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 
 import ptolemy.actor.NoTokenException;
@@ -51,8 +49,6 @@ import ptolemy.kernel.util.Workspace;
  * The result is the name of the selected action.
  */
 public final class MaxSatisfactionDecision extends TypedAtomicActor {
-    private static final Gson GSON = new Gson();
-    
     private static final String SATISFACTION_IN = "satisfactionInput";
     private static final String SATISFACTION_IN_DISP = "Satisfaction";
     private static final String ACTION_IN = "actionInput";
@@ -283,7 +279,7 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
 
     private String parseActionType(Token token) {
         try {
-            return GSON.fromJson(StringToken.convert(token).stringValue(), ConceptMeta.class).getValue();
+            return StringToken.convert(token).stringValue();
         } catch (JsonSyntaxException | IllegalActionException e) {
             throw new RuntimeException(e);
         }

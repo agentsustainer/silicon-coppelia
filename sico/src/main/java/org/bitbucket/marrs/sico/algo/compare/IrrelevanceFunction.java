@@ -13,7 +13,7 @@ public enum IrrelevanceFunction {
 
     public double calculate(List<ActionGoalTransition> transitions) {
         return transitions.stream()
-                .collect(groupingBy(t -> t.getGoal().getName())).values().stream()
+                .collect(groupingBy(t -> t.getGoalName())).values().stream()
                 .map(this::goalIrrelevance)
                 .max(naturalOrder())
                 .orElse(0.0);

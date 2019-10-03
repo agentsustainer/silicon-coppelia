@@ -1,6 +1,5 @@
 package org.bitbucket.marrs.sico.algo.compare;
 
-import static java.lang.Double.parseDouble;
 import static java.lang.Math.max;
 
 import java.util.ArrayList;
@@ -8,32 +7,29 @@ import java.util.Map;
 import java.util.stream.DoubleStream;
 
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.selemca.entity.Association;
-import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
-import org.bitbucket.marrs.sico.selemca.entity.Concept;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 public final class ActionGoalTransition {
 
-    private final Concept action;
-    private final Concept goal;
+    private final String action;
+    private final String goal;
     private final double truthValue;
     private final String actionType;
     private final double transitionWeight;
     private final double goalAmbition;
 
-    public ActionGoalTransition(AssociationData actionGoalAssociation,
-            Map<String, ConceptMeta> actionMetadata,
-            Map<String, ConceptMeta> goalMetadata,
+    public ActionGoalTransition(Edge actionGoalAssociation,
+            Map<String, String> actionTypes,
+            Map<String, Double> goalAmbitions,
             double featureActionTruthValue) {
-        this.action = actionGoalAssociation.getAction(actionMetadata.keySet());
+        this.action = actionGoalAssociation.getNode(actionTypes.keySet());
 
-        Association association = actionGoalAssociation.getAssociation();
+        Edge association = actionGoalAssociation;
         this.goal = association.getOtherConcept(action);
         this.truthValue = aggregateTruthValue(association.getTruthValue(), featureActionTruthValue);
-        this.actionType = actionMetadata.get(action.getName()).getValue();
-        this.transitionWeight = parseDouble(actionGoalAssociation.getMetadata().getValue());
-        this.goalAmbition = parseDouble(goalMetadata.get(goal.getName()).getValue());
+        this.actionType = actionTypes.get(action);
+        this.transitionWeight = actionGoalAssociation.getStrength();
+        this.goalAmbition = goalAmbitions.get(goal);
     }
 
     private double aggregateTruthValue(double... truthValues) {
@@ -42,19 +38,11 @@ public final class ActionGoalTransition {
         return max(0, 1 - totalUntruth);
     }
 
-    public Concept getAction() {
+    public String getActionName() {
         return action;
     }
 
-    public String getActionName() {
-        return action.getName();
-    }
-
-    public Concept getGoal() {
-        return goal;
-    }
-
-    public Concept getGoalName() {
+    public String getGoalName() {
         return goal;
     }
 
@@ -63,7 +51,7 @@ public final class ActionGoalTransition {
     }
 
     public ActionType getActionType() {
-        return new ActionType(action.getName(), actionType);
+        return new ActionType(action, actionType);
     }
 
     public FuzzyWeight getTransitionWeight() {

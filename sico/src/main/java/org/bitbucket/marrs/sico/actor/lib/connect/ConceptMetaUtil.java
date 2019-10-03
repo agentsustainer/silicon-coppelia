@@ -1,4 +1,4 @@
-package org.bitbucket.marrs.sico.actor.lib.util;
+package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import java.util.List;
 
@@ -6,7 +6,7 @@ import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
 import ptolemy.kernel.util.IllegalActionException;
 
-public final class ConceptMetaUtil {
+final class ConceptMetaUtil {
 
     public static ConceptMeta find(String relation, List<ConceptMeta> selfMeta) throws IllegalActionException {
         return selfMeta.stream()

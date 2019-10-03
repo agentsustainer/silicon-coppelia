@@ -8,25 +8,25 @@ package org.bitbucket.marrs.sico.selemca.entity;
  */
 public final class Association {
 
-    private Concept concept1;
-    private Concept concept2;
+    private String concept1;
+    private String concept2;
     private double truthValue;
 
     public Association() {
         // Support instantiation by reflection
     }
 
-    public Association(Concept concept1, Concept concept2, double truthValue) {
+    public Association(String concept1, String concept2, double truthValue) {
         this.concept1 = concept1;
         this.concept2 = concept2;
         this.truthValue = truthValue;
     }
 
-    public Concept getConcept1() {
+    public String getConcept1() {
         return concept1;
     }
 
-    public Concept getConcept2() {
+    public String getConcept2() {
         return concept2;
     }
 
@@ -34,7 +34,7 @@ public final class Association {
         return truthValue;
     }
 
-    public Concept getOtherConcept(Concept concept) {
+    public String getOtherConcept(String concept) {
         if (concept.equals(concept1)) {
             return concept2;
         }

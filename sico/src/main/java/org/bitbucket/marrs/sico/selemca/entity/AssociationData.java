@@ -24,10 +24,10 @@ public final class AssociationData {
         return metadata;
     }
 
-    public Concept getAction(Set<String> actionNames) {
-        if (actionNames.contains(association.getConcept1().getName())) {
+    public String getAction(Set<String> actionNames) {
+        if (actionNames.contains(association.getConcept1())) {
             return association.getConcept1();
-        } else if (actionNames.contains(association.getConcept2().getName())) {
+        } else if (actionNames.contains(association.getConcept2())) {
             return association.getConcept2();
         }
 

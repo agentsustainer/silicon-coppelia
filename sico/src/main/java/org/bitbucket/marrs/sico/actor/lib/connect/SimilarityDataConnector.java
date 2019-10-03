@@ -1,6 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.connect;
 
-import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
+import static org.bitbucket.marrs.sico.actor.lib.connect.ConceptMetaUtil.find;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
 import java.lang.reflect.Type;
@@ -36,7 +36,7 @@ import com.google.gson.reflect.TypeToken;
  *      <li>self.json</li>
  * </ul>
  */
-public final class SimilarityDataConnector extends SwitchableDataSourceConnector {
+final class SimilarityDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();

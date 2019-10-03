@@ -17,6 +17,8 @@ import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
 import org.bitbucket.marrs.sico.selemca.entity.AssociationMeta;
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
+import com.google.gson.Gson;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.RecordToken;
 import ptolemy.data.StringToken;
@@ -26,8 +28,6 @@ import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.gson.Gson;
 
 /**
  * {@code AppraisalDataConnector} provides data necessary for the appraisal
@@ -45,7 +45,7 @@ import com.google.gson.Gson;
  *      <li>goal_meta.json</li>
  * </ul>
  */
-public final class AppraisalDataConnector extends LinearModelDataConnector {
+final class AppraisalDataConnector extends LinearModelDataConnector {
 
     private static final AssociationMeta EMPTY_METADATA = new AssociationMeta(null, null, "0.0", "0.0");
 
@@ -186,9 +186,9 @@ public final class AppraisalDataConnector extends LinearModelDataConnector {
     }
 
     protected String getAssociate(Association association, String featureName) {
-        String name1 = association.getConcept1().getName();
+        String name1 = association.getConcept1();
 
-        return name1.equals(featureName) ? association.getConcept2().getName() : name1;
+        return name1.equals(featureName) ? association.getConcept2() : name1;
     }
 
     private List<AssociationData> createAssociationData(List<Association> goalLinks,

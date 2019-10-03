@@ -1,5 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
+import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
@@ -19,8 +20,7 @@ import org.bitbucket.marrs.sico.algo.compare.UtilityAlgo;
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-import org.bitbucket.marrs.sico.selemca.entity.AssociationData;
-import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
+import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
@@ -41,7 +41,7 @@ import ptolemy.kernel.util.Workspace;
 public class Utility extends TypedAtomicActor {
     private static final Gson GSON = new Gson();
     @SuppressWarnings("serial")
-    private static final Type ASSOCIATION_COLLECTION = new TypeToken<Collection<AssociationData>>(){/**/}.getType();
+    private static final Type EDGE_COLLECTION = new TypeToken<Collection<Edge>>(){/**/}.getType();
 
     private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
     private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";
@@ -186,18 +186,18 @@ public class Utility extends TypedAtomicActor {
         super.fire();
 
         RecordToken featureToActions = (RecordToken) featureToActionInput.get(0);
-        Map<String, Collection<AssociationData>> featureActionAssociations = parse(featureToActions, ASSOCIATION_COLLECTION);
+        Map<String, Collection<Edge>> featureActionAssociations = parse(featureToActions, EDGE_COLLECTION);
 
         RecordToken actions = (RecordToken) actionInput.get(0);
-        Map<String, ConceptMeta> actionMeta = parse(actions, ConceptMeta.class);
+        Map<String, String> actionTypes = parse(actions, identity());
 
         RecordToken actionsToGoals = (RecordToken) actionToGoalInput.get(0);
-        Map<String, Collection<AssociationData>> actionGoalTransitions = parse(actionsToGoals, ASSOCIATION_COLLECTION);
+        Map<String, Collection<Edge>> actionGoalTransitions = parse(actionsToGoals, EDGE_COLLECTION);
 
         RecordToken goals = (RecordToken) goalInput.get(0);
-        Map<String, ConceptMeta> goalMeta = parse(goals, ConceptMeta.class);
+        Map<String, Double> goalMeta = parse(goals, Double::parseDouble);
 
-        UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionMeta, actionGoalTransitions, goalMeta);
+        UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionTypes, actionGoalTransitions, goalMeta);
         UtilityResult utilityResult = utility.calcluateUtility(featureActionAssociations.keySet());
 
         Map<String, Token> featureUtilities= utilityResult.getFeatureUtilitiesResult().entrySet().stream()
@@ -223,10 +223,6 @@ public class Utility extends TypedAtomicActor {
         } catch (IllegalActionException e) {
             throw new IllegalArgumentException(e);
         }
-    }
-
-    private <T> Map<String, T> parse(RecordToken record, Class<T> clazz) throws IllegalActionException {
-        return parse(record, json -> GSON.fromJson(json, clazz));
     }
 
     private <T> Map<String, T> parse(RecordToken record, Type type) throws IllegalActionException {

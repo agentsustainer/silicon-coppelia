@@ -1,22 +1,21 @@
 package org.bitbucket.marrs.sico.actor.lib.connect;
 
 import static com.google.common.base.Preconditions.checkState;
-import static org.bitbucket.marrs.sico.actor.lib.util.ConceptMetaUtil.find;
+import static org.bitbucket.marrs.sico.actor.lib.connect.ConceptMetaUtil.find;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
 
 import java.util.List;
 
 import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
+import com.google.gson.Gson;
+
 import ptolemy.actor.TypedIOPort;
 import ptolemy.data.DoubleToken;
 import ptolemy.data.type.BaseType;
-import ptolemy.kernel.CompositeEntity;
 import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
-
-import com.google.gson.Gson;
 
 /**
  * {@code WeightDataConnector} provides weight data.
@@ -29,7 +28,7 @@ import com.google.gson.Gson;
  *      <li>self.json</li>
  * </ul>
  */
-public class WeightDataConnector extends SwitchableDataSourceConnector {
+class WeightDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
 
@@ -45,18 +44,13 @@ public class WeightDataConnector extends SwitchableDataSourceConnector {
         init();
     }
 
-    public WeightDataConnector(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name);
-        init();
-    }
-
     private void init() throws IllegalActionException, NameDuplicationException {
         weightOutput = createTypedOutputPort(this, "weightOutput", BaseType.DOUBLE);
     }
 
     @Override
     public void fire() throws IllegalActionException {
-        checkState(weightRelation != null, "Weight relationmust be set");
+        checkState(weightRelation != null, "Weight relation must be set");
 
         super.fire();
 

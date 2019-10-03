@@ -19,7 +19,7 @@ import ptolemy.kernel.util.Workspace;
  * Base class for actors that retrieve data from either files or an epistemics
  * engine.
  */
-public class SwitchableDataSourceConnector extends TypedAtomicActor {
+class SwitchableDataSourceConnector extends TypedAtomicActor {
     private static final String ENV_DATA_SOURCE = "SICO_DATA_SOURCE";
     private static final String ENV_EPISTEMICS_URL = "SICO_EPISTEMICS_URL";
     private static final String ENV_DATA_DIR = "SICO_DATA_DIR";

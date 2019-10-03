@@ -7,7 +7,6 @@ import org.junit.Test;
 
 import ptolemy.actor.CompositeActor;
 import ptolemy.actor.Manager;
-import ptolemy.actor.gui.ConfigurationApplication;
 import ptolemy.kernel.util.Workspace;
 import ptolemy.moml.MoMLParser;
 
