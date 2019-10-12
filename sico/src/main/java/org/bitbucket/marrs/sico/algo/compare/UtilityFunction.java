@@ -11,8 +11,8 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult.FeatureEntry;
-import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
 import org.bitbucket.marrs.sico.algo.util.RecursiveMeanCollector;
+import org.bitbucket.marrs.sico.data.FuzzyWeight;
 
 public enum UtilityFunction {
     RECURSIVE_MEAN(RecursiveMeanCollector.INSTANCE),

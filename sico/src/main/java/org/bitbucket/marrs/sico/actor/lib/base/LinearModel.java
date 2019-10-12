@@ -3,7 +3,7 @@ package org.bitbucket.marrs.sico.actor.lib.base;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.INT_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.INT_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;

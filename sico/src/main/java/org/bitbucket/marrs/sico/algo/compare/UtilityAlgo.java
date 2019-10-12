@@ -3,7 +3,6 @@ package org.bitbucket.marrs.sico.algo.compare;
 import static java.util.stream.Collectors.toList;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -12,17 +11,17 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import org.bitbucket.marrs.sico.data.entity.Edge;
+import org.bitbucket.marrs.sico.data.Edge;
 
 public final class UtilityAlgo {
-    private Map<String, Collection<Edge>> featureActionAssociationsInput;
+    private Map<String, List<Edge>> featureActionAssociationsInput;
     private Map<String, String> actionTypesInput;
-    private Map<String, Collection<Edge>> actionGoalTransitionsInput;
+    private Map<String, List<Edge>> actionGoalTransitionsInput;
     private Map<String, Double> goalMetaInput;
 
-    public UtilityAlgo(Map<String, Collection<Edge>> featureActionAssociationsInput,
+    public UtilityAlgo(Map<String, List<Edge>> featureActionAssociationsInput,
             Map<String, String> actionTypesInput,
-            Map<String, Collection<Edge>> actionGoalTransitionsInput,
+            Map<String, List<Edge>> actionGoalTransitionsInput,
             Map<String, Double> goalAmbitionsInput) {
         this.featureActionAssociationsInput = featureActionAssociationsInput;
         this.actionTypesInput = actionTypesInput;
@@ -54,11 +53,12 @@ public final class UtilityAlgo {
     }
 
     private Function<Edge, Stream<ActionGoalTransition>> resolveTransitions(
-            Map<String, Collection<Edge>> actionGoalTransitions,
+            Map<String, List<Edge>> actionGoalTransitions,
             Map<String, String> actionTypes,
             Map<String, Double> goalAmbitions) {
         return association -> {
-                String actionName = association.getNode(actionTypes.keySet());
+//                String actionName = association.getNode(actionTypes.keySet());
+                String actionName = association.getDestination();
                 double truthValue = association.getTruthValue();
 
                 return actionGoalTransitions.get(actionName).stream()

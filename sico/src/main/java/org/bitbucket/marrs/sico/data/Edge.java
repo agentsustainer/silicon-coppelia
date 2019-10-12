@@ -1,6 +1,4 @@
-package org.bitbucket.marrs.sico.data.entity;
-
-import java.util.Set;
+package org.bitbucket.marrs.sico.data;
 
 /**
  * Relation between 2 concepts in a concept-graph.
@@ -9,14 +7,10 @@ import java.util.Set;
  */
 public final class Edge {
 
-    private String source;
-    private String destination;
-    private double strength;
-    private double truthValue;
-
-    public Edge() {
-        // Support instantiation by reflection
-    }
+    private final String source;
+    private final String destination;
+    private final double strength;
+    private final double truthValue;
 
     public Edge(String source, String destination, double strength, double truthValue) {
         this.source = source;
@@ -36,7 +30,7 @@ public final class Edge {
     public double getStrength() {
         return strength;
     }
-    
+
     public double getTruthValue() {
         return truthValue;
     }
@@ -49,17 +43,6 @@ public final class Edge {
             return source;
         }
         throw new IllegalArgumentException(String.format("Node %s not part of association %s", node, this));
-    }
-
-    // TODO ??
-    public String getNode(Set<String> nodeNames) {
-        if (nodeNames.contains(source)) {
-            return source;
-        } else if (nodeNames.contains(destination)) {
-            return destination;
-        }
-
-        return null;
     }
 
     @Override

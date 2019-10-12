@@ -1,87 +1,75 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
-import static java.util.Arrays.asList;
+import static com.google.common.base.Preconditions.checkArgument;
+import static java.util.stream.Collectors.toSet;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.EDGE_LIST_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.STRING_MAP_CONVERTER;
 
-import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
+import org.bitbucket.marrs.sico.data.Edge;
+
+import ptolemy.data.ArrayToken;
+import ptolemy.data.RecordToken;
 import ptolemy.kernel.util.IllegalActionException;
 
 public class BeliefInfo {
-	private final String name;
+    private final Map<String, String> actionTypes;
+    private final Map<String, Double> goalAmbitions;
+    private final List<Edge> featureToActions;
+    private final List<Edge> actionToGoals;
+    private final List<FeatureInfo> featuresSelf;
 
-	private final Double positive;
-	private final Double negative;
+    public BeliefInfo(Map<String, String> actionTypes,
+            Map<String, Double> goalAmbitions,
+            List<Edge> featureToActions,
+            List<Edge> actionToGoals,
+            List<FeatureInfo> featuresSelf) {
+        this.actionTypes = actionTypes;
+        this.goalAmbitions = goalAmbitions;
+        this.featureToActions = featureToActions;
+        this.actionToGoals = actionToGoals;
+        this.featuresSelf = featuresSelf;
+    }
 
-	private final Double aesthPos;
-	private final Double aesthNeg;
+    public void validate() {
+        checkArgument(actionTypes.keySet().containsAll(getSources(actionToGoals)),
+                "Missing action types for actions");
+        checkArgument(goalAmbitions.keySet().containsAll(getDestinations(actionToGoals)),
+                "Missing goal ambitions for goals");
+        checkArgument(getSources(actionToGoals).containsAll(getDestinations(featureToActions)),
+                "Missing action-goal beliefs for actions");
+    }
 
-	private final Double ethPos;
-	private final Double ethNeg;
+    private Set<String> getSources(List<Edge> edgeList) {
+        return edgeList.stream().map(Edge::getDestination).collect(toSet());
+    }
 
-	private final Double epPos;
-	private final Double epNeg;
+    private Set<String> getDestinations(List<Edge> edgeList) {
+        return edgeList.stream().map(Edge::getDestination).collect(toSet());
+    }
 
-	private final Double affPos;
-	private final Double affNeg;
+    public RecordToken getActionTypes() throws IllegalActionException {
+        return STRING_MAP_CONVERTER.convert(actionTypes);
+    }
 
-	public BeliefInfo(String name,
-			Double positive,
-			Double negative,
-			Double aesthPos,
-			Double aesthNeg,
-			Double ethPos,
-			Double ethNeg,
-			Double epPos,
-			Double epNeg,
-			Double affPos,
-			Double affNeg) {
-		this.name = name;
-		this.positive = positive;
-		this.negative = negative;
-		this.aesthPos = aesthPos;
-		this.aesthNeg = aesthNeg;
-		this.ethPos = ethPos;
-		this.ethNeg = ethNeg;
-		this.epPos = epPos;
-		this.epNeg = epNeg;
-		this.affPos = affPos;
-		this.affNeg = affNeg;
-	}
+    public RecordToken getGoalAmbitions() throws IllegalActionException {
+        return DOUBLE_MAP_CONVERTER.convert(goalAmbitions);
+    }
 
-	public void validate() {
-		asList(positive, negative, aesthPos, aesthNeg, ethPos, ethNeg, epPos, epNeg, affPos, affNeg).stream()
-				.forEach(this::validate);
-	}
+    public ArrayToken getFeatureToActions() throws IllegalActionException {
+        return EDGE_LIST_CONVERTER.convert(featureToActions);
+    }
 
-	private void validate(Double weightValue) {
-		checkNotNull(weightValue);
-		checkState(weightValue >= 0.0 && weightValue <= 1.0, "Illegal weight value: " + weightValue);
-	}
+    public ArrayToken getActionToGoals() throws IllegalActionException {
+        return EDGE_LIST_CONVERTER.convert(actionToGoals);
+    }
 
-	public String getName() {
-		return name;
-	}
-
-	public FuzzyWeightToken getFeatureWeights() throws IllegalActionException {
-		return new FuzzyWeightToken(positive, negative);
-	}
-
-	public FuzzyWeightToken getAestheticsWeights() throws IllegalActionException {
-		return new FuzzyWeightToken(aesthPos, aesthNeg);
-	}
-
-	public FuzzyWeightToken getEthicsWeights() throws IllegalActionException {
-		return new FuzzyWeightToken(ethPos, ethNeg);
-	}
-
-	public FuzzyWeightToken getEpistemicsWeights() throws IllegalActionException {
-		return new FuzzyWeightToken(epPos, epNeg);
-	}
-
-	public FuzzyWeightToken getAffordancesWeights() throws IllegalActionException {
-		return new FuzzyWeightToken(affPos, affNeg);
-	}
+    public ArrayToken getFeaturesSelf() {
+        return null;
+    }
 
 }

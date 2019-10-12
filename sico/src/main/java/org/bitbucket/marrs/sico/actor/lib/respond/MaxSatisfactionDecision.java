@@ -7,7 +7,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.INT_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.INT_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.HashMap;

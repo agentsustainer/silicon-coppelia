@@ -2,7 +2,7 @@ package org.bitbucket.marrs.sico.data.token;
 
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
-import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
+import org.bitbucket.marrs.sico.data.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.data.DoubleToken;

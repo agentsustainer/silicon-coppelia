@@ -64,6 +64,7 @@ public final class JsonEncoder extends TypedAtomicActor {
         String jsonInput = null;
         try {
             jsonInput = normalize(rawInput.get(0).toString());
+            Input input = GSON.fromJson(jsonInput, Input.class);
 
             Map<String, Token> featureWeights = new HashMap<>();
             Map<String, Token> aestheticsWeights = new HashMap<>();
@@ -74,8 +75,7 @@ public final class JsonEncoder extends TypedAtomicActor {
             Map<String, Token> beliefs = new HashMap<>();
             Map<String, Token> weightParameters = new HashMap<>();
 
-            List<FeatureInfo> featureInfoList = GSON.fromJson(jsonInput, FEATURE_INFO_LIST);
-            for (FeatureInfo info : featureInfoList) {
+            for (FeatureInfo info : input.getFeatures()) {
                 info.validate();
 
                 featureWeights.put(info.getName(), info.getFeatureWeights());

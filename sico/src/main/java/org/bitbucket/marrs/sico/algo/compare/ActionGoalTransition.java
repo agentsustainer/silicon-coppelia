@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.DoubleStream;
 
-import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.data.entity.Edge;
+import org.bitbucket.marrs.sico.data.Edge;
+import org.bitbucket.marrs.sico.data.FuzzyWeight;
 
 public final class ActionGoalTransition {
 
@@ -22,7 +22,8 @@ public final class ActionGoalTransition {
             Map<String, String> actionTypes,
             Map<String, Double> goalAmbitions,
             double featureActionTruthValue) {
-        this.action = actionGoalAssociation.getNode(actionTypes.keySet());
+//      TODO  this.action = actionGoalAssociation.getNode(actionTypes.keySet());
+        this.action = actionGoalAssociation.getSource();
         this.goal = actionGoalAssociation.getOtherNode(action);
         this.truthValue = aggregateTruthValue(actionGoalAssociation.getTruthValue(), featureActionTruthValue);
         this.actionType = actionTypes.get(action);

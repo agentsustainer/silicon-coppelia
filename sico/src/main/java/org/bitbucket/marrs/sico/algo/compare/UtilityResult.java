@@ -7,9 +7,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
 
-import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
+import org.bitbucket.marrs.sico.data.FuzzyWeight;
+
+import java.util.Set;
 
 public final class UtilityResult {
     private final Map<String, FeatureEntry> featureUtilities;

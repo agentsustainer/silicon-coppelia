@@ -1,14 +1,14 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
+import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.DOUBLE_MAP_CONVERTER;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.STRING_MAP_CONVERTER;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.convertEdgeList;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.EDGE_LIST_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.STRING_MAP_CONVERTER;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -16,8 +16,8 @@ import java.util.Map.Entry;
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
 import org.bitbucket.marrs.sico.algo.compare.UtilityAlgo;
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult;
-import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.data.entity.Edge;
+import org.bitbucket.marrs.sico.data.Edge;
+import org.bitbucket.marrs.sico.data.FuzzyWeight;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
 import ptolemy.actor.TypedAtomicActor;
@@ -177,13 +177,15 @@ public class Utility extends TypedAtomicActor {
         super.fire();
 
         ArrayToken featureToActions = (ArrayToken) featureToActionInput.get(0);
-        Map<String, Collection<Edge>> featureActionAssociations = convertEdgeList(featureToActions);
+        Map<String, List<Edge>> featureActionAssociations = EDGE_LIST_CONVERTER.convert(featureToActions)
+                .stream().collect(groupingBy(Edge::getSource));
 
         RecordToken actions = (RecordToken) actionInput.get(0);
         Map<String, String> actionTypes = STRING_MAP_CONVERTER.convert(actions);
 
         ArrayToken actionsToGoals = (ArrayToken) actionToGoalInput.get(0);
-        Map<String, Collection<Edge>> actionGoalTransitions = convertEdgeList(actionsToGoals);
+        Map<String, List<Edge>> actionGoalTransitions = EDGE_LIST_CONVERTER.convert(actionsToGoals)
+                .stream().collect(groupingBy(Edge::getSource));
 
         RecordToken goals = (RecordToken) goalInput.get(0);
         Map<String, Double> goalAmbitions = DOUBLE_MAP_CONVERTER.convert(goals);

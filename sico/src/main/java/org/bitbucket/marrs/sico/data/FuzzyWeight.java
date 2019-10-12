@@ -1,4 +1,4 @@
-package org.bitbucket.marrs.sico.algo.util;
+package org.bitbucket.marrs.sico.data;
 
 public class FuzzyWeight {
     public static final FuzzyWeight ZERO = new FuzzyWeight(0.0, 0.0);
