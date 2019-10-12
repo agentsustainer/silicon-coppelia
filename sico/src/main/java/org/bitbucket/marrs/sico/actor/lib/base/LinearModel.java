@@ -3,7 +3,7 @@ package org.bitbucket.marrs.sico.actor.lib.base;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateAverage;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.intMapConverter;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.INT_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
@@ -34,7 +34,6 @@ import ptolemy.kernel.util.Workspace;
 */
 // This class is not abstract in order to support the documentation system.
 public class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
-
     private static final String WEIGHT_MATRIX_INPUT = "weightMatrixInput";
     private static final String WEIGHT_MATRIX_INPUT_DISP = "Weight Matrix";
 
@@ -201,7 +200,7 @@ public class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
 
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
-        Map<String, Integer> rowMapping = intMapConverter().convert((RecordToken) rowMappingInput.get(0));
+        Map<String, Integer> rowMapping = INT_MAP_CONVERTER.convert((RecordToken) rowMappingInput.get(0));
 
         DoubleMatrixToken weightMatrixToken = DoubleMatrixToken.convert(weightMatrixInput.get(0));
         RealMatrix weightMatrix = new Array2DRowRealMatrix(weightMatrixToken.doubleMatrix(), false);

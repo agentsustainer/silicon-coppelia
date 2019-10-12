@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import org.bitbucket.marrs.sico.selemca.entity.Edge;
+import org.bitbucket.marrs.sico.data.entity.Edge;
 
 public final class UtilityAlgo {
     private Map<String, Collection<Edge>> featureActionAssociationsInput;

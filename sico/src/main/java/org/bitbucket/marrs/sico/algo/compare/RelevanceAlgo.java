@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.selemca.entity.Edge;
+import org.bitbucket.marrs.sico.data.entity.Edge;
 
 public final class RelevanceAlgo {
     private final Map<String, Collection<Edge>> featureActionAssociations;

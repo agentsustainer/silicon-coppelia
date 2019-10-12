@@ -1,28 +1,26 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.function.Function.identity;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.DOUBLE_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.STRING_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.convertEdgeList;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.actor.lib.base.MultiRecordTransformation;
 import org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator;
 import org.bitbucket.marrs.sico.algo.compare.RelevanceAlgo;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
+import org.bitbucket.marrs.sico.data.entity.Edge;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-import org.bitbucket.marrs.sico.selemca.entity.Edge;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.reflect.TypeToken;
-import com.google.gson.Gson;
 
 import ptolemy.actor.TypedIOPort;
+import ptolemy.data.ArrayToken;
 import ptolemy.data.RecordToken;
-import ptolemy.data.StringToken;
 import ptolemy.data.Token;
 import ptolemy.data.type.BaseType;
 import ptolemy.kernel.CompositeEntity;
@@ -31,10 +29,6 @@ import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
 public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken> {
-    private static final Gson GSON = new Gson();
-    @SuppressWarnings("serial")
-    private static final java.lang.reflect.Type EDGE_COLLECTION = new TypeToken<Collection<Edge>>(){/**/}.getType();
-
     public static final int MODEL_DIM = 7;
 
     private static final String FEATURES_IN = "features";
@@ -139,17 +133,17 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
 
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
-        RecordToken featureToActions = (RecordToken) featureToActionInput.get(0);
-        Map<String, Collection<Edge>> featureActionAssociations = parse(featureToActions, EDGE_COLLECTION);
+        ArrayToken featureToActions = (ArrayToken) featureToActionInput.get(0);
+        Map<String, Collection<Edge>> featureActionAssociations = convertEdgeList(featureToActions);
 
         RecordToken actions = (RecordToken) actionInput.get(0);
-        Map<String, String> actionTypes = parse(actions, identity());
+        Map<String, String> actionTypes = STRING_MAP_CONVERTER.convert(actions);
 
-        RecordToken actionsToGoals = (RecordToken) actionToGoalInput.get(0);
-        Map<String, Collection<Edge>> actionGoalTransitions = parse(actionsToGoals, EDGE_COLLECTION);
+        ArrayToken actionsToGoals = (ArrayToken) actionToGoalInput.get(0);
+        Map<String, Collection<Edge>> actionGoalTransitions = convertEdgeList(actionsToGoals);
 
         RecordToken goals = (RecordToken) goalInput.get(0);
-        Map<String, Double> goalAmbitions = parse(goals, Double::parseDouble);
+        Map<String, Double> goalAmbitions = DOUBLE_MAP_CONVERTER.convert(goals);
 
         RelevanceAlgo relevanceAlgo = new RelevanceAlgo(featureActionAssociations, actionTypes, actionGoalTransitions, goalAmbitions);
 
@@ -163,19 +157,5 @@ public final class Relevance extends MultiRecordTransformation<FuzzyWeightToken>
     @Override
     protected FuzzyWeightToken aggregateOutput(Collection<FuzzyWeightToken> outputs) throws IllegalActionException {
         return FuzzyWeightCalculator.calculateMax(outputs);
-    }
-
-    private <T> Map<String, T> parse(RecordToken record, java.lang.reflect.Type type) throws IllegalActionException {
-        return parse(record, json -> GSON.fromJson(json, type));
-    }
-
-    private <T> Map<String, T> parse(RecordToken record, Function<String, T> parse) throws IllegalActionException {
-        Map<String, T> result = new HashMap<>();
-        for (String label : record.labelSet()) {
-            String json = StringToken.convert(record.get(label)).stringValue();
-            result.put(label, parse.apply(json));
-        }
-
-        return result;
     }
 }

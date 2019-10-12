@@ -7,7 +7,7 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInput
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.intMapConverter;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.INT_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.HashMap;
@@ -191,7 +191,7 @@ public final class MaxSatisfactionDecision extends TypedAtomicActor {
     private void doFire() throws IllegalActionException {
         super.fire();
 
-        Map<String, Integer> rowMapping = intMapConverter().convert((RecordToken) rowMappingInput.get(0));
+        Map<String, Integer> rowMapping = INT_MAP_CONVERTER.convert((RecordToken) rowMappingInput.get(0));
 
         DoubleMatrixToken weightMatrixToken = DoubleMatrixToken.convert(weightsInput.get(0));
         RealMatrix weightMatrix = new Array2DRowRealMatrix(weightMatrixToken.doubleMatrix(), false);

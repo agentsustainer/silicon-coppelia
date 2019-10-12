@@ -1,29 +1,24 @@
 package org.bitbucket.marrs.sico.actor.lib.compare;
 
-import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
-import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.doubleMapConverter;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.DOUBLE_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.STRING_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.actor.lib.util.RecordTokenConverter.convertEdgeList;
 
-import java.lang.reflect.Type;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.function.Function;
 
 import org.bitbucket.marrs.sico.algo.compare.ActionGoalTransition;
 import org.bitbucket.marrs.sico.algo.compare.UtilityAlgo;
 import org.bitbucket.marrs.sico.algo.compare.UtilityResult;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
+import org.bitbucket.marrs.sico.data.entity.Edge;
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
-import org.bitbucket.marrs.sico.selemca.entity.Edge;
-
-import com.google.common.reflect.TypeToken;
-import com.google.gson.Gson;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
@@ -39,10 +34,6 @@ import ptolemy.kernel.util.NameDuplicationException;
 import ptolemy.kernel.util.Workspace;
 
 public class Utility extends TypedAtomicActor {
-    private static final Gson GSON = new Gson();
-    @SuppressWarnings("serial")
-    private static final Type EDGE_COLLECTION = new TypeToken<Collection<Edge>>(){/**/}.getType();
-
     private static final String FEATURE_TO_ACTION_IN = "featureToActionInput";
     private static final String FEATURE_TO_ACTION_IN_DISP = "Feature - Actions";
     private static final String ACTION_IN = "actionInput";
@@ -185,19 +176,19 @@ public class Utility extends TypedAtomicActor {
     public void fire() throws IllegalActionException {
         super.fire();
 
-        RecordToken featureToActions = (RecordToken) featureToActionInput.get(0);
-        Map<String, Collection<Edge>> featureActionAssociations = parse(featureToActions, EDGE_COLLECTION);
+        ArrayToken featureToActions = (ArrayToken) featureToActionInput.get(0);
+        Map<String, Collection<Edge>> featureActionAssociations = convertEdgeList(featureToActions);
 
         RecordToken actions = (RecordToken) actionInput.get(0);
-        Map<String, String> actionTypes = parse(actions, identity());
+        Map<String, String> actionTypes = STRING_MAP_CONVERTER.convert(actions);
 
-        RecordToken actionsToGoals = (RecordToken) actionToGoalInput.get(0);
-        Map<String, Collection<Edge>> actionGoalTransitions = parse(actionsToGoals, EDGE_COLLECTION);
+        ArrayToken actionsToGoals = (ArrayToken) actionToGoalInput.get(0);
+        Map<String, Collection<Edge>> actionGoalTransitions = convertEdgeList(actionsToGoals);
 
         RecordToken goals = (RecordToken) goalInput.get(0);
-        Map<String, Double> goalMeta = parse(goals, Double::parseDouble);
+        Map<String, Double> goalAmbitions = DOUBLE_MAP_CONVERTER.convert(goals);
 
-        UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionTypes, actionGoalTransitions, goalMeta);
+        UtilityAlgo utility = new UtilityAlgo(featureActionAssociations, actionTypes, actionGoalTransitions, goalAmbitions);
         UtilityResult utilityResult = utility.calcluateUtility(featureActionAssociations.keySet());
 
         Map<String, Token> featureUtilities= utilityResult.getFeatureUtilitiesResult().entrySet().stream()
@@ -225,23 +216,9 @@ public class Utility extends TypedAtomicActor {
         }
     }
 
-    private <T> Map<String, T> parse(RecordToken record, Type type) throws IllegalActionException {
-        return parse(record, json -> GSON.fromJson(json, type));
-    }
-
-    private <T> Map<String, T> parse(RecordToken record, Function<String, T> parse) throws IllegalActionException {
-        Map<String, T> result = new HashMap<>();
-        for (String label : record.labelSet()) {
-            String json = StringToken.convert(record.get(label)).stringValue();
-            result.put(label, parse.apply(json));
-        }
-
-        return result;
-    }
-
     private Token convertToRecord(Map.Entry<String, Map<String, Double>> actionTendenciesEntry) {
         try {
-            return doubleMapConverter().convert(actionTendenciesEntry.getValue());
+            return DOUBLE_MAP_CONVERTER.convert(actionTendenciesEntry.getValue());
         } catch (IllegalActionException ex) {
             // This should never happen
             throw new RuntimeException(ex);

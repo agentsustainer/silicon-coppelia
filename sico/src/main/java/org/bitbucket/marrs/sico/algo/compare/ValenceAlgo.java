@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 
 import org.bitbucket.marrs.sico.algo.compare.ValenceFunction.ValenceResult;
 import org.bitbucket.marrs.sico.algo.util.FuzzyWeight;
-import org.bitbucket.marrs.sico.selemca.entity.Edge;
+import org.bitbucket.marrs.sico.data.entity.Edge;
 
 import ptolemy.kernel.util.IllegalActionException;
 
