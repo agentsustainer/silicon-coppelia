@@ -28,7 +28,7 @@
       }
     ],
     "beliefs": {
-        "features_self": [
+        "featuresSelf": [
             {
               name: "blond hair",
               positive: 0.0,
@@ -50,7 +50,7 @@
             "approach": "positive",
             "avoid": "avoid"
         },
-        "featureActions": [
+        "featureToActions": [
             {
                 "source": "lost 10$",
                 "destination": "return",
@@ -82,7 +82,7 @@
                 "truthValue": 1.0
             }
         ],
-        "actionGoals": [
+        "actionToGoals": [
             {
                 "source": "return",
                 "destination": "social contacts",
@@ -145,14 +145,14 @@
             }
         ],
         "goalAmbitions": {
-            "social contacts",: 0.5,
-            "prosperity",: 0.75
+            "social contacts": 0.5,
+            "prosperity": 0.75
         }
     },
     "weightParameters": {
-        "idt_weight": 0.5,
-        "satisfaction_weight": 0.5,
-        "similarity_weights": {
+        "idtWeight": 0.5,
+        "satisfactionWeight": 0.5,
+        "similarityWeights": {
             "ethicsIndicative": 0.1,
             "ethicsCounter": 0.1,
             "affordancesIndicative": 0.1,
@@ -162,7 +162,7 @@
             "epistemicsIndicative": 0.1,
             "epistemicsCounter": 0.1
         },
-        "dissimilarity_weights": {
+        "dissimilarityWeights": {
             "ethicsIndicative": 0.1,
             "ethicsCounter": 0.1,
             "affordancesIndicative": 0.1,
@@ -172,7 +172,7 @@
             "epistemicsIndicative": 0.1,
             "epistemicsCounter": 0.1
         },
-        "relevance_weight_matrix":
+        "relevanceWeightMatrix":
             [ 0.1, 0.1,
               0.1, 0.1,
               0.1, 0.1,
@@ -180,7 +180,7 @@
               0.1, 0.1,
               0.1, 0.1,
               0.1, 0.1 ],
-        "relevance_row_mapping": {
+        "relevanceRowMapping": {
             "good": 0,
             "bad": 1,
             "positive": 2,
@@ -189,7 +189,7 @@
             "avoid": 5,
             "nil": 6
         },
-        "use_intentions_weight_matrix":
+        "useIntentionsWeightMatrix":
             [ 1.0, 0.0,
               0.0, 1.0,
               0.0, 0.0,
@@ -199,8 +199,8 @@
               0.0, 0.0,
               0.0, 0.0,
               0.0, 0.0,
-              0.0, 0.0 ]
-        "use_intentions_row_mapping": {
+              0.0, 0.0 ],
+        "useIntentionsRowMapping": {
             "uiPos": 0,
             "uiNeg": 1,
             "simUiPos": 2,
@@ -212,7 +212,7 @@
             "uglUiPos": 8,
             "uglUiNeg": 9
         },
-        "engagement_weight_matrix",
+        "engagementWeightMatrix":
             [ 0.2, 0.0,
               0.0, 0.2,
               0.2, 0.0,
@@ -239,7 +239,7 @@
               0.0, 0.0,
               0.0, 0.0,
               0.0, 0.0 ],
-        "engagement_row_mapping": {
+        "engagementRowMapping": {
             "aid": 0,
             "obstacle": 1,
             "beautiful": 2,
@@ -266,15 +266,14 @@
             "beaIrr": 23,
             "uglRel": 24,
             "uglIrr": 25
-        }, 
-        "decision_weight_matrix":
+        },
+        "decisionWeightMatrix":
             [ 0.33, 0.33, 0.33,
               0.33, 0.33, 0.33,
               0.33, 0.33, 0.33,
               0.33, 0.33, 0.33,
               0.33, 0.33, 0.33 ],
-        },
-        "decision_row_mapping": {
+        "decisionRowMapping": {
             "positive": 0,
             "negative": 1,
             "avoid": 2,

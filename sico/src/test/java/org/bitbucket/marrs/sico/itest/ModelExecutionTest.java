@@ -15,7 +15,7 @@ public final class ModelExecutionTest extends ActorBaseTest {
 
     @Test
     public void modelExecutes() throws Exception {
-        InputStream momlStream = getClass().getResourceAsStream("/silicon-coppelia.pub.xml");
+        InputStream momlStream = getClass().getResourceAsStream("/silicon-coppelia.json.xml");
         Workspace workspace = getWorkspace();
         CompositeActor model = (CompositeActor) new MoMLParser(workspace).parse(null, "test model", momlStream);
         Manager manager = getManager();

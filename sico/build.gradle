@@ -50,7 +50,8 @@ dependencies {
 		exclude group: 'org.eclipse.jetty', module: 'jetty-all'
     }
 	compile "org.springframework.boot:spring-boot-starter-undertow"
-	compile 'org.apache.commons:commons-math3:3.5'
+    compile 'org.apache.commons:commons-math3:3.6.1'
+    compile 'org.apache.commons:commons-text:1.8'
 	compile 'org.apache.httpcomponents:httpclient:4.5'
 	compile "com.google.guava:guava:18.0"
 	compile 'com.google.code.gson:gson:2.8.2'

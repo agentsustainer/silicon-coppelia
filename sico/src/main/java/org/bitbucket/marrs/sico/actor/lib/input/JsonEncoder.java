@@ -1,8 +1,8 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
+import static org.apache.commons.text.StringEscapeUtils.unescapeJson;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
-import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +10,7 @@ import java.util.Map;
 import org.bitbucket.marrs.sico.actor.lib.util.PortUtil;
 
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
+import com.google.gson.JsonSyntaxException;
 
 import ptolemy.actor.TypedAtomicActor;
 import ptolemy.actor.TypedIOPort;
@@ -27,15 +27,12 @@ import ptolemy.kernel.util.Workspace;
  */
 public final class JsonEncoder extends TypedAtomicActor {
     private static final Gson GSON = new Gson();
-    private static final Type FEATURE_INFO_LIST = new TypeToken<List<FeatureInfo>>(){}.getType();
 
     public TypedIOPort rawInput;
 
     public TypedIOPort featuresOutput;
-    public TypedIOPort aestheticsOutput;
-    public TypedIOPort ethicsOutput;
-    public TypedIOPort epistemicsOutput;
-    public TypedIOPort affordancesOutput;
+    public TypedIOPort weightParametersOutput;
+    public TypedIOPort beliefsOutput;
 
     public JsonEncoder(Workspace workspace) throws IllegalActionException, NameDuplicationException {
         super(workspace);
@@ -50,60 +47,88 @@ public final class JsonEncoder extends TypedAtomicActor {
     private void init() throws IllegalActionException, NameDuplicationException {
         this.rawInput = PortUtil.createTypedInputPort(this, "rawInput", BaseType.STRING);
 
-        this.featuresOutput = createRecordOutputPort(this, "Features");
-        this.aestheticsOutput = createRecordOutputPort(this, "Aesthetics");
-        this.ethicsOutput = createRecordOutputPort(this, "Ethics");
-        this.epistemicsOutput = createRecordOutputPort(this, "Epistemics");
-        this.affordancesOutput = createRecordOutputPort(this, "Affordances");
+        this.featuresOutput = createRecordOutputPort(this, "features");
+        this.featuresOutput.setDisplayName("Features");
+        this.weightParametersOutput = createRecordOutputPort(this, "weightParameters");
+        this.weightParametersOutput.setDisplayName("Weight Parameters");
+        this.beliefsOutput = createRecordOutputPort(this, "beliefs");
+        this.beliefsOutput.setDisplayName("Beliefs");
     }
 
     @Override
     public void fire() throws IllegalActionException {
         super.fire();
 
-        String jsonInput = null;
+        String jsonInput = normalize(rawInput.get(0).toString());
         try {
-            jsonInput = normalize(rawInput.get(0).toString());
             Input input = GSON.fromJson(jsonInput, Input.class);
 
-            Map<String, Token> featureWeights = new HashMap<>();
-            Map<String, Token> aestheticsWeights = new HashMap<>();
-            Map<String, Token> ethicsWeights = new HashMap<>();
-            Map<String, Token> epistemicsWeights = new HashMap<>();
-            Map<String, Token> affordancesWeights = new HashMap<>();
-
-            Map<String, Token> beliefs = new HashMap<>();
-            Map<String, Token> weightParameters = new HashMap<>();
-
-            for (FeatureInfo info : input.getFeatures()) {
-                info.validate();
-
-                featureWeights.put(info.getName(), info.getFeatureWeights());
-                aestheticsWeights.put(info.getName(), info.getAestheticsWeights());
-                ethicsWeights.put(info.getName(), info.getEthicsWeights());
-                epistemicsWeights.put(info.getName(), info.getEpistemicsWeights());
-                affordancesWeights.put(info.getName(), info.getAffordancesWeights());
-            }
-
-            featuresOutput.send(0, new RecordToken(featureWeights));
-            aestheticsOutput.send(0, new RecordToken(aestheticsWeights));
-            ethicsOutput.send(0, new RecordToken(ethicsWeights));
-            epistemicsOutput.send(0, new RecordToken(epistemicsWeights));
-            affordancesOutput.send(0, new RecordToken(affordancesWeights));
-        } catch (Exception e) {
+            featuresOutput.send(0, createDomainEncodings(input.getFeatures()));
+            beliefsOutput.send(0, createBeliefRecords(input.getBeliefs()));
+            weightParametersOutput.send(0, createWeightParameterRecords(input.getWeightParameters()));
+        } catch (JsonSyntaxException | IllegalActionException e) {
             throw new IllegalActionException(this, e, "Error parsing JSON: " + jsonInput);
         }
     }
 
-    private String normalize(String string) {
-        String normalized = string.trim();
-        if (normalized.startsWith("\"") || normalized.startsWith("'")) {
-            normalized = normalized.substring(1);
-        }
-        if (normalized.endsWith("\"") || normalized.endsWith("'")) {
-            normalized = normalized.substring(0, normalized.length() - 1);
+    private RecordToken createDomainEncodings(List<Feature> features) throws IllegalActionException {
+        Map<String, Token> featureWeights = new HashMap<>();
+        Map<String, Token> aestheticsWeights = new HashMap<>();
+        Map<String, Token> ethicsWeights = new HashMap<>();
+        Map<String, Token> epistemicsWeights = new HashMap<>();
+        Map<String, Token> affordancesWeights = new HashMap<>();
+
+        for (Feature feature : features) {
+            featureWeights.put(feature.getName(), feature.getFeatureWeights());
+            aestheticsWeights.put(feature.getName(), feature.getAestheticsWeights());
+            ethicsWeights.put(feature.getName(), feature.getEthicsWeights());
+            epistemicsWeights.put(feature.getName(), feature.getEpistemicsWeights());
+            affordancesWeights.put(feature.getName(), feature.getAffordancesWeights());
         }
 
-        return normalized;
+        Map<String, Token> domainEncodings = new HashMap<>();
+        domainEncodings.put("features", new RecordToken(featureWeights));
+        domainEncodings.put("aesthetics", new RecordToken(aestheticsWeights));
+        domainEncodings.put("ethics", new RecordToken(ethicsWeights));
+        domainEncodings.put("epistemics", new RecordToken(epistemicsWeights));
+        domainEncodings.put("affordances", new RecordToken(affordancesWeights));
+
+        return new RecordToken(domainEncodings);
+    }
+
+    private RecordToken createBeliefRecords(Beliefs beliefInfo) throws IllegalActionException {
+        Map<String, Token> beliefs = new HashMap<>();
+        beliefs.put("actionTypes", beliefInfo.getActionTypes());
+        beliefs.put("featureToActions", beliefInfo.getFeatureToActions());
+        beliefs.put("actionToGoals", beliefInfo.getActionToGoals());
+        beliefs.put("goalAmbitions", beliefInfo.getGoalAmbitions());
+        beliefs.put("affordances", createDomainEncodings(beliefInfo.getFeaturesSelf()));
+
+        return new RecordToken(beliefs);
+    }
+
+    private RecordToken createWeightParameterRecords(WeightParameters weightParameterInfo) throws IllegalActionException {
+        Map<String, Token> weightParameters = new HashMap<>();
+        weightParameters.put("similarityWeight", weightParameterInfo.getSimilarityWeight());
+        weightParameters.put("dissimilarityWeight", weightParameterInfo.getDissimilarityWeight());
+        weightParameters.put("idtWeight", weightParameterInfo.getIdtWeight());
+        weightParameters.put("satisfactionWeight", weightParameterInfo.getSatisfactionWeight());
+        weightParameters.put("engagementWeightMatrix", weightParameterInfo.getEngagementWeightMatrix());
+        weightParameters.put("engagementRowMapping", weightParameterInfo.getEngagementRowMapping());
+        weightParameters.put("useIntentionsWeightMatrix", weightParameterInfo.getUseIntentionsWeightMatrix());
+        weightParameters.put("useIntentionsRowMapping", weightParameterInfo.getUseIntentionsRowMapping());
+        weightParameters.put("decisionWeightMatrix", weightParameterInfo.getDecisionWeightMatrix());
+        weightParameters.put("decisionRowMapping", weightParameterInfo.getDecisionRowMapping());
+
+        return new RecordToken(weightParameters);
+    }
+
+    private String normalize(String string) {
+        String normalized = unescapeJson(string);
+        if (normalized.startsWith("\"") && normalized.endsWith("\"")) {
+        	normalized = normalized.substring(1, normalized.length() - 1);
+        }
+        
+		return normalized;
     }
 }

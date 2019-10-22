@@ -214,7 +214,7 @@ public class LinearModel extends MultiRecordTransformation<FuzzyWeightToken> {
                 RealVector result = weightMatrix.preMultiply(argumentVector);
 
                 return new FuzzyWeightToken(result.getEntry(0), result.getEntry(1));
-        };
+            };
     }
 
     /**

@@ -2,26 +2,26 @@ package org.bitbucket.marrs.sico.actor.lib.input;
 
 import java.util.List;
 
-public final class Input {
-    private final List<FeatureInfo> features;
-    private final BeliefInfo beliefs;
-    private final WeightParameterInfo weightParameters;
+final class Input {
+    private final List<Feature> features;
+    private final Beliefs beliefs;
+    private final WeightParameters weightParameters;
 
-    public Input(List<FeatureInfo> features, BeliefInfo beliefs, WeightParameterInfo weightParameters) {
+    Input(List<Feature> features, Beliefs beliefs, WeightParameters weightParameters) {
         this.features = features;
         this.beliefs = beliefs;
         this.weightParameters = weightParameters;
     }
 
-    public List<FeatureInfo> getFeatures() {
+    List<Feature> getFeatures() {
         return features;
     }
 
-    public BeliefInfo getBeliefs() {
+    Beliefs getBeliefs() {
         return beliefs;
     }
 
-    public WeightParameterInfo getWeightParameters() {
+    WeightParameters getWeightParameters() {
         return weightParameters;
     }
 }

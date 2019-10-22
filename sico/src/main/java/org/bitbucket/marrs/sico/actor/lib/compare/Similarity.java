@@ -168,7 +168,7 @@ public final class Similarity extends TypedCompositeActor {
 
         connect(featuresInput, featureSink.input);
 
-        connect(featuresSelfInput, selfEncoding.featuresInput);
+        connect(featuresSelfInput, selfEncoding.input);
         connect(similarityWeightsInput, similarityDistance.simmilarityWeightInput);
         connect(dissimilarityWeightsInput, similarityDistance.dissimmilarityWeightInput);
 
