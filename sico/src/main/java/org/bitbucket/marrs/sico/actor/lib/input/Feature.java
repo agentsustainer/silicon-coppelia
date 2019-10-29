@@ -6,13 +6,12 @@ import static java.util.Arrays.asList;
 
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
 
+import ptolemy.data.DoubleToken;
 import ptolemy.kernel.util.IllegalActionException;
 
 final class Feature {
     private final String name;
-
-    private final Double positive;
-    private final Double negative;
+    private final Double weight;
 
     private final Double aesthPos;
     private final Double aesthNeg;
@@ -26,11 +25,10 @@ final class Feature {
     private final Double affPos;
     private final Double affNeg;
 
-    Feature(String name, Double positive, Double negative, Double aesthPos, Double aesthNeg, Double ethPos,
+    Feature(String name, Double weight, Double aesthPos, Double aesthNeg, Double ethPos,
             Double ethNeg, Double epPos, Double epNeg, Double affPos, Double affNeg) {
         this.name = name;
-        this.positive = positive;
-        this.negative = negative;
+		this.weight = weight;
         this.aesthPos = aesthPos;
         this.aesthNeg = aesthNeg;
         this.ethPos = ethPos;
@@ -42,7 +40,7 @@ final class Feature {
     }
 
     void validate() {
-        asList(positive, negative, aesthPos, aesthNeg, ethPos, ethNeg, epPos, epNeg, affPos, affNeg).stream()
+        asList(weight, aesthNeg, ethPos, ethNeg, epPos, epNeg, affPos, affNeg).stream()
                 .forEach(this::validate);
     }
 
@@ -55,8 +53,8 @@ final class Feature {
         return name;
     }
 
-    FuzzyWeightToken getFeatureWeights() throws IllegalActionException {
-        return new FuzzyWeightToken(positive, negative);
+    DoubleToken getWeight() {
+    	return new DoubleToken(weight);
     }
 
     FuzzyWeightToken getAestheticsWeights() throws IllegalActionException {

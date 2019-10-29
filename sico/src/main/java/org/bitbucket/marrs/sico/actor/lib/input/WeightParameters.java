@@ -1,5 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
+import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.INT_MAP_CONVERTER;
 import static ptolemy.data.MatrixToken.DO_COPY;
 
@@ -14,8 +15,8 @@ import ptolemy.data.RecordToken;
 import ptolemy.kernel.util.IllegalActionException;
 
 final class WeightParameters {
-    private final double similarityWeight;
-    private final double dissimilarityWeight;
+    private final Map<String, Double> similarityWeights;
+    private final Map<String, Double> dissimilarityWeights;
     private final double satisfactionWeight;
     private final double idtWeight;
     private final List<Double> decisionWeightMatrix;
@@ -25,12 +26,12 @@ final class WeightParameters {
     private final List<Double> useIntentionsWeightMatrix;
     private final Map<String, Integer> useIntentionsRowMapping;
 
-    WeightParameters(double similarityWeight, double dissimilarityWeight, double satisfactionWeight,
+    WeightParameters(Map<String, Double> similarityWeights, Map<String, Double> dissimilarityWeights, double satisfactionWeight,
             double idtWeight, List<Double> decisionWeightMatrix, Map<String, Integer> decisionRowMapping,
             List<Double> engagementWeightMatrix, Map<String, Integer> engagementRowMapping,
             List<Double> useIntentionsWeightMatrix, Map<String, Integer> useIntentionsRowMapping) {
-        this.similarityWeight = similarityWeight;
-        this.dissimilarityWeight = dissimilarityWeight;
+        this.similarityWeights = similarityWeights;
+        this.dissimilarityWeights = dissimilarityWeights;
         this.satisfactionWeight = satisfactionWeight;
         this.idtWeight = idtWeight;
         this.decisionWeightMatrix = decisionWeightMatrix;
@@ -45,12 +46,12 @@ final class WeightParameters {
 
     }
 
-    DoubleToken getSimilarityWeight() {
-        return new DoubleToken(similarityWeight);
+    RecordToken getSimilarityWeights() throws IllegalActionException {
+        return DOUBLE_MAP_CONVERTER.convert(similarityWeights);
     }
 
-    DoubleToken getDissimilarityWeight() {
-        return new DoubleToken(dissimilarityWeight);
+    RecordToken getDissimilarityWeights() throws IllegalActionException {
+        return DOUBLE_MAP_CONVERTER.convert(dissimilarityWeights);
     }
 
     DoubleToken getSatisfactionWeight() {

@@ -3,10 +3,12 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 import static java.util.stream.Collectors.groupingBy;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
 import static org.bitbucket.marrs.sico.actor.lib.util.FuzzyWeightCalculator.calculateMax;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createArrayInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.EDGE_LIST_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.STRING_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.data.type.EdgeType.EDGE;
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import java.util.Collection;
@@ -117,12 +119,12 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
     public TypedIOPort goalInput;
 
     public Valence(Workspace workspace) throws IllegalActionException, NameDuplicationException {
-        super(workspace, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
+        super(workspace, INPUTS, FUZZY_WEIGHT, BaseType.DOUBLE);
         init();
     }
 
     public Valence(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
-        super(container, name, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
+        super(container, name, INPUTS, FUZZY_WEIGHT, BaseType.DOUBLE);
         init();
     }
 
@@ -133,13 +135,13 @@ public class Valence extends MultiRecordTransformation<FuzzyWeightToken> {
         affordancesInput = createRecordInputPort(this, AFFORDANCES.inputName);
         affordancesInput.setDisplayName(AFFORDANCES.inputDisplayName);
 
-        featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_IN);
+        featureToActionInput = createArrayInputPort(this, FEATURE_TO_ACTION_IN, EDGE);
         featureToActionInput.setDisplayName(FEATURE_TO_ACTION_IN_DISP);
 
         actionInput = createRecordInputPort(this, ACTION_IN);
         actionInput.setDisplayName(ACTION_IN_DISP);
 
-        actionToGoalInput = createRecordInputPort(this, ACTION_TO_GOAL_IN);
+        actionToGoalInput = createArrayInputPort(this, ACTION_TO_GOAL_IN, EDGE);
         actionToGoalInput.setDisplayName(ACTION_TO_GOAL_IN_DISP);
 
         goalInput = createRecordInputPort(this, GOAL_IN);

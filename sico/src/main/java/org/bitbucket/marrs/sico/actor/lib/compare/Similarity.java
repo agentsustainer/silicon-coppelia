@@ -6,7 +6,9 @@ import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createTypedOutput
 import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
-import org.bitbucket.marrs.sico.actor.lib.encode.Encoding;
+import org.bitbucket.marrs.sico.actor.lib.input.FeatureDisassembler;
+import org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort;
+import org.bitbucket.marrs.sico.actor.lib.util.PortUtil;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
 import ptolemy.actor.TypedCompositeActor;
@@ -19,7 +21,7 @@ import ptolemy.kernel.util.NameDuplicationException;
 
 public final class Similarity extends TypedCompositeActor {
 
-    private static final String FEATURES_IN = "featuresInput";
+	private static final String FEATURES_IN = "featuresInput";
     private static final String FEATURES_IN_DISP = "Features";
     private static final String SIMILARITY_OUT = "similarityOutput";
     private static final String SIMILARITY_OUT_DISP = "Similarity";
@@ -28,6 +30,8 @@ public final class Similarity extends TypedCompositeActor {
 
     private static final String FEATURE_SINK = "featureSink";
     private static final String FEATURE_SINK_DISP = "Discard";
+    private static final String FEATURE_SELF_SINK = "featureSelfSink";
+    private static final String FEATURE_SELF_SINK_DISP = "Discard Self";
     private static final String SELF_ENCODER_ACTOR = "selfEncoding";
     private static final String SELF_ENCODER_ACTOR_DISP = "Encoding Self";
     private static final String DISTANCE_ACTOR = "similarityDistance";
@@ -128,7 +132,8 @@ public final class Similarity extends TypedCompositeActor {
     public TypedIOPort dissimilarityWeightsInput;
 
     public Discard featureSink;
-    public Encoding selfEncoding;
+    public Discard featureSelfSink;
+    public FeatureDisassembler selfEncoding;
     public SimilarityDistance similarityDistance;
 
     public Similarity(CompositeEntity container, String name) throws IllegalActionException, NameDuplicationException {
@@ -153,13 +158,15 @@ public final class Similarity extends TypedCompositeActor {
 
         this.featureSink = new Discard(this, FEATURE_SINK);
         this.featureSink.setDisplayName(FEATURE_SINK_DISP);
+        this.featureSelfSink = new Discard(this, FEATURE_SELF_SINK);
+        this.featureSelfSink.setDisplayName(FEATURE_SELF_SINK_DISP);
 
-        this.selfEncoding = new Encoding(this, SELF_ENCODER_ACTOR);
+        this.selfEncoding = new FeatureDisassembler(this, SELF_ENCODER_ACTOR);
         this.selfEncoding.setDisplayName(SELF_ENCODER_ACTOR_DISP);
         this.similarityDistance = new SimilarityDistance(this, DISTANCE_ACTOR);
         this.similarityDistance.setDisplayName(DISTANCE_ACTOR_DISP);
 
-        this.featuresSelfInput = createRecordInputPort(this, FEATURES_SELF_INPUT);
+        this.featuresSelfInput = PortUtil.createTypedInputPort(this, FEATURES_SELF_INPUT, FeaturesPort.getRecordType());
         this.featuresSelfInput.setDisplayName(FEATURES_SELF_INPUT_DISP);
         this.similarityWeightsInput = createRecordInputPort(this, SIMILARITY_WEIGHTS_INPUT);
         this.similarityWeightsInput.setDisplayName(SIMILARITY_WEIGHTS_INPUT_DISP);
@@ -169,9 +176,10 @@ public final class Similarity extends TypedCompositeActor {
         connect(featuresInput, featureSink.input);
 
         connect(featuresSelfInput, selfEncoding.input);
-        connect(similarityWeightsInput, similarityDistance.simmilarityWeightInput);
-        connect(dissimilarityWeightsInput, similarityDistance.dissimmilarityWeightInput);
+        connect(similarityWeightsInput, similarityDistance.simmilarityWeightsInput);
+        connect(dissimilarityWeightsInput, similarityDistance.dissimmilarityWeightsInput);
 
+        connect(selfEncoding.featuresOutput, featureSelfSink.input);
         connect(selfEncoding.ethicsOutput, similarityDistance.ethicsInputSelf);
         connect(selfEncoding.affordancesOutput, similarityDistance.affordancesInputSelf);
         connect(selfEncoding.aestheticsOutput, similarityDistance.aestheticsInputSelf);

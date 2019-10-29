@@ -2,8 +2,10 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.AFFORDANCES;
 import static org.bitbucket.marrs.sico.actor.lib.base.DomainPort.ETHICS;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createArrayInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
+import static org.bitbucket.marrs.sico.data.type.EdgeType.EDGE;
 
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
 
@@ -229,11 +231,11 @@ public final class Appraisal extends TypedCompositeActor {
         actionTendenciesOutput = createRecordOutputPort(this, ACTION_TENDENCIES_OUTPUT);
         actionTendenciesOutput.setDisplayName(ACTION_TENDENCIES_OUTPUT_DISP);
 
-        featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_INPUT);
+        featureToActionInput = createArrayInputPort(this, FEATURE_TO_ACTION_INPUT, EDGE);
         featureToActionInput.setDisplayName(FEATURE_TO_ACTION_INPUT_DISP);
         actionInput = createRecordInputPort(this, ACTION_INPUT);
         actionInput.setDisplayName(ACTION_INPUT_DISP);
-        actionToGoalInput = createRecordInputPort(this, ACTION_TO_GOAL_INPUT);
+        actionToGoalInput = createArrayInputPort(this, ACTION_TO_GOAL_INPUT, EDGE);
         actionToGoalInput.setDisplayName(ACTION_TO_GOAL_INPUT_DISP);
         goalInput = createRecordInputPort(this, GOAL_INPUT);
         goalInput.setDisplayName(GOAL_INPUT_DISP);

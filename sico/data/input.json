@@ -2,8 +2,7 @@
     "features": [
       {
         "name": "lost 10$",
-        "positive": 0.0,
-        "negative": 0.0,
+        "weight": 1.0,
         "aesthPos": 0.0,
         "aesthNeg": 0.0,
         "ethPos": 0.0,
@@ -15,8 +14,7 @@
       },
       {
         "name": "blond hair",
-        "positive": 0.0,
-        "negative": 0.0,
+        "weight": 1.0,
         "aesthPos": 1.0,
         "aesthNeg": 0.0,
         "ethPos": 0.0,
@@ -30,17 +28,16 @@
     "beliefs": {
         "featuresSelf": [
             {
-              name: "blond hair",
-              positive: 0.0,
-              negative: 0.0,
-              aesthPos: 1.0,
-              aesthNeg: 0.0,
-              ethPos: 0.0,
-              ethNeg: 0.0,
-              epPos: 1.0,
-              epNeg: 0.0,
-              affPos: 0.25,
-              affNeg: 0.25
+              "name": "blond hair",
+              "weight": 1.0,
+              "aesthPos": 1.0,
+              "aesthNeg": 0.0,
+              "ethPos": 0.0,
+              "ethNeg": 0.0,
+              "epPos": 1.0,
+              "epNeg": 0.0,
+              "affPos": 0.25,
+              "affNeg": 0.25
             }
         ],
         "actionTypes": {

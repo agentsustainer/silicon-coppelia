@@ -27,11 +27,11 @@ public class SimilarityDistanceTest extends ActorBaseTest {
         feedConstantInput(similarity, similarity.aestheticsInputSelf, "{ \"feature\" = { \"indicative\" = 1.0, \"counter-indicative\" = 1.0 } }");
         feedConstantInput(similarity, similarity.epistemicsInputSelf, "{ \"feature\" = { \"indicative\" = 1.0, \"counter-indicative\" = 1.0 } }");
 
-        feedConstantInput(similarity, similarity.simmilarityWeightInput, "{ \"ethicsIndicative\" = 1.0, \"ethicsCounter\" = 1.0, "
+        feedConstantInput(similarity, similarity.simmilarityWeightsInput, "{ \"ethicsIndicative\" = 1.0, \"ethicsCounter\" = 1.0, "
                 + "\"affordancesIndicative\" = 1.0, \"affordancesCounter\" = 1.0, "
                 + "\"aestheticsIndicative\" = 1.0, \"aestheticsCounter\" = 1.0, "
                 + "\"epistemicsIndicative\" = 1.0, \"epistemicsCounter\"= 1.0 }");
-        feedConstantInput(similarity, similarity.dissimmilarityWeightInput, "{ \"ethicsIndicative\" = 1.0, \"ethicsCounter\" = 1.0, "
+        feedConstantInput(similarity, similarity.dissimmilarityWeightsInput, "{ \"ethicsIndicative\" = 1.0, \"ethicsCounter\" = 1.0, "
                 + "\"affordancesIndicative\" = 1.0, \"affordancesCounter\" = 1.0, "
                 + "\"aestheticsIndicative\" = 1.0, \"aestheticsCounter\" = 1.0, "
                 + "\"epistemicsIndicative\" = 1.0, \"epistemicsCounter\"= 1.0 }");

@@ -1,4 +1,6 @@
-package org.bitbucket.marrs.sico.actor.lib.encode;
+package org.bitbucket.marrs.sico.actor.lib.input;
+
+import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
 
 import org.bitbucket.marrs.sico.actor.lib.base.DomainPort;
 import org.bitbucket.marrs.sico.data.type.FuzzyWeightType;
@@ -58,17 +60,23 @@ public final class Encoding extends RecordDisassembler {
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
-        epistemicsOutput = (TypedIOPort) newPort(DomainPort.EPISTEMICS.outputName);
+    	input.setTypeAtMost(BaseType.RECORD);
+
+    	epistemicsOutput = (TypedIOPort) newPort(DomainPort.EPISTEMICS.outputName);
         epistemicsOutput.setDisplayName(DomainPort.EPISTEMICS.outputDisplayName);
+        epistemicsOutput.setTypeEquals(FUZZY_WEIGHT);
         epistemicsOutput.setOutput(true);
         aestheticsOutput = (TypedIOPort) newPort(DomainPort.AESTHETICS.outputName);
         aestheticsOutput.setDisplayName(DomainPort.AESTHETICS.outputDisplayName);
+        aestheticsOutput.setTypeEquals(FUZZY_WEIGHT);
         aestheticsOutput.setOutput(true);
         affordancesOutput = (TypedIOPort) newPort(DomainPort.AFFORDANCES.outputName);
         affordancesOutput.setDisplayName(DomainPort.AFFORDANCES.outputDisplayName);
+        affordancesOutput.setTypeEquals(FUZZY_WEIGHT);
         affordancesOutput.setOutput(true);
         ethicsOutput = (TypedIOPort) newPort(DomainPort.ETHICS.outputName);
         ethicsOutput.setDisplayName(DomainPort.ETHICS.outputDisplayName);
+        ethicsOutput.setTypeEquals(FUZZY_WEIGHT);
         ethicsOutput.setOutput(true);
     }
 }

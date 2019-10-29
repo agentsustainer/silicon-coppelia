@@ -9,12 +9,15 @@
             <doc>Silicon Coppélia Actors</doc>
             <entity name="Input" class="ptolemy.moml.EntityLibrary">
                 <doc>Input</doc>
+                <entity name="Belief Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.BeliefDisassembler"></entity>
+                <entity name="Features Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.FeatureDisassembler"></entity>
+                <entity name="Weight Parameter Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.WeightParameterDisassembler"></entity>
+                <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.input.Encoding"></entity>
                 <entity name="JsonEncoder" class="org.bitbucket.marrs.sico.actor.lib.input.JsonEncoder"></entity>
                 <entity name="JsonFileEncoder" class="org.bitbucket.marrs.sico.actor.lib.input.JsonFileEncoder"></entity>
             </entity>
             <entity name="Encode" class="ptolemy.moml.EntityLibrary">
                 <doc>Encode</doc>
-                <entity name="Encoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding"></entity>
                 <entity name="LookupDomainEncoder" class="org.bitbucket.marrs.sico.actor.lib.encode.LookupDomainEncoder"></entity>
             </entity>
             <entity name="Compare" class="ptolemy.moml.EntityLibrary">

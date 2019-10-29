@@ -10,7 +10,7 @@
     </property>
     <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.2105263157894737">
     </property>
-    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{339.00000000000006, 317.6875849184782}">
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{339.00000000000006, 317.68758491847797}">
     </property>
     <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
     </property>
@@ -94,7 +94,7 @@
         <property name="Respond" class="ptolemy.vergil.kernel.attributes.RectangleAttribute">
             <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="false">
             </property>
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[675.0, 380.0]">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{675.0, 380.0}">
             </property>
             <property name="width" class="ptolemy.data.expr.Parameter" value="375.0">
             </property>
@@ -1487,7 +1487,12 @@
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[155.0, 105.0]">
                 </property>
             </entity>
-            <entity name="selfEncoding" class="org.bitbucket.marrs.sico.actor.lib.encode.Encoding">
+            <entity name="featureSelfSink" class="ptolemy.actor.lib.Discard">
+                <display name="Discard Self"/>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[545.0, 30.0]">
+                </property>
+            </entity>
+            <entity name="selfEncoding" class="org.bitbucket.marrs.sico.actor.lib.input.FeatureDisassembler">
                 <display name="Encoding Self"/>
                 <property name="_location" class="ptolemy.kernel.util.Location" value="[150.0, -10.0]">
                 </property>
@@ -1506,44 +1511,34 @@
                     <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                     </property>
                 </port>
-                <port name="epistemicsOutput" class="ptolemy.actor.TypedIOPort">
+                <port name="aesthetics" class="ptolemy.actor.TypedIOPort">
                     <property name="output"/>
-                    <display name="Epistemics"/>
+                    <display name="aesthetics"/>
                     <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                    </property>
-                    <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                    </property>
-                    <property name="_location" class="ptolemy.kernel.util.Location" value="[350.0, 280.0]">
                     </property>
                 </port>
-                <port name="aestheticsOutput" class="ptolemy.actor.TypedIOPort">
+                <port name="ethics" class="ptolemy.actor.TypedIOPort">
                     <property name="output"/>
-                    <display name="Aesthetics"/>
+                    <display name="ethics"/>
                     <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                    </property>
-                    <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                    </property>
-                    <property name="_location" class="ptolemy.kernel.util.Location" value="[350.0, 170.0]">
                     </property>
                 </port>
-                <port name="affordancesOutput" class="ptolemy.actor.TypedIOPort">
+                <port name="epistemics" class="ptolemy.actor.TypedIOPort">
                     <property name="output"/>
-                    <display name="Affordances"/>
+                    <display name="epistemics"/>
                     <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                    </property>
-                    <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                    </property>
-                    <property name="_location" class="ptolemy.kernel.util.Location" value="[355.0, 340.0]">
                     </property>
                 </port>
-                <port name="ethicsOutput" class="ptolemy.actor.TypedIOPort">
+                <port name="affordances" class="ptolemy.actor.TypedIOPort">
                     <property name="output"/>
-                    <display name="Ethics"/>
+                    <display name="affordances"/>
                     <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                     </property>
-                    <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                    </property>
-                    <property name="_location" class="ptolemy.kernel.util.Location" value="[350.0, 220.0]">
+                </port>
+                <port name="features" class="ptolemy.actor.TypedIOPort">
+                    <property name="output"/>
+                    <display name="features"/>
+                    <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                     </property>
                 </port>
             </entity>
@@ -1643,175 +1638,114 @@
                 </port>
             </entity>
         </entity>
-        <entity name="configdisassembler" class="ptolemy.actor.lib.RecordDisassembler">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[60.0, 595.0]">
+        <entity name="Belief Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.BeliefDisassembler">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{0.0, 170.0}">
             </property>
-            <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-            <port name="input" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
-            <port name="similarityWeight" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="dissimilarityWeight" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="satisfactionWeight" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="decisionWeightMatrix" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="decisionRowMapping" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="idtWeight" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="engagementWeightMatrix" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="engagementRowMapping" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="useIntentionsWeights" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-            </port>
-            <port name="useIntentionsRowMapping" class="ptolemy.actor.TypedIOPort">
-                <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
-                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-            </port>
-        </entity>
-        <entity name="epistdisassembler" class="ptolemy.actor.lib.RecordDisassembler">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[65.0, 170.0]">
-            </property>
-            <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-            <port name="input" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
             <port name="featuresSelf" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
             </port>
             <port name="featureToActions" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
             </port>
             <port name="actionTypes" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
             </port>
             <port name="actionToGoals" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
             </port>
             <port name="goalAmbitions" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
             </port>
         </entity>
-        <entity name="epistdisassembler2" class="ptolemy.actor.lib.RecordDisassembler">
-            <property name="_location" class="ptolemy.kernel.util.Location" value="[-10.0, 400.0]">
+        <entity name="Features Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.FeatureDisassembler">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{-5.0, 400.0}">
             </property>
-            <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="true">
-            </property>
-            <port name="input" class="ptolemy.actor.TypedIOPort">
-                <property name="input"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="WEST">
-                </property>
-            </port>
             <port name="aesthetics" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
             </port>
             <port name="ethics" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
             </port>
             <port name="epistemics" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
-                </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
                 </property>
             </port>
             <port name="affordances" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
-                </property>
             </port>
             <port name="features" class="ptolemy.actor.TypedIOPort">
                 <property name="output"/>
-                <property name="_cardinal" class="ptolemy.kernel.util.StringAttribute" value="EAST">
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
+            </port>
+        </entity>
+        <entity name="Weight Parameter Disassembler" class="org.bitbucket.marrs.sico.actor.lib.input.WeightParameterDisassembler">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[60.0, 595.0]">
+            </property>
+            <port name="similarityWeights" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="dissimilarityWeights" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="satisfactionWeight" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="decisionWeightMatrix" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="decisionRowMapping" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="idtWeight" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="engagementWeightMatrix" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="engagementRowMapping" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="useIntentionsWeightMatrix" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
+                <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+                </property>
+            </port>
+            <port name="useIntentionsRowMapping" class="ptolemy.actor.TypedIOPort">
+                <property name="output"/>
                 <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
                 </property>
             </port>
@@ -1950,20 +1884,6 @@
         </relation>
         <relation name="relation27" class="ptolemy.actor.TypedIORelation">
         </relation>
-        <relation name="relation48" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation49" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation50" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation43" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation41" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation45" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation46" class="ptolemy.actor.TypedIORelation">
-        </relation>
         <relation name="relation39" class="ptolemy.actor.TypedIORelation">
             <vertex name="vertex1" value="[645.0, 665.0]">
             </vertex>
@@ -1971,18 +1891,6 @@
         <relation name="relation51" class="ptolemy.actor.TypedIORelation">
             <vertex name="vertex1" value="[620.0, 655.0]">
             </vertex>
-        </relation>
-        <relation name="relation40" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation37" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation38" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation36" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation35" class="ptolemy.actor.TypedIORelation">
-        </relation>
-        <relation name="relation33" class="ptolemy.actor.TypedIORelation">
         </relation>
         <relation name="relation31" class="ptolemy.actor.TypedIORelation">
             <vertex name="vertex1" value="[180.0, 160.0]">
@@ -1992,7 +1900,37 @@
             <vertex name="vertex1" value="[165.0, 150.0]">
             </vertex>
         </relation>
+        <relation name="relation50" class="ptolemy.actor.TypedIORelation">
+            <vertex name="vertex" value="{0.0, 0.0}">
+            </vertex>
+        </relation>
+        <relation name="relation41" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation43" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation45" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation46" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation47" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation49" class="ptolemy.actor.TypedIORelation">
+        </relation>
         <relation name="relation42" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation33" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation35" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation36" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation37" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation38" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation40" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation48" class="ptolemy.actor.TypedIORelation">
         </relation>
         <link port="Features" relation="relation42"/>
         <link port="Relevance" relation="relation11"/>
@@ -2012,8 +1950,8 @@
         <link port="actionTendenciesOutput" relation="relation25"/>
         <link port="Action" relation="relation23"/>
         <link port="featureSatisfactionOuptut" relation="relation30"/>
-        <link port="WeightParameters" relation="relation48"/>
-        <link port="Beliefs" relation="relation49"/>
+        <link port="WeightParameters" relation="relation33"/>
+        <link port="Beliefs" relation="relation41"/>
         <link port="Appraisal.featuresInput" relation="relation24"/>
         <link port="Appraisal.ethicsInput" relation="relation"/>
         <link port="Appraisal.affordancesInput" relation="relation6"/>
@@ -2024,10 +1962,10 @@
         <link port="Appraisal.utilitiesOutput" relation="relation7"/>
         <link port="Appraisal.maxUtilityActionsOutput" relation="relation21"/>
         <link port="Appraisal.actionTendenciesOutput" relation="relation25"/>
-        <link port="Appraisal.featureToActionInput" relation="relation43"/>
-        <link port="Appraisal.actionInput" relation="relation41"/>
-        <link port="Appraisal.actionToGoalInput" relation="relation45"/>
-        <link port="Appraisal.goalInput" relation="relation46"/>
+        <link port="Appraisal.featureToActionInput" relation="relation45"/>
+        <link port="Appraisal.actionInput" relation="relation46"/>
+        <link port="Appraisal.actionToGoalInput" relation="relation47"/>
+        <link port="Appraisal.goalInput" relation="relation49"/>
         <link port="UseIntentions.featuresInput" relation="relation26"/>
         <link port="UseIntentions.utilitiesInput" relation="relation7"/>
         <link port="UseIntentions.aestheticsInput" relation="relation17"/>
@@ -2049,9 +1987,9 @@
         <link port="Engagement.engagementOutputTotal" relation="relation8"/>
         <link port="Engagement.tradeoffOutput" relation="relation18"/>
         <link port="Engagement.tradeoffOutputTotal" relation="relation34"/>
-        <link port="Engagement.idtWeightInput" relation="relation38"/>
-        <link port="Engagement.engagementWeightMatrixInput" relation="relation40"/>
-        <link port="Engagement.engagementRowMappingInput" relation="relation37"/>
+        <link port="Engagement.idtWeightInput" relation="relation37"/>
+        <link port="Engagement.engagementWeightMatrixInput" relation="relation36"/>
+        <link port="Engagement.engagementRowMappingInput" relation="relation35"/>
         <link port="AffectiveDecision.useIntentionsInput" relation="relation19"/>
         <link port="AffectiveDecision.tradeoffInput" relation="relation18"/>
         <link port="AffectiveDecision.engagementInput" relation="relation32"/>
@@ -2061,9 +1999,9 @@
         <link port="AffectiveDecision.satisfactionOutput" relation="relation29"/>
         <link port="AffectiveDecision.satisfactionTotalOutput" relation="relation28"/>
         <link port="AffectiveDecision.featureSatisfactionOutput" relation="relation30"/>
-        <link port="AffectiveDecision.satisfactionWeightInput" relation="relation33"/>
-        <link port="AffectiveDecision.decisionWeightMatrixInput" relation="relation35"/>
-        <link port="AffectiveDecision.decisionRowMappingInput" relation="relation36"/>
+        <link port="AffectiveDecision.satisfactionWeightInput" relation="relation48"/>
+        <link port="AffectiveDecision.decisionWeightMatrixInput" relation="relation40"/>
+        <link port="AffectiveDecision.decisionRowMappingInput" relation="relation38"/>
         <link port="Similarity.featuresInput" relation="relation5"/>
         <link port="Similarity.ethicsInput" relation="relation12"/>
         <link port="Similarity.affordancesInput" relation="relation13"/>
@@ -2071,32 +2009,32 @@
         <link port="Similarity.epistemicsInput" relation="relation15"/>
         <link port="Similarity.similarityOutput" relation="relation3"/>
         <link port="Similarity.similarityOutputTotal" relation="relation27"/>
-        <link port="Similarity.featuresSelfInput" relation="relation50"/>
+        <link port="Similarity.featuresSelfInput" relation="relation43"/>
         <link port="Similarity.similarityWeightsInput" relation="relation44"/>
         <link port="Similarity.dissimilarityWeightsInput" relation="relation31"/>
-        <link port="configdisassembler.input" relation="relation48"/>
-        <link port="configdisassembler.similarityWeight" relation="relation44"/>
-        <link port="configdisassembler.dissimilarityWeight" relation="relation31"/>
-        <link port="configdisassembler.satisfactionWeight" relation="relation33"/>
-        <link port="configdisassembler.decisionWeightMatrix" relation="relation35"/>
-        <link port="configdisassembler.decisionRowMapping" relation="relation36"/>
-        <link port="configdisassembler.idtWeight" relation="relation38"/>
-        <link port="configdisassembler.engagementWeightMatrix" relation="relation40"/>
-        <link port="configdisassembler.engagementRowMapping" relation="relation37"/>
-        <link port="configdisassembler.useIntentionsWeights" relation="relation51"/>
-        <link port="configdisassembler.useIntentionsRowMapping" relation="relation39"/>
-        <link port="epistdisassembler.input" relation="relation49"/>
-        <link port="epistdisassembler.featuresSelf" relation="relation50"/>
-        <link port="epistdisassembler.featureToActions" relation="relation43"/>
-        <link port="epistdisassembler.actionTypes" relation="relation41"/>
-        <link port="epistdisassembler.actionToGoals" relation="relation45"/>
-        <link port="epistdisassembler.goalAmbitions" relation="relation46"/>
-        <link port="epistdisassembler2.input" relation="relation42"/>
-        <link port="epistdisassembler2.aesthetics" relation="relation14"/>
-        <link port="epistdisassembler2.ethics" relation="relation12"/>
-        <link port="epistdisassembler2.epistemics" relation="relation15"/>
-        <link port="epistdisassembler2.affordances" relation="relation13"/>
-        <link port="epistdisassembler2.features" relation="relation5"/>
+        <link port="Belief Disassembler.input" relation="relation41"/>
+        <link port="Belief Disassembler.featuresSelf" relation="relation43"/>
+        <link port="Belief Disassembler.featureToActions" relation="relation45"/>
+        <link port="Belief Disassembler.actionTypes" relation="relation46"/>
+        <link port="Belief Disassembler.actionToGoals" relation="relation47"/>
+        <link port="Belief Disassembler.goalAmbitions" relation="relation49"/>
+        <link port="Features Disassembler.input" relation="relation42"/>
+        <link port="Features Disassembler.aesthetics" relation="relation14"/>
+        <link port="Features Disassembler.ethics" relation="relation12"/>
+        <link port="Features Disassembler.epistemics" relation="relation15"/>
+        <link port="Features Disassembler.affordances" relation="relation13"/>
+        <link port="Features Disassembler.features" relation="relation5"/>
+        <link port="Weight Parameter Disassembler.input" relation="relation33"/>
+        <link port="Weight Parameter Disassembler.similarityWeights" relation="relation44"/>
+        <link port="Weight Parameter Disassembler.dissimilarityWeights" relation="relation31"/>
+        <link port="Weight Parameter Disassembler.satisfactionWeight" relation="relation48"/>
+        <link port="Weight Parameter Disassembler.decisionWeightMatrix" relation="relation40"/>
+        <link port="Weight Parameter Disassembler.decisionRowMapping" relation="relation38"/>
+        <link port="Weight Parameter Disassembler.idtWeight" relation="relation37"/>
+        <link port="Weight Parameter Disassembler.engagementWeightMatrix" relation="relation36"/>
+        <link port="Weight Parameter Disassembler.engagementRowMapping" relation="relation35"/>
+        <link port="Weight Parameter Disassembler.useIntentionsWeightMatrix" relation="relation51"/>
+        <link port="Weight Parameter Disassembler.useIntentionsRowMapping" relation="relation39"/>
         <link relation1="relation" relation2="relation12"/>
         <link relation1="relation2" relation2="relation11"/>
         <link relation1="relation3" relation2="relation9"/>

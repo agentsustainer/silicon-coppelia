@@ -130,14 +130,14 @@ public final class SimilarityDistance extends MultiRecordTransformation<FuzzyWei
      * input port is of type {@link BaseType#RECORD} with values of type
      * {@link BaseType#DOUBLE}.
      */
-    public TypedIOPort simmilarityWeightInput;
+    public TypedIOPort simmilarityWeightsInput;
 
     /**
      * Input port for the parameters used to calculate the dissimilarity. The
      * input port is of type {@link BaseType#RECORD} with values of type
      * {@link BaseType#DOUBLE}.
      */
-    public TypedIOPort dissimmilarityWeightInput;
+    public TypedIOPort dissimmilarityWeightsInput;
 
     public SimilarityDistance(CompositeEntity container, String name) throws NameDuplicationException, IllegalActionException {
         super(container, name, INPUTS, FUZZY_WEIGHT, FUZZY_WEIGHT);
@@ -167,22 +167,22 @@ public final class SimilarityDistance extends MultiRecordTransformation<FuzzyWei
         epistemicsInputSelf = getInput(DomainPort.EPISTEMICS.ordinal() + portCount);
         epistemicsInput.setDisplayName(DomainPort.EPISTEMICS.inputDisplayName + SELF_SUFFIX);
 
-        simmilarityWeightInput = createRecordInputPort(this, SIM_WEIGHT_IN);
-        simmilarityWeightInput.setDisplayName(SIM_WEIGHT_IN_DISP);
+        simmilarityWeightsInput = createRecordInputPort(this, SIM_WEIGHT_IN);
+        simmilarityWeightsInput.setDisplayName(SIM_WEIGHT_IN_DISP);
 
-        dissimmilarityWeightInput = createRecordInputPort(this, DISSIM_WEIGHT_IN);
-        dissimmilarityWeightInput.setDisplayName(DISSIM_WEIGHT_IN_DISP);
+        dissimmilarityWeightsInput = createRecordInputPort(this, DISSIM_WEIGHT_IN);
+        dissimmilarityWeightsInput.setDisplayName(DISSIM_WEIGHT_IN_DISP);
     }
 
     @Override
     protected Transformation<Token, FuzzyWeightToken> getTransformation() throws IllegalActionException {
-        RecordToken similarityWeightRecord = (RecordToken) simmilarityWeightInput.get(0);
-        RecordToken dissimilarityWeightRecord = (RecordToken) dissimmilarityWeightInput.get(0);
+        RecordToken similarityWeightsRecord = (RecordToken) simmilarityWeightsInput.get(0);
+        RecordToken dissimilarityWeightsRecord = (RecordToken) dissimmilarityWeightsInput.get(0);
 
-        double[] similarityWeights = readWeightData(similarityWeightRecord);
+        double[] similarityWeights = readWeightData(similarityWeightsRecord);
         SimilarityDistanceFunction similarityNorm = SimilarityDistanceFunction.forFeatureIntersection(similarityWeights);
 
-        double[] dissimilarityWeights = readWeightData(dissimilarityWeightRecord);
+        double[] dissimilarityWeights = readWeightData(dissimilarityWeightsRecord);
         SimilarityDistanceFunction dissimilarityNorm = SimilarityDistanceFunction.forFeatureUnion(dissimilarityWeights);
 
         return (label, args) -> {

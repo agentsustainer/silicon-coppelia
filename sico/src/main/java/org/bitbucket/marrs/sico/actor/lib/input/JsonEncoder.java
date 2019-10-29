@@ -1,6 +1,26 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
 import static org.apache.commons.text.StringEscapeUtils.unescapeJson;
+import static org.bitbucket.marrs.sico.actor.lib.input.BeliefPort.ACTION_TO_GOALS;
+import static org.bitbucket.marrs.sico.actor.lib.input.BeliefPort.ACTION_TYPES;
+import static org.bitbucket.marrs.sico.actor.lib.input.BeliefPort.FEATURES_SELF;
+import static org.bitbucket.marrs.sico.actor.lib.input.BeliefPort.FEATURE_TO_ACTIONS;
+import static org.bitbucket.marrs.sico.actor.lib.input.BeliefPort.GOAL_AMBITIONS;
+import static org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort.AESTHETICS;
+import static org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort.AFFORDANCES;
+import static org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort.EPISTEMICS;
+import static org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort.ETHICS;
+import static org.bitbucket.marrs.sico.actor.lib.input.FeaturesPort.FEATURES;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.DECISION_ROW_MAPPING;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.DECISION_WEIGHT_MATRIX;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.DISSIMILARITY_WEIGHTS;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.ENGAGEMENT_ROW_MAPPING;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.ENGAGMENT_WEIGHT_MATRIX;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.IDT_WEIGHT;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.SATISFACTION_WEIGHT;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.SIMILARITY_WEIGHTS;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.USE_INTENTIONS_ROW_MAPPING;
+import static org.bitbucket.marrs.sico.actor.lib.input.WeightParameterPort.USE_INTENTIONS_WEIGHT_MATRIX;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 
 import java.util.HashMap;
@@ -26,7 +46,7 @@ import ptolemy.kernel.util.Workspace;
  * Reads encoded feature weights from JSON data.
  */
 public final class JsonEncoder extends TypedAtomicActor {
-    private static final Gson GSON = new Gson();
+	private static final Gson GSON = new Gson();
 
     public TypedIOPort rawInput;
 
@@ -48,10 +68,13 @@ public final class JsonEncoder extends TypedAtomicActor {
         this.rawInput = PortUtil.createTypedInputPort(this, "rawInput", BaseType.STRING);
 
         this.featuresOutput = createRecordOutputPort(this, "features");
+        this.featuresOutput.setTypeEquals(FeaturesPort.getRecordType());
         this.featuresOutput.setDisplayName("Features");
         this.weightParametersOutput = createRecordOutputPort(this, "weightParameters");
+        this.weightParametersOutput.setTypeEquals(WeightParameterPort.getRecordType());
         this.weightParametersOutput.setDisplayName("Weight Parameters");
         this.beliefsOutput = createRecordOutputPort(this, "beliefs");
+		this.beliefsOutput.setTypeEquals(BeliefPort.getRecordType());
         this.beliefsOutput.setDisplayName("Beliefs");
     }
 
@@ -79,7 +102,7 @@ public final class JsonEncoder extends TypedAtomicActor {
         Map<String, Token> affordancesWeights = new HashMap<>();
 
         for (Feature feature : features) {
-            featureWeights.put(feature.getName(), feature.getFeatureWeights());
+            featureWeights.put(feature.getName(), feature.getWeight());
             aestheticsWeights.put(feature.getName(), feature.getAestheticsWeights());
             ethicsWeights.put(feature.getName(), feature.getEthicsWeights());
             epistemicsWeights.put(feature.getName(), feature.getEpistemicsWeights());
@@ -87,38 +110,38 @@ public final class JsonEncoder extends TypedAtomicActor {
         }
 
         Map<String, Token> domainEncodings = new HashMap<>();
-        domainEncodings.put("features", new RecordToken(featureWeights));
-        domainEncodings.put("aesthetics", new RecordToken(aestheticsWeights));
-        domainEncodings.put("ethics", new RecordToken(ethicsWeights));
-        domainEncodings.put("epistemics", new RecordToken(epistemicsWeights));
-        domainEncodings.put("affordances", new RecordToken(affordancesWeights));
+        domainEncodings.put(FEATURES.name, new RecordToken(featureWeights));
+        domainEncodings.put(AESTHETICS.name, new RecordToken(aestheticsWeights));
+        domainEncodings.put(ETHICS.name, new RecordToken(ethicsWeights));
+        domainEncodings.put(EPISTEMICS.name, new RecordToken(epistemicsWeights));
+        domainEncodings.put(AFFORDANCES.name, new RecordToken(affordancesWeights));
 
         return new RecordToken(domainEncodings);
     }
 
     private RecordToken createBeliefRecords(Beliefs beliefInfo) throws IllegalActionException {
         Map<String, Token> beliefs = new HashMap<>();
-        beliefs.put("actionTypes", beliefInfo.getActionTypes());
-        beliefs.put("featureToActions", beliefInfo.getFeatureToActions());
-        beliefs.put("actionToGoals", beliefInfo.getActionToGoals());
-        beliefs.put("goalAmbitions", beliefInfo.getGoalAmbitions());
-        beliefs.put("affordances", createDomainEncodings(beliefInfo.getFeaturesSelf()));
+        beliefs.put(ACTION_TYPES.name, beliefInfo.getActionTypes());
+        beliefs.put(FEATURE_TO_ACTIONS.name, beliefInfo.getFeatureToActions());
+        beliefs.put(ACTION_TO_GOALS.name, beliefInfo.getActionToGoals());
+        beliefs.put(GOAL_AMBITIONS.name, beliefInfo.getGoalAmbitions());
+        beliefs.put(FEATURES_SELF.name, createDomainEncodings(beliefInfo.getFeaturesSelf()));
 
         return new RecordToken(beliefs);
     }
 
     private RecordToken createWeightParameterRecords(WeightParameters weightParameterInfo) throws IllegalActionException {
         Map<String, Token> weightParameters = new HashMap<>();
-        weightParameters.put("similarityWeight", weightParameterInfo.getSimilarityWeight());
-        weightParameters.put("dissimilarityWeight", weightParameterInfo.getDissimilarityWeight());
-        weightParameters.put("idtWeight", weightParameterInfo.getIdtWeight());
-        weightParameters.put("satisfactionWeight", weightParameterInfo.getSatisfactionWeight());
-        weightParameters.put("engagementWeightMatrix", weightParameterInfo.getEngagementWeightMatrix());
-        weightParameters.put("engagementRowMapping", weightParameterInfo.getEngagementRowMapping());
-        weightParameters.put("useIntentionsWeightMatrix", weightParameterInfo.getUseIntentionsWeightMatrix());
-        weightParameters.put("useIntentionsRowMapping", weightParameterInfo.getUseIntentionsRowMapping());
-        weightParameters.put("decisionWeightMatrix", weightParameterInfo.getDecisionWeightMatrix());
-        weightParameters.put("decisionRowMapping", weightParameterInfo.getDecisionRowMapping());
+        weightParameters.put(SIMILARITY_WEIGHTS.name, weightParameterInfo.getSimilarityWeights());
+        weightParameters.put(DISSIMILARITY_WEIGHTS.name, weightParameterInfo.getDissimilarityWeights());
+        weightParameters.put(IDT_WEIGHT.name, weightParameterInfo.getIdtWeight());
+        weightParameters.put(SATISFACTION_WEIGHT.name, weightParameterInfo.getSatisfactionWeight());
+        weightParameters.put(ENGAGMENT_WEIGHT_MATRIX.name, weightParameterInfo.getEngagementWeightMatrix());
+        weightParameters.put(ENGAGEMENT_ROW_MAPPING.name, weightParameterInfo.getEngagementRowMapping());
+        weightParameters.put(USE_INTENTIONS_WEIGHT_MATRIX.name, weightParameterInfo.getUseIntentionsWeightMatrix());
+        weightParameters.put(USE_INTENTIONS_ROW_MAPPING.name, weightParameterInfo.getUseIntentionsRowMapping());
+        weightParameters.put(DECISION_WEIGHT_MATRIX.name, weightParameterInfo.getDecisionWeightMatrix());
+        weightParameters.put(DECISION_ROW_MAPPING.name, weightParameterInfo.getDecisionRowMapping());
 
         return new RecordToken(weightParameters);
     }

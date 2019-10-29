@@ -3,11 +3,13 @@ package org.bitbucket.marrs.sico.actor.lib.compare;
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
+import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createArrayInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordInputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.PortUtil.createRecordOutputPort;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.EDGE_LIST_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.STRING_MAP_CONVERTER;
+import static org.bitbucket.marrs.sico.data.type.EdgeType.EDGE;
 
 import java.util.List;
 import java.util.Map;
@@ -147,13 +149,13 @@ public class Utility extends TypedAtomicActor {
     }
 
     private void init() throws IllegalActionException, NameDuplicationException {
-        featureToActionInput = createRecordInputPort(this, FEATURE_TO_ACTION_IN);
+        featureToActionInput = createArrayInputPort(this, FEATURE_TO_ACTION_IN, EDGE);
         featureToActionInput.setDisplayName(FEATURE_TO_ACTION_IN_DISP);
 
         actionInput = createRecordInputPort(this, ACTION_IN);
         actionInput.setDisplayName(ACTION_IN_DISP);
 
-        actionToGoalInput = createRecordInputPort(this, ACTION_TO_GOAL_IN);
+        actionToGoalInput = createArrayInputPort(this, ACTION_TO_GOAL_IN, EDGE);
         actionToGoalInput.setDisplayName(ACTION_TO_GOAL_IN_DISP);
 
         goalInput = createRecordInputPort(this, GOAL_IN);
