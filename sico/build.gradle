@@ -63,7 +63,8 @@ applicationDistribution.into("bin") {
 
 docker {
 	name = 'robopop/silicon-coppelia'
-	files tasks.distTar.outputs
+	files bootJar
+    buildArgs([BUILD_VERSION: project.version])
 }
 
-docker.dependsOn distTar
+docker.dependsOn bootJar

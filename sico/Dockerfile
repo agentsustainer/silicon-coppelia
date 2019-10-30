@@ -1,8 +1,10 @@
 FROM openjdk:8
-# ADD build/distributions/sico-0.1-SNAPSHOT.tar ./
+ARG BUILD_VERSION
 
 EXPOSE 8080
 ENV SICO_DATA_SOURCE="file"
 
-WORKDIR sico-0.1-SNAPSHOT
+ADD sico-${BUILD_VERSION}.jar /sico-${BUILD_VERSION}/
+
+WORKDIR sico-${BUILD_VERSION}
 CMD ./bin/sicoWebServer -WebServer.preferredPort 8080 examples/silicon-coppelia-webserver.xml
