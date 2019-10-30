@@ -33,6 +33,11 @@ accomplished by adding a new 'Composite actor' (from the Utilities menu) and
 copying the content that needs to be edited into this new actor. Alternatively,
 the actor to be edited can be exported as a design pattern into a new xml file.
 
+Silicon Coppélia can also be started as a REST service:
+
+1. `./gradlew :sico:docker`
+2. `sico/bin/docker-run-sico.sh`
+3. `sico/bin/test-sico.sh`
 
 ## Documentation
 
