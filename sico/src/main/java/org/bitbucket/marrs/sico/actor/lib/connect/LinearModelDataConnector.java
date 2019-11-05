@@ -39,7 +39,7 @@ import ptolemy.kernel.util.Workspace;
  *      <li>self.json</li>
  * </ul>
  */
-class LinearModelDataConnector extends SwitchableDataSourceConnector {
+public class LinearModelDataConnector extends SwitchableDataSourceConnector {
 
     private static final Type DOUBLE_LIST_TYPE = new TypeToken<List<Double>>() {/**/}.getType();
     private static final Type STRING_TO_INT_MAP_TYPE = new TypeToken<Map<String, Integer>>() {/**/}.getType();

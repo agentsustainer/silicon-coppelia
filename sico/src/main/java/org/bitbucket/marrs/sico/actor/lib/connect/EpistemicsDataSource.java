@@ -19,7 +19,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 
-final class EpistemicsDataSource implements DataSource {
+public final class EpistemicsDataSource implements DataSource {
 
     private static final Gson GSON = new Gson();
     private static final Type CONCEPT_META_LIST_TYPE = new TypeToken<List<ConceptMeta>>() {/**/}.getType();

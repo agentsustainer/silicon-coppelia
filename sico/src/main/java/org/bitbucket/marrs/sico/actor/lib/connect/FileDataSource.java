@@ -36,7 +36,7 @@ import ptolemy.kernel.util.IllegalActionException;
  * </ul>
  * Example files can be found in the <a href="file://data/">data folder</a>.
  */
-final class FileDataSource implements DataSource {
+public final class FileDataSource implements DataSource {
 
 	@SuppressWarnings("serial")
 	private static final Type CONCEPT_META_MAP_TYPE = new TypeToken<Map<String, List<ConceptMeta>>>() {/**/}.getType();

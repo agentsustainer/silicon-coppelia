@@ -45,7 +45,7 @@ import ptolemy.kernel.util.Workspace;
  *      <li>goal_meta.json</li>
  * </ul>
  */
-final class AppraisalDataConnector extends LinearModelDataConnector {
+public final class AppraisalDataConnector extends LinearModelDataConnector {
 
     private static final AssociationMeta EMPTY_METADATA = new AssociationMeta(null, null, "0.0", "0.0");
 

@@ -9,7 +9,7 @@ import org.bitbucket.marrs.sico.selemca.entity.ConceptMeta;
 
 import ptolemy.kernel.util.IllegalActionException;
 
-interface DataSource {
+public interface DataSource {
 
     List<Association> queryActions(String featureName) throws IllegalActionException;
 

@@ -36,7 +36,7 @@ import com.google.gson.reflect.TypeToken;
  *      <li>self.json</li>
  * </ul>
  */
-final class SimilarityDataConnector extends SwitchableDataSourceConnector {
+public final class SimilarityDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
     private static final Type DOUBLE_MAP_TYPE = new TypeToken<Map<String, Double>>() {/**/}.getType();

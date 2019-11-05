@@ -28,7 +28,7 @@ import ptolemy.kernel.util.Workspace;
  *      <li>self.json</li>
  * </ul>
  */
-class WeightDataConnector extends SwitchableDataSourceConnector {
+public class WeightDataConnector extends SwitchableDataSourceConnector {
 
     private static final Gson GSON = new Gson();
 
