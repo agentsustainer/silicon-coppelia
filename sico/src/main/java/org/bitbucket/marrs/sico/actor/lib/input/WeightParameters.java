@@ -1,5 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
+import static com.google.common.base.Preconditions.checkArgument;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.DOUBLE_MAP_CONVERTER;
 import static org.bitbucket.marrs.sico.actor.lib.util.TokenConverter.INT_MAP_CONVERTER;
 import static ptolemy.data.MatrixToken.DO_COPY;
@@ -43,7 +44,18 @@ final class WeightParameters {
     }
 
     void validate() {
+        checkArgumentNonNull(similarityWeights, "similarityWeights");
+        checkArgumentNonNull(dissimilarityWeights, "dissimilarityWeights");
+        checkArgumentNonNull(decisionWeightMatrix, "decisionWeightMatrix");
+        checkArgumentNonNull(decisionRowMapping, "decisionRowMapping");
+        checkArgumentNonNull(engagementWeightMatrix, "engagementWeightMatrix");
+        checkArgumentNonNull(engagementRowMapping, "engagementRowMapping");
+        checkArgumentNonNull(useIntentionsWeightMatrix, "useIntentionsWeightMatrix");
+        checkArgumentNonNull(useIntentionsRowMapping, "useIntentionsRowMapping");
+    }
 
+    private void checkArgumentNonNull(Object ref, String message) {
+        checkArgument(ref != null, message);
     }
 
     RecordToken getSimilarityWeights() throws IllegalActionException {

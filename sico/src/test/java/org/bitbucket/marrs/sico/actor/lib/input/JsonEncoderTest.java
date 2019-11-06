@@ -1,65 +1,54 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
-import static junit.framework.Assert.assertEquals;
-import static org.bitbucket.marrs.sico.data.type.FuzzyWeightType.FUZZY_WEIGHT;
+import static java.util.stream.Collectors.joining;
+import static org.junit.Assert.assertEquals;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
 import org.bitbucket.marrs.sico.actor.lib.test.ActorBaseTest;
 import org.bitbucket.marrs.sico.actor.lib.test.PortListener;
+import org.bitbucket.marrs.sico.itest.ModelExecutionTest;
 import org.junit.Test;
 
+import ptolemy.data.DoubleToken;
 import ptolemy.data.RecordToken;
 import ptolemy.data.StringToken;
 import ptolemy.data.Token;
 import ptolemy.kernel.util.KernelException;
 
 public class JsonEncoderTest extends ActorBaseTest {
+    private static final String INPUT = new BufferedReader(new InputStreamReader(ModelExecutionTest.class.getResourceAsStream("/input.json")))
+            .lines()
+            .collect(joining());
 
     @Test
     public void test() throws KernelException {
         JsonEncoder jsonInput = new JsonEncoder(getContainer(), "testSimilarity");
 
         // Don't use normal quotes as the string in StringToken is escaped
-        feedConstantInput(jsonInput, jsonInput.rawInput, new StringToken("[{"
-                + "  name: 'testFeature',"
-                + "  positive: 0.0,"
-                + "  negative: 1.0,"
-                + "  aesthPos: 0.5,"
-                + "  aesthNeg: 1.0,"
-                + "  ethPos: 0.0,"
-                + "  ethNeg: 0.5,"
-                + "  epPos: 1.0,"
-                + "  epNeg: 1.0,"
-                + "  affPos: 0.0,"
-                + "  affNeg: 0.0"
-                + "}]"));
+        feedConstantInput(jsonInput, jsonInput.rawInput, new StringToken(INPUT));
 
         PortListener<Token> outputFeatures = terminateOutput(jsonInput, jsonInput.featuresOutput);
-//        PortListener<Token> outputAesthetics = terminateOutput(jsonInput, jsonInput.aestheticsOutput);
-//        PortListener<Token> outputEthics = terminateOutput(jsonInput, jsonInput.ethicsOutput);
-//        PortListener<Token> outputEpistemics = terminateOutput(jsonInput, jsonInput.epistemicsOutput);
-//        PortListener<Token> outputAffordances = terminateOutput(jsonInput, jsonInput.affordancesOutput);
+        PortListener<Token> outputWeights = terminateOutput(jsonInput, jsonInput.weightParametersOutput);
+        PortListener<Token> outputEpistemics = terminateOutput(jsonInput, jsonInput.beliefsOutput);
 
-//        allowDisconnectedGraphs();
-//        executeModel();
-//
-//        RecordToken featureRecord = (RecordToken) outputFeatures.getToken();
-//        assertEquals(FUZZY_WEIGHT.convert(featureRecord.get("testFeature")).getPositiveWeight(), 0.0);
-//        assertEquals(FUZZY_WEIGHT.convert(featureRecord.get("testFeature")).getNegativeWeight(), 1.0);
-//
-//        RecordToken aestheticsRecord = (RecordToken) outputAesthetics.getToken();
-//        assertEquals(FUZZY_WEIGHT.convert(aestheticsRecord.get("testFeature")).getPositiveWeight(), 0.5);
-//        assertEquals(FUZZY_WEIGHT.convert(aestheticsRecord.get("testFeature")).getNegativeWeight(), 1.0);
-//
-//        RecordToken ethicsRecord = (RecordToken) outputEthics.getToken();
-//        assertEquals(FUZZY_WEIGHT.convert(ethicsRecord.get("testFeature")).getPositiveWeight(), 0.0);
-//        assertEquals(FUZZY_WEIGHT.convert(ethicsRecord.get("testFeature")).getNegativeWeight(), 0.5);
-//
-//        RecordToken epistemicsRecord = (RecordToken) outputEpistemics.getToken();
-//        assertEquals(FUZZY_WEIGHT.convert(epistemicsRecord.get("testFeature")).getPositiveWeight(), 1.0);
-//        assertEquals(FUZZY_WEIGHT.convert(epistemicsRecord.get("testFeature")).getNegativeWeight(), 1.0);
-//
-//        RecordToken affordancesRecord = (RecordToken) outputAffordances.getToken();
-//        assertEquals(FUZZY_WEIGHT.convert(affordancesRecord.get("testFeature")).getPositiveWeight(), 0.0);
-//        assertEquals(FUZZY_WEIGHT.convert(affordancesRecord.get("testFeature")).getNegativeWeight(), 0.0);
+        allowDisconnectedGraphs();
+        executeModel();
+
+        // TODO add test cases
+        RecordToken featureRecord = (RecordToken) outputFeatures.getToken();
+        RecordToken features = (RecordToken) featureRecord.get(FeaturesPort.FEATURES.name);
+        assertEquals(((DoubleToken) features.get("blond hair")).doubleValue(), 1.0, 1e-10);
+
+        // TODO add test cases
+        RecordToken befiefsRecord = (RecordToken) outputEpistemics.getToken();
+        RecordToken goals = (RecordToken) befiefsRecord.get(BeliefPort.GOAL_AMBITIONS.name);
+        assertEquals(((DoubleToken) goals.get("prosperity")).doubleValue(), 0.75, 1e-10);
+
+        // TODO add test cases
+        RecordToken weightsRecord = (RecordToken) outputWeights.getToken();
+        DoubleToken idtWeight = (DoubleToken) weightsRecord.get(WeightParameterPort.IDT_WEIGHT.name);
+        assertEquals(idtWeight.doubleValue(), 0.5, 1e-10);
     }
 }

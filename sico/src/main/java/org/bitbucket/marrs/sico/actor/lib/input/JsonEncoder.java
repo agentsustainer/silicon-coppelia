@@ -46,7 +46,7 @@ import ptolemy.kernel.util.Workspace;
  * Reads encoded feature weights from JSON data.
  */
 public final class JsonEncoder extends TypedAtomicActor {
-	private static final Gson GSON = new Gson();
+private static final Gson GSON = new Gson();
 
     public TypedIOPort rawInput;
 
@@ -74,7 +74,7 @@ public final class JsonEncoder extends TypedAtomicActor {
         this.weightParametersOutput.setTypeEquals(WeightParameterPort.getRecordType());
         this.weightParametersOutput.setDisplayName("Weight Parameters");
         this.beliefsOutput = createRecordOutputPort(this, "beliefs");
-		this.beliefsOutput.setTypeEquals(BeliefPort.getRecordType());
+        this.beliefsOutput.setTypeEquals(BeliefPort.getRecordType());
         this.beliefsOutput.setDisplayName("Beliefs");
     }
 
@@ -82,14 +82,19 @@ public final class JsonEncoder extends TypedAtomicActor {
     public void fire() throws IllegalActionException {
         super.fire();
 
-        String jsonInput = normalize(rawInput.get(0).toString());
+        String rawJsonInput = rawInput.get(0).toString();
+        if (rawJsonInput == null || rawJsonInput.isEmpty() || !rawJsonInput.contains("{")) {
+        throw new IllegalActionException(this, "No JSON input provided: " + rawJsonInput);
+        }
+
+        String jsonInput = normalize(rawJsonInput);
         try {
             Input input = GSON.fromJson(jsonInput, Input.class);
 
             featuresOutput.send(0, createDomainEncodings(input.getFeatures()));
             beliefsOutput.send(0, createBeliefRecords(input.getBeliefs()));
             weightParametersOutput.send(0, createWeightParameterRecords(input.getWeightParameters()));
-        } catch (JsonSyntaxException | IllegalActionException e) {
+        } catch (JsonSyntaxException | IllegalActionException | IllegalArgumentException e) {
             throw new IllegalActionException(this, e, "Error parsing JSON: " + jsonInput);
         }
     }
@@ -149,9 +154,9 @@ public final class JsonEncoder extends TypedAtomicActor {
     private String normalize(String string) {
         String normalized = unescapeJson(string);
         if (normalized.startsWith("\"") && normalized.endsWith("\"")) {
-        	normalized = normalized.substring(1, normalized.length() - 1);
+        normalized = normalized.substring(1, normalized.length() - 1);
         }
-        
-		return normalized;
+
+return normalized;
     }
 }

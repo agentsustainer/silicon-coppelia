@@ -47,7 +47,7 @@ public abstract class ActorBaseTest {
     }
 
     @SuppressWarnings("unchecked")
-	protected void feedConstantInput(TypedActor actor, String portName, String expression) throws IllegalActionException, NameDuplicationException {
+    protected void feedConstantInput(TypedActor actor, String portName, String expression) throws IllegalActionException, NameDuplicationException {
         IOPort port = findPort(portName, actor.inputPortList());
 
         feedConstantInput(actor, port, expression);
@@ -55,7 +55,7 @@ public abstract class ActorBaseTest {
 
     @SuppressWarnings("unchecked")
     protected void feedConstantInput(TypedActor actor, String portName, Token token) throws IllegalActionException, NameDuplicationException {
-		IOPort port = findPort(portName, actor.inputPortList());
+        IOPort port = findPort(portName, actor.inputPortList());
 
         feedConstantInput(actor, port, token);
     }
@@ -86,7 +86,7 @@ public abstract class ActorBaseTest {
 
     @SuppressWarnings("unchecked")
     protected <T extends Token> PortListener<T> terminateOutput(TypedActor actor, String portName) throws IllegalActionException, NameDuplicationException {
-		IOPort port = findPort(portName, actor.outputPortList());
+        IOPort port = findPort(portName, actor.outputPortList());
 
         return terminateOutput(actor, port);
     }
