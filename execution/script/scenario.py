@@ -44,7 +44,7 @@ def run_scenario(scenario=None, templates=None,
         command = [os.path.join(sico_path, 'bin', 'sicoCmd'),
                 '-dataDir', step_data,
                 '-input', os.path.join(step_data, 'input.json'),
-                os.path.join(sico_path, 'examples', model) ]
+                os.path.join(sico_path, 'models', model) ]
 
         logger.info("Execute " + step)
         logger.debug("Execute " + str(command))

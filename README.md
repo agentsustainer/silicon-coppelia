@@ -13,7 +13,7 @@ started with the command
 
 `./gradlew run`
 
-from the repository root. The model is contained in the 'sico/examples/' folder and
+from the repository root. The model is contained in the 'sico/models/' folder and
 can be loaded via the 'File' menu in the user interface.
 
 Ptolemy provides further possibilities to execute the model, please refer to the
@@ -119,7 +119,7 @@ Test for the software can be executed using Gradle by executing the command
 Besides unit test, this also includes integration tests that test the execution
 of the implemented actors in Ptolemy and if the provided models executes
 without exception. The integration tests depend on example data included in the
-'data/' and 'examples' directory.
+'data/' and 'models' directory.
 
 
 ## Known issues

@@ -53,7 +53,7 @@ The script to execute a scenario will take a template of the inputs and configur
 * For each step of the scenario create a subfolder with a common prefix, e.g. *myscenario/step_N/*, in the *mysceanrio/* folder. In each step folder create a file called *template_parameters.txt* defining the template parameters in the form *$PARAMETER_NAME=xyz*. Values must not be quoted or escaped. The prefix used by the script to select the step folders can be configured and is *step* by default.
 * Run the *execution/scripts/scenario.py* script:
 
-        > python scenario.py /mydir/sico-VERSION/examples/silicon-coppelia.json.xml /myscenario /mysceanrio/data_template --sico /mydir/sico-VERSION
+        > python scenario.py /mydir/sico-VERSION/models/silicon-coppelia.json.xml /myscenario /mysceanrio/data_template --sico /mydir/sico-VERSION
 
     This will create a *myscenario/generated/* folder that contains the processed template files and a *result.txt* file with the results of the run for each step. For detailed information about configurable parameters of the script execute `> python scenario.py --help`.
 

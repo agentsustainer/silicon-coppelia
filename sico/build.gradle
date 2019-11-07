@@ -87,12 +87,12 @@ sourceSets {
     main {
         resources {
             srcDirs "configs"
-            srcDirs "examples"
+            srcDirs "models"
         }
     }
     test {
         resources {
-            srcDir "examples"
+            srcDir "models"
         }
     }
 }
@@ -137,8 +137,8 @@ applicationDistribution.from("data/") {
     into "data"
 }
 
-applicationDistribution.from("examples/") {
-    into "examples"
+applicationDistribution.from("models/") {
+    into "models"
 }
 
 applicationDistribution.from("../doc/") {

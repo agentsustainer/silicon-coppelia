@@ -9,7 +9,7 @@ base="$(pwd)"
 cd -
 
 bin="$base/bin"
-model="$base/sico/examples/silicon-coppelia.pub.xml"
+model="$base/sico/models/silicon-coppelia.pub.xml"
 scenario="$base/execution/scenarios/pub_example"
 template="$scenario/data_template"
 
