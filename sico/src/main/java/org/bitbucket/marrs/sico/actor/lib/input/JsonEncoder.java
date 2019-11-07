@@ -84,7 +84,7 @@ private static final Gson GSON = new Gson();
 
         String rawJsonInput = rawInput.get(0).toString();
         if (rawJsonInput == null || rawJsonInput.isEmpty() || !rawJsonInput.contains("{")) {
-        throw new IllegalActionException(this, "No JSON input provided: " + rawJsonInput);
+            throw new SiliconCoppeliaInputException(this, "No JSON input provided: " + rawJsonInput);
         }
 
         String jsonInput = normalize(rawJsonInput);
@@ -94,8 +94,8 @@ private static final Gson GSON = new Gson();
             featuresOutput.send(0, createDomainEncodings(input.getFeatures()));
             beliefsOutput.send(0, createBeliefRecords(input.getBeliefs()));
             weightParametersOutput.send(0, createWeightParameterRecords(input.getWeightParameters()));
-        } catch (JsonSyntaxException | IllegalActionException | IllegalArgumentException e) {
-            throw new IllegalActionException(this, e, "Error parsing JSON: " + jsonInput);
+        } catch (JsonSyntaxException | IllegalArgumentException e) {
+            throw new SiliconCoppeliaInputException(this, e, "Error parsing JSON: " + jsonInput);
         }
     }
 

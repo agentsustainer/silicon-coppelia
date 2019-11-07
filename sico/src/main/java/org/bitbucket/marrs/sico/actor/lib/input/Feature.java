@@ -1,7 +1,6 @@
 package org.bitbucket.marrs.sico.actor.lib.input;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
+import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Arrays.asList;
 
 import org.bitbucket.marrs.sico.data.token.FuzzyWeightToken;
@@ -28,7 +27,7 @@ final class Feature {
     Feature(String name, Double weight, Double aesthPos, Double aesthNeg, Double ethPos,
             Double ethNeg, Double epPos, Double epNeg, Double affPos, Double affNeg) {
         this.name = name;
-		this.weight = weight;
+        this.weight = weight;
         this.aesthPos = aesthPos;
         this.aesthNeg = aesthNeg;
         this.ethPos = ethPos;
@@ -45,8 +44,8 @@ final class Feature {
     }
 
     private void validate(Double weightValue) {
-        checkNotNull(weightValue);
-        checkState(weightValue >= 0.0 && weightValue <= 1.0, "Illegal weight value: " + weightValue);
+        checkArgument(weightValue != null, "weightValue must be non-null");
+        checkArgument(weightValue >= 0.0 && weightValue <= 1.0, "Illegal weight value: " + weightValue);
     }
 
     String getName() {
@@ -54,7 +53,7 @@ final class Feature {
     }
 
     DoubleToken getWeight() {
-    	return new DoubleToken(weight);
+        return new DoubleToken(weight);
     }
 
     FuzzyWeightToken getAestheticsWeights() throws IllegalActionException {

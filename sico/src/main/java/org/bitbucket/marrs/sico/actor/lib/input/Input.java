@@ -4,7 +4,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 
 import java.util.List;
 
-final class Input {
+public final class Input {
     private final List<Feature> features;
     private final Beliefs beliefs;
     private final WeightParameters weightParameters;

@@ -1,83 +1,120 @@
 package org.bitbucket.marrs.sico.api;
 
+import static org.apache.commons.text.StringEscapeUtils.escapeJson;
+import static org.apache.commons.text.StringEscapeUtils.unescapeJson;
+
+import java.io.InputStream;
+import java.lang.invoke.MethodHandles;
+
+import org.bitbucket.marrs.sico.actor.lib.input.SiliconCoppeliaInputException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.google.gson.JsonParseException;
+
 import ptolemy.actor.CompositeActor;
-import ptolemy.actor.Director;
 import ptolemy.actor.Manager;
 import ptolemy.actor.TypedCompositeActor;
-import ptolemy.domains.sdf.kernel.SDFDirector;
+import ptolemy.data.expr.Parameter;
+import ptolemy.data.expr.Variable;
+import ptolemy.kernel.util.IllegalActionException;
 import ptolemy.kernel.util.Workspace;
 import ptolemy.moml.MoMLParser;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.lang.invoke.MethodHandles;
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
-import java.util.Map;
-
-import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 
 @RestController
 @RequestMapping(path = "api")
 public class AppraisalController {
+    private static final String JSON_OUTPUT_ATTRIBUTE = "jsonOutput";
+    private static final String JSON_INPUT_ATTRIBUTE = "jsonInput";
     private static final Logger LOGGER = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     private static final String MANAGER_PREFIX = "manager-";
-    private static final String DIRECTOR_PREFIX = "director-";
     private static final String TEST_SUFFIX = "test";
+    private static final String DEFAULT_MODEL = "silicon-coppelia.json.moml";
 
     @RequestMapping(path = "appraise", method = RequestMethod.GET)
     public void ping() {
         LOGGER.debug("ping");
     }
 
-    @RequestMapping(path = "appraise/{context}", method = RequestMethod.POST, consumes = MULTIPART_FORM_DATA_VALUE)
-    public Map<String,String> appraise(@PathVariable String context, @RequestPart MultipartFile file) {
+    @RequestMapping(path = "appraise/{context}", method = RequestMethod.POST,
+        consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> appraise(@PathVariable String context,
+            @RequestParam(defaultValue = DEFAULT_MODEL) String model,
+            HttpEntity<String> httpEntity) {
         String suffix = StringUtils.isEmpty(context) ? TEST_SUFFIX : context;
-        String input = readInput(file);
+        String input = httpEntity.getBody();
 
-        LOGGER.debug("Appraisal input: {}: {}", suffix, input.replace("\n", "\\n"));
-        Workspace workspace = new Workspace();
-        CompositeActor container = new TypedCompositeActor(workspace);
+        LOGGER.debug("Appraisal input for model {}: {}: {}", model, suffix, input);
+
+        Manager manager;
+        CompositeActor sicoActor;
         try {
-            Manager manager = new Manager(workspace, MANAGER_PREFIX + suffix);
+            Workspace workspace = new Workspace();
+            CompositeActor container = new TypedCompositeActor(workspace);
+
+            manager = new Manager(workspace, MANAGER_PREFIX + suffix);
             container.setManager(manager);
 
-            Director director = new SDFDirector(container, DIRECTOR_PREFIX + suffix);
-            LOGGER.debug("Director: {}", director);
+            sicoActor = getSiliconCoppeliaActor(model, workspace, manager);
 
-            // TODO: select model based on inputJson
-            InputStream momlStream = getClass().getResourceAsStream("/silicon-coppelia.xml");
-            CompositeActor model = (CompositeActor) new MoMLParser(workspace).parse(null, "test model", momlStream);
-            model.setManager(manager);
-
-            // TODO: pass inputJson to actor
-
-            manager.execute();
+            String jsonInput = String.format("\"%s\"", escapeJson(input));
+            ((Parameter) sicoActor.getAttribute(JSON_INPUT_ATTRIBUTE)).setExpression(jsonInput);
         } catch (Exception e) {
-            LOGGER.error("ERROR", e);
-            e.printStackTrace();
+            LOGGER.error("Failed to initialize the model", e);
+
+            return ResponseEntity.status(500).build();
         }
-        return Collections.singletonMap("action_tendency", "APPROACH");
+
+        try {
+            manager.execute();
+        } catch (SiliconCoppeliaInputException e) {
+            LOGGER.error("Invalid input: " + input, e);
+
+            if (e.getCause() instanceof JsonParseException) {
+                return ResponseEntity.badRequest().build();
+            } else if (e.getCause() instanceof IllegalArgumentException) {
+                return ResponseEntity.unprocessableEntity().build();
+            } else {
+                return ResponseEntity.badRequest().build();
+            }
+        } catch (Exception e) {
+            LOGGER.error("Failed execute the model", e);
+
+            return ResponseEntity.status(500).build();
+        }
+
+        try {
+            String result = ((Variable) sicoActor.getAttribute(JSON_OUTPUT_ATTRIBUTE)).getValueAsString();
+            result = unescapeJson(result);
+            result = org.apache.commons.lang3.StringUtils.strip(result, "\"");
+
+            return ResponseEntity.ok(result); 
+        } catch (Exception e) {
+            LOGGER.error("Failed to create response", e);
+
+            return ResponseEntity.status(500).build();
+        }
     }
 
-    private String readInput(MultipartFile file) {
-        StringBuilder builder = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                builder.append(line);
-                builder.append('\n');
-            }
-        } catch (IOException e) {
-            LOGGER.warn("Exception while reading input", e);
-        }
-        return builder.toString();
+    private CompositeActor getSiliconCoppeliaActor(String modelName, Workspace workspace, Manager manager)
+            throws Exception, IllegalActionException {
+        String modelPath = String.format("/%s.xml", modelName);
+
+        LOGGER.debug("Load model from " + modelPath);
+
+        InputStream momlStream = getClass().getResourceAsStream(modelPath);
+        CompositeActor sicoActor = (CompositeActor) new MoMLParser(workspace).parse(null, "Sillicon coppelia", momlStream);
+        sicoActor.setManager(manager);
+
+        return sicoActor;
     }
 }
