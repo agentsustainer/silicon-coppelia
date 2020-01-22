@@ -1,0 +1,84 @@
+{
+"(15,20)" : [ {
+        "concept1": {
+            "name" : "(15,20)",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "(15,20)",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "(15,20)",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"1.5" : [  {
+        "concept1": {
+            "name" : "1.5",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "1.5",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "1.5",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "1.5",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "1.5",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ]
+}

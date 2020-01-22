@@ -1,0 +1,128 @@
+{
+"sweep right" : [ {
+        "concept1": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"sweep left" : [ {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"skip" : [ {
+        "concept1": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"treat" : [ {
+        "concept1": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"NIL" : [ {
+        "concept1": {
+            "name" : "NIL",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "NIL",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ],
+"reject" : [ {
+        "concept1": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    }, {
+        "concept1": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "truthValue" : 1.0
+    } ]
+}

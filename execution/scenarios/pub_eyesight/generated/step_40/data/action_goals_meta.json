@@ -1,0 +1,146 @@
+{
+"[sweep right,date]" : [ {
+        "concept1": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : -0.6
+    } ],
+"[sweep right,cure]" : [ {
+        "concept1": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[sweep left,date]" : [ {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[sweep left,cure]" : [ {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[skip,date]" : [ {
+        "concept1": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[skip,cure]" : [ {
+        "concept1": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[treat,date]" : [ {
+        "concept1": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[treat,cure]" : [ {
+        "concept1": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.7
+    } ],
+"[NIL,date]" : [ {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[NIL,cure]" : [ {
+        "concept1": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[reject,date]" : [ {
+        "concept1": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "date",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : 0.0
+    } ],
+"[reject,cure]" : [ {
+        "concept1": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "concept2": {
+            "name" : "cure",
+            "truthValue" : 1.0
+        },
+        "relation" : "transition_weight",
+        "value" : -0.3
+    } ]
+}

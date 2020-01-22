@@ -1,0 +1,28 @@
+[
+  {
+    name: '(25,32)',
+    positive: 0.0,
+    negative: 0.0,
+    aesthPos: 0.8,
+    aesthNeg: 0.0,
+    ethPos: 0.0,
+    ethNeg: 0.0,
+    epPos: 0.0,
+    epNeg: 0.0,
+    affPos: 0.2,
+    affNeg: 0.0
+  },
+  {
+    name: '3',
+    positive: 0.0,
+    negative: 0.0,
+    aesthPos: 0.7,
+    aesthNeg: 0.0,
+    ethPos: 0.0,
+    ethNeg: 0.0,
+    epPos: 0.0,
+    epNeg: 0.0,
+    affPos: 0.2,
+    affNeg: 0.0
+  }
+]

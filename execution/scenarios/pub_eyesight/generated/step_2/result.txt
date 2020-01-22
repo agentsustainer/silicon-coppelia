@@ -1,0 +1,104 @@
+{
+  "Tradeoff": {
+    "(25,32)": 0.26,
+    "3": 0.245
+  },
+  "UseIntentions": {
+    "(25,32)": {
+      "indicative": 0.05,
+      "counter-indicative": 0
+    },
+    "3": {
+      "indicative": 0.05,
+      "counter-indicative": 0
+    }
+  },
+  "UseIntentionsTotal": {
+    "indicative": 0.05,
+    "counter-indicative": 0
+  },
+  "Action": "sweep right",
+  "FeatureSatisfaction": {
+    "avoid": 0.22999999999999998,
+    "positive": 0.29500000000000004,
+    "negative": 0.22999999999999998,
+    "nil": 0,
+    "change": 0
+  },
+  "Valence": {
+    "(25,32)": {
+      "indicative": 0.2,
+      "counter-indicative": 0
+    },
+    "3": {
+      "indicative": 0.2,
+      "counter-indicative": 0.1
+    }
+  },
+  "TradeoffTotal": 0.2525,
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "SatisfactionTotal": 0.13875,
+  "Engagement": {
+    "(25,32)": {
+      "indicative": 0.28,
+      "counter-indicative": 0.2
+    },
+    "3": {
+      "indicative": 0.26,
+      "counter-indicative": 0.2
+    }
+  },
+  "ActionTendencies": {
+    "(25,32)": {
+      "skip": 0,
+      "sweep left": 0,
+      "sweep right": 0.05
+    },
+    "3": {
+      "skip": 0,
+      "sweep left": 0,
+      "treat": -0.037500000000000006,
+      "reject": 0,
+      "sweep right": 0.05
+    }
+  },
+  "Relevance": {
+    "(25,32)": {
+      "indicative": 0.2,
+      "counter-indicative": 1
+    },
+    "3": {
+      "indicative": 0.2,
+      "counter-indicative": 0.9
+    }
+  },
+  "RelevanceTotal": {
+    "indicative": 0.2,
+    "counter-indicative": 1
+  },
+  "ValenceTotal": {
+    "indicative": 0.2,
+    "counter-indicative": 0.1
+  },
+  "Satisfaction": {
+    "(25,32)": 0.14250000000000002,
+    "3": 0.135
+  },
+  "Similarity": {
+    "(25,32)": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "3": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "EngagementTotal": {
+    "indicative": 0.27,
+    "counter-indicative": 0.2
+  }
+}

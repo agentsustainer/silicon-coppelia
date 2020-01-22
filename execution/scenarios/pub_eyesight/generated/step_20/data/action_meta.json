@@ -1,0 +1,42 @@
+{
+"sweep right" : [ {
+        "concept": {
+            "name" : "sweep right",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "positive"
+    } ],
+"sweep left" : [ {
+        "concept": {
+            "name" : "sweep left",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "negative"
+    } ],
+"skip" : [ {
+        "concept": {
+            "name" : "skip",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "avoid"
+    } ],
+"treat" : [ {
+        "concept": {
+            "name" : "treat",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "positive"
+    } ],
+"reject" : [ {
+        "concept": {
+            "name" : "reject",
+            "truthValue" : 1.0
+        },
+        "relation": "action_type",
+        "value": "avoid"
+    } ]
+}

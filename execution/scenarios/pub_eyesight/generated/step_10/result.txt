@@ -1,0 +1,104 @@
+{
+  "Tradeoff": {
+    "(25,32)": 0.53,
+    "4": 0.4775
+  },
+  "UseIntentions": {
+    "(25,32)": {
+      "indicative": 0.3375,
+      "counter-indicative": 0
+    },
+    "4": {
+      "indicative": 0.3375,
+      "counter-indicative": 0
+    }
+  },
+  "UseIntentionsTotal": {
+    "indicative": 0.3375,
+    "counter-indicative": 0
+  },
+  "Action": "sweep right",
+  "FeatureSatisfaction": {
+    "avoid": 0.15999999999999998,
+    "positive": 0.50875,
+    "negative": 0.10374999999999998,
+    "nil": 0,
+    "change": 0
+  },
+  "Valence": {
+    "(25,32)": {
+      "indicative": 0.75,
+      "counter-indicative": 0.3
+    },
+    "4": {
+      "indicative": 0.7,
+      "counter-indicative": 0.5
+    }
+  },
+  "TradeoffTotal": 0.50375,
+  "SimilarityTotal": {
+    "indicative": 0.55,
+    "counter-indicative": 0.44999999999999996
+  },
+  "SatisfactionTotal": 0.33625,
+  "Engagement": {
+    "(25,32)": {
+      "indicative": 0.6200000000000001,
+      "counter-indicative": 0.26
+    },
+    "4": {
+      "indicative": 0.57,
+      "counter-indicative": 0.2
+    }
+  },
+  "ActionTendencies": {
+    "(25,32)": {
+      "skip": 0,
+      "sweep left": -0.11249999999999999,
+      "sweep right": 0.3375
+    },
+    "4": {
+      "skip": 0,
+      "sweep left": -0.11249999999999999,
+      "treat": -0.15,
+      "reject": 0,
+      "sweep right": 0.3375
+    }
+  },
+  "Relevance": {
+    "(25,32)": {
+      "indicative": 0.75,
+      "counter-indicative": 1
+    },
+    "4": {
+      "indicative": 0.75,
+      "counter-indicative": 0.5
+    }
+  },
+  "RelevanceTotal": {
+    "indicative": 0.75,
+    "counter-indicative": 1
+  },
+  "ValenceTotal": {
+    "indicative": 0.75,
+    "counter-indicative": 0.5
+  },
+  "Satisfaction": {
+    "(25,32)": 0.349375,
+    "4": 0.323125
+  },
+  "Similarity": {
+    "(25,32)": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    },
+    "4": {
+      "indicative": 0.55,
+      "counter-indicative": 0.44999999999999996
+    }
+  },
+  "EngagementTotal": {
+    "indicative": 0.595,
+    "counter-indicative": 0.23
+  }
+}
