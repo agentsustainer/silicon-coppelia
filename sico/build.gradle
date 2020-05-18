@@ -48,6 +48,11 @@ task createCmdStartScripts(type: CreateStartScripts) {
   classpath = jar.outputs.files + project.configurations.runtime
 }
 
+task(runPtolemy, dependsOn: 'classes', type: JavaExec) {
+   main = "ptolemy.vergil.VergilApplication"
+   classpath = sourceSets.main.runtimeClasspath
+}
+
 task ptDoc(type: Javadoc) {
     ext {
         baseDir = "$project.buildDir/ptDocs"
