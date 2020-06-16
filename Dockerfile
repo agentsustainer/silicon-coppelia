@@ -1,0 +1,9 @@
+FROM openjdk:8
+ARG BUILD_VERSION
+
+EXPOSE 8080
+
+ADD sico-${BUILD_VERSION}.jar /sico-${BUILD_VERSION}/
+
+WORKDIR sico-${BUILD_VERSION}
+CMD java -jar sico-0.0.1-SNAPSHOT.jar

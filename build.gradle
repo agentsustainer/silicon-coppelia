@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'org.springframework.boot' version '2.1.6.RELEASE'
-    id "com.palantir.docker" version "0.22.1"
+    id 'com.palantir.docker' version '0.25.0'
 }
 
 apply plugin: 'io.spring.dependency-management'
@@ -138,10 +138,6 @@ applicationDistribution.from("configs/") {
     into "configs"
 }
 
-applicationDistribution.from("data/") {
-    into "data"
-}
-
 applicationDistribution.from("models/") {
     into "models"
 }
@@ -152,7 +148,7 @@ applicationDistribution.into("bin") {
 }
 
 docker {
-    name = 'robopop/silicon-coppelia'
+    name "robopop/silicon-coppelia:${project.version}"
     files bootJar
     buildArgs([BUILD_VERSION: project.version])
 }

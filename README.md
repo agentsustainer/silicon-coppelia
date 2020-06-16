@@ -5,15 +5,15 @@ Silicon Coppélia is a software for modeling affective decision making.
 
 ## Usage
 
-The software is implemented as a model based on the
+The software is implemented as a model in the
 [Ptolemy](http://ptolemy.eecs.berkeley.edu/) framework.
 
 From the command line the embedded Ptolemy graphical user interface can be
 started with the command
 
-`./gradlew run`
+`./gradlew runPtolemy`
 
-from the repository root. The model is contained in the 'sico/models/' folder and
+from the repository root. The model is contained in the 'models/' folder and
 can be loaded via the 'File' menu in the user interface.
 
 Ptolemy provides further possibilities to execute the model, please refer to the
@@ -35,9 +35,9 @@ the actor to be edited can be exported as a design pattern into a new xml file.
 
 Silicon Coppélia can also be started as a REST service:
 
-1. `./gradlew :sico:docker`
-2. `sico/bin/docker-run-sico.sh`
-3. `sico/bin/test-sico.sh`
+1. `./gradlew :docker`
+2. `./bin/docker-run-sico.sh`
+3. `./bin/test-sico.sh`
 
 ## Documentation
 
