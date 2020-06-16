@@ -1,4 +1,4 @@
-FROM openjdk:8
+FROM openjdk:15-alpine
 ARG BUILD_VERSION
 
 EXPOSE 8080
