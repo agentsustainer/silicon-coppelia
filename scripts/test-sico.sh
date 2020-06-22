@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 
+host="${1:-localhost:8765}"
+
 BIN="$(cd "$(dirname "$0")" ; pwd)"
 PROJECT="$(dirname "${BIN}")"
 
-curl -sS -D - http://localhost:8765/actuator/health
+curl -sS -D - "http://$host/actuator/health"
 echo
 
-curl -H "Content-Type: application/json" --request POST -d "@${PROJECT}/data/input.json" -sS -D - http://localhost:8765/api/appraise/test
+time curl -H "Content-Type: application/json" --request POST -d "@${PROJECT}/data/input.json" -sS -D - "http://$host/api/appraise/test"
 echo
