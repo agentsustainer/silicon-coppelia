@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
-version="${1:-0.0.1-SNAPSHOT}"
+port="${1:-8080}"
+version="${2:-0.0.1-SNAPSHOT}"
 
-docker run --name sico -p 8765:8080 --rm -d "robopop/silicon-coppelia:$version"
+docker run --name sico -p $port:8080 --rm -d "robopop/silicon-coppelia:$version"

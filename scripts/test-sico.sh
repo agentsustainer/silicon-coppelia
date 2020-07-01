@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-host="${1:-localhost:8765}"
+host="${1:-localhost:8080}"
 
 BIN="$(cd "$(dirname "$0")" ; pwd)"
 PROJECT="$(dirname "${BIN}")"

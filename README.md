@@ -13,8 +13,8 @@ started with the command
 
 `./gradlew runPtolemy`
 
-from the repository root. The model is contained in the 'models/' folder and
-can be loaded via the 'File' menu in the user interface.
+from the repository root. The model is contained in the `models/` folder and
+can be loaded via the _File_ menu in the user interface.
 
 Ptolemy provides further possibilities to execute the model, please refer to the
 [Ptolemy documentation](http://ptolemy.eecs.berkeley.edu/ptolemyII/ptIIfaq.htm#invoking%20Ptolemy%20II?)
@@ -22,26 +22,28 @@ for further details. Note that in any case Java actors need to be provided to
 the Ptolemy classpath (see also the Building section).
 
 In addition to the complete model the software provides actors that implement the
-different components of the model. These can be found in the 'Silicon Coppélia'
+different components of the model. These can be found in the _Silicon Coppélia_
 menu point in the graph editor and can be used as building blocks for new
 (graphical) models in Ptolemy.
 
 The provided model can be edited in the graphical user interface of Ptolemy.
 Some parts of the model that are defined in Java code are not directly editable.
 To implement changes in these parts, they need to be copied first. This can be
-accomplished by adding a new 'Composite actor' (from the Utilities menu) and
+accomplished by adding a new _Composite actor_ (from the Utilities menu) and
 copying the content that needs to be edited into this new actor. Alternatively,
 the actor to be edited can be exported as a design pattern into a new xml file.
 
 Silicon Coppélia can also be started as a REST service:
 
-1. `./gradlew :docker`
-2. `./bin/docker-run-sico.sh`
-3. `./bin/test-sico.sh`
+`./gradlew run`
+
+The service is by default available on `localhost:8080/api/appraise/context` and
+expects a POST request with media type `application/json`. An example of the
+expected JSON input can be found in `data/input.json`.
 
 ## Documentation
 
-Documentation of the Silicon Coppélia model can be found in the doc/ folder.
+Documentation of the Silicon Coppélia model can be found in the `doc/` folder.
 
 The software provides Javadoc that is also available in the graphical editor
 via the Ptolemy documentation system.
@@ -51,6 +53,8 @@ via the Ptolemy documentation system.
 
 The software can be built from the command line using Gradle.
 
+### Stand-alone version
+
 A self contained version can be built using the
 
 `./gradlew distZip`
@@ -58,15 +62,17 @@ A self contained version can be built using the
 command. This provides a zip archive including an embedded version of Ptolemy
 and the Silicon Coppélia model. The archive can be extracted in any folder and
 can be run with the included startup scripts by specifying the custom
-'configs/configuration.xml' file in the '-configuration' command line parameter,
+`configs/configuration.xml` file in the `-configuration` command line parameter,
 e.g.
 
 `./bin/sico -configuration configs/configuration.xml`
 
+### Jar archive
+
 In addition, a jar archive can be built that can be used as extension to an
 existing Ptolemy installation. The jar archive can be created with the command
 
-`./gradlew jar`
+`./gradlew ptDoc jar`
 
 To use the actors provided in the created jar archive it needs to be added to
 the Ptolemy class path and the actors must be provided to the Ptolemy
@@ -74,21 +80,25 @@ configuration, either via a command line argument, as described above, or by
 editing the Ptolemy configuration files.
 
 The build also generates Ptolemy specific documentation files. This is done
-by the gradle task 'ptDoc', which is automatically executed for the 'run',
-'jar' and 'distZip' tasks.
+by the gradle task _ptDoc_, which can be ommited if documentation files are not
+needed.
 
+### Docker image
 
-## Integration with external data sources
+As a further option a Docker image providing the Silicon Coppélia REST API can
+be built with the
 
-The Silicon Coppélia model requires external data providing the input to the
-model and parameters from the belief system of the agent. This data can be
-currently provided either from data files or from the SELEMCA software. Data access
-is provided by 'Connector' actors, which provide a parameter to choose between
-the two options. In addition the directory containing the data files and the
-URL to the REST endpoint to the SELEMCA software can be configured.
+`./gradlew docker`
 
-The name and format of the data files is described in the actor documentation
-and examples can be found in the 'sico/data' folder.
+command. The REST API is exposed on port 8080 of the Docker container. For
+further information see the [plugin](https://github.com/palantir/gradle-docker)
+homepage.
+
+To test the Docker setup run
+
+1. `./scripts/docker-run-sico.sh`
+2. `./scripts/test-sico.sh`
+2. `docker stop sico`
 
 
 ## Development
@@ -119,7 +129,7 @@ Test for the software can be executed using Gradle by executing the command
 Besides unit test, this also includes integration tests that test the execution
 of the implemented actors in Ptolemy and if the provided models executes
 without exception. The integration tests depend on example data included in the
-'data/' and 'models' directory.
+`data/` and `models/` directory.
 
 
 ## Known issues
