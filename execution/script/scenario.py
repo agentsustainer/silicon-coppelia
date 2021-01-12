@@ -41,20 +41,20 @@ def run_scenario(scenario=None, templates=None,
 
         process_template(template_path, parameter_path, step_data)
 
-        command = [os.path.join(sico_path, 'bin', 'sicoCmd'),
-                '-dataDir', step_data,
-                '-input', os.path.join(step_data, 'input.json'),
-                os.path.join(sico_path, 'examples', model) ]
-
-        logger.info("Execute " + step)
-        logger.debug("Execute " + str(command))
-
-        resultString = subprocess.check_output(command).decode('ascii')
-        result = json.loads(re.findall('[{].*[}]', resultString)[0])
-
-        with open(step_output, 'w') as file:
-            logger.debug("Output: " + file.name)
-            json.dump(result, file, indent=2)
+        # command = [os.path.join(sico_path, 'bin', 'sicoCmd'),
+        #         '-dataDir', step_data,
+        #         '-input', os.path.join(step_data, 'input.json'),
+        #         os.path.join(sico_path, 'examples', model) ]
+        #
+        # logger.info("Execute " + step)
+        # logger.debug("Execute " + str(command))
+        #
+        # resultString = subprocess.check_output(command).decode('ascii')
+        # result = json.loads(re.findall('[{].*[}]', resultString)[0])
+        #
+        # with open(step_output, 'w') as file:
+        #     logger.debug("Output: " + file.name)
+        #     json.dump(result, file, indent=2)
 
 
 def is_step(scenario_path, dir, step_prefix):

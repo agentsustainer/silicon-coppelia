@@ -1,28 +1,281 @@
-[
-  {
-    name: '$FEATURE_1',
-    positive: $FEATURE_1_POS,
-    negative: $FEATURE_1_NEG,
-    aesthPos: $FEATURE_1_AESTH_POS,
-    aesthNeg: $FEATURE_1_AESTH_NEG,
-    ethPos: $FEATURE_1_ETH_POS,
-    ethNeg: $FEATURE_1_ETH_NEG,
-    epPos: $FEATURE_1_EP_POS,
-    epNeg: $FEATURE_1_EP_NEG,
-    affPos: $FEATURE_1_AFF_POS,
-    affNeg: $FEATURE_1_AFF_NEG
-  },
-  {
-    name: '$FEATURE_2',
-    positive: $FEATURE_2_POS,
-    negative: $FEATURE_2_NEG,
-    aesthPos: $FEATURE_2_AESTH_POS,
-    aesthNeg: $FEATURE_2_AESTH_NEG,
-    ethPos: $FEATURE_2_ETH_POS,
-    ethNeg: $FEATURE_2_ETH_NEG,
-    epPos: $FEATURE_2_EP_POS,
-    epNeg: $FEATURE_2_EP_NEG,
-    affPos: $FEATURE_2_AFF_POS,
-    affNeg: $FEATURE_2_AFF_NEG
-  }
-]
+{
+    "features": [
+      {
+        "name": "$FEATURE_1",
+        "weight": 1.0,
+        "aesthPos": $FEATURE_1_AESTH_POS,
+        "aesthNeg": $FEATURE_1_AESTH_NEG,
+        "ethPos": $FEATURE_1_ETH_POS,
+        "ethNeg": $FEATURE_1_ETH_NEG,
+        "epPos": $FEATURE_1_EP_POS,
+        "epNeg": $FEATURE_2_EP_NEG,
+        "affPos": $FEATURE_1_AFF_POS,
+        "affNeg": $FEATURE_1_AFF_POS
+      },
+      {
+        "name": "$FEATURE_2",
+        "weight": 1.0,
+        "aesthPos": $FEATURE_2_AESTH_POS,
+        "aesthNeg": $FEATURE_1_AESTH_NEG,
+        "ethPos": $FEATURE_2_ETH_POS,
+        "ethNeg": $FEATURE_1_ETH_NEG,
+        "epPos": $FEATURE_2_EP_POS,
+        "epNeg": $FEATURE_2_EP_NEG,
+        "affPos": $FEATURE_2_AFF_POS,
+        "affNeg": $FEATURE_1_AFF_NEG
+      }
+    ],
+    "beliefs": {
+        "featuresSelf": [
+            {
+              "name": "$FEATURE_2",
+              "weight": 1.0,
+              "aesthPos": 1.0,
+              "aesthNeg": 0.0,
+              "ethPos": 0.0,
+              "ethNeg": 0.0,
+              "epPos": 1.0,
+              "epNeg": 0.0,
+              "affPos": 0.25,
+              "affNeg": 0.25
+            }
+        ],
+        "actionTypes": {
+            "$ACTION_POS_1": "positive",
+            "$ACTION_NEG_1": "negative",
+            "$ACTION_AVOID_1": "nil",
+            "$ACTION_POS_2": "positive",
+            "$ACTION_AVOID_2": "avoid"
+        },
+        "featureToActions": [
+            {
+                "source": "$FEATURE_1",
+                "destination": "$ACTION_POS_1",
+                "strength": 1.0,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$FEATURE_1",
+                "destination": "$ACTION_NEG_1",
+                "strength": 1.0,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$FEATURE_1",
+                "destination": "$ACTION_AVOID_1",
+                "strength": 1.0,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$FEATURE_2",
+                "destination": "$ACTION_POS_2",
+                "strength": 1.0,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$FEATURE_2",
+                "destination": "$ACTION_AVOID_2",
+                "strength": 1.0,
+                "truthValue": 1.0
+            }
+        ],
+        "actionToGoals": [
+            {
+                "source": "$ACTION_POS_1",
+                "destination": "$GOAL_1",
+                "strength": $ACTION_GOAL_POS1_1,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_POS_1",
+                "destination": "$GOAL_2",
+                "strength": $ACTION_GOAL_POS1_2,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_NEG_1",
+                "destination": "$GOAL_1",
+                "strength": $ACTION_GOAL_NEG1_1,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_NEG_1",
+                "destination": "$GOAL_2",
+                "strength": $ACTION_GOAL_NEG1_2,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_AVOID_1",
+                "destination": "$GOAL_1",
+                "strength": $ACTION_GOAL_AV1_1,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_AVOID_1",
+                "destination": "$GOAL_2",
+                "strength": $ACTION_GOAL_AV1_2,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_POS_2",
+                "destination": "$GOAL_1",
+                "strength": $ACTION_GOAL_POS2_1,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_POS_2",
+                "destination": "$GOAL_2",
+                "strength": $ACTION_GOAL_POS2_2,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_AVOID_2",
+                "destination": "$GOAL_1",
+                "strength": $ACTION_GOAL_AV2_1,
+                "truthValue": 1.0
+            },
+            {
+                "source": "$ACTION_AVOID_2",
+                "destination": "$GOAL_2",
+                "strength": $ACTION_GOAL_AV2_2,
+                "truthValue": 1.0
+            }
+        ],
+        "goalAmbitions": {
+            "$GOAL_1": $GOAL_1_AMBITION,
+            "$GOAL_2": $GOAL_2_AMBITION
+        }
+    },
+    "weightParameters": {
+        "idtWeight": 0.5,
+        "satisfactionWeight": 0.5,
+        "similarityWeights": {
+            "ethicsIndicative": 0.1,
+            "ethicsCounter": 0.1,
+            "affordancesIndicative": 0.1,
+            "affordancesCounter": 0.1,
+            "aestheticsIndicative": 0.1,
+            "aestheticsCounter": 0.1,
+            "epistemicsIndicative": 0.1,
+            "epistemicsCounter": 0.1
+        },
+        "dissimilarityWeights": {
+            "ethicsIndicative": 0.1,
+            "ethicsCounter": 0.1,
+            "affordancesIndicative": 0.1,
+            "affordancesCounter": 0.1,
+            "aestheticsIndicative": 0.1,
+            "aestheticsCounter": 0.1,
+            "epistemicsIndicative": 0.1,
+            "epistemicsCounter": 0.1
+        },
+        "relevanceWeightMatrix":
+            [ 0.1, 0.1,
+              0.1, 0.1,
+              0.1, 0.1,
+              0.1, 0.1,
+              0.1, 0.1,
+              0.1, 0.1,
+              0.1, 0.1 ],
+        "relevanceRowMapping": {
+            "good": 0,
+            "bad": 1,
+            "positive": 2,
+            "negative": 3,
+            "change": 4,
+            "avoid": 5,
+            "nil": 6
+        },
+        "useIntentionsWeightMatrix":
+            [ 1.0, 0.0,
+              0.0, 1.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0 ],
+        "useIntentionsRowMapping": {
+            "uiPos": 0,
+            "uiNeg": 1,
+            "simUiPos": 2,
+            "simUiNeg": 3,
+            "disUiPos": 4,
+            "disUiNeg": 5,
+            "beaUiPos": 6,
+            "beaUiNeg": 7,
+            "uglUiPos": 8,
+            "uglUiNeg": 9
+        },
+        "engagementWeightMatrix":
+            [ 0.2, 0.0,
+              0.0, 0.2,
+              0.2, 0.0,
+              0.0, 0.2,
+              0.2, 0.0,
+              0.0, 0.2,
+              0.2, 0.0,
+              0.0, 0.2,
+              0.2, 0.0,
+              0.0, 0.2,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0,
+              0.0, 0.0 ],
+        "engagementRowMapping": {
+            "aid": 0,
+            "obstacle": 1,
+            "beautiful": 2,
+            "ugly": 3,
+            "realistic": 4,
+            "unrealistic": 5,
+            "relevant": 6,
+            "irrelevant": 7,
+            "valencePos": 8,
+            "valenceNeg": 9,
+            "simValPos": 10,
+            "simValNeg": 11,
+            "disValPos": 12,
+            "disValNeg": 13,
+            "simRel": 14,
+            "simIrr": 15,
+            "disRel": 16,
+            "disIrr": 17,
+            "beaValPos": 18,
+            "beaValNeg": 19,
+            "uglValPos": 20,
+            "uglValNeg": 21,
+            "beaRel": 22,
+            "beaIrr": 23,
+            "uglRel": 24,
+            "uglIrr": 25
+        },
+        "decisionWeightMatrix":
+            [ 0.33, 0.33, 0.33,
+              0.33, 0.33, 0.33,
+              0.33, 0.33, 0.33,
+              0.33, 0.33, 0.33,
+              0.33, 0.33, 0.33 ],
+        "decisionRowMapping": {
+            "positive": 0,
+            "negative": 1,
+            "avoid": 2,
+            "change": 3,
+            "nil": 4
+        }
+    }
+}
