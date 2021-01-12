@@ -3,7 +3,40 @@ Silicon Coppélia
 
 Silicon Coppélia is a software for modeling affective decision making.
 
+## Model
+
+The Silicon Coppélia software implements the model described in
+[Silicon Coppelia and the Formalization of the Affective Process](https://www.computer.org/csdl/journal/ta/5555/01/09318470/1qdSJmC050c).
+
+Silicon Coppelia software works from the features of the observed other, which need
+to be appraised in various domains (e.g., ethics and affordances) before input.
+It compares them to provided goals and concerns of the agent, to finally reach a
+response that includes intentions to work with the user as well as a level of being
+engaged with the other. This ultimately results into a choice among available actions.
+
 ## Usage
+
+### Input
+
+Silicon Coppélia expects a single JSON object as input that contains all
+parameters needed to execute the model. An example of the
+expected JSON input can be found in `data/input.json`.
+
+### REST service
+
+Silicon Coppélia can be started as a REST service:
+
+`./gradlew run`
+
+The service is by default available on `localhost:8080/api/appraise/context` and
+expects a POST request with media type `application/json`. An example of the
+expected JSON input can be found in `data/input.json`.
+
+On a local machine the REST request can be sent for example using curl:
+
+`curl -H "Content-Type: application/json" --request POST -d "/path/to/data/input.json" -sS - "http://$host/api/appraise/context"`
+
+### Ptolemy
 
 The software is implemented as a model in the
 [Ptolemy](http://ptolemy.eecs.berkeley.edu/) framework.
@@ -33,13 +66,6 @@ accomplished by adding a new _Composite actor_ (from the Utilities menu) and
 copying the content that needs to be edited into this new actor. Alternatively,
 the actor to be edited can be exported as a design pattern into a new xml file.
 
-Silicon Coppélia can also be started as a REST service:
-
-`./gradlew run`
-
-The service is by default available on `localhost:8080/api/appraise/context` and
-expects a POST request with media type `application/json`. An example of the
-expected JSON input can be found in `data/input.json`.
 
 ## Documentation
 
@@ -146,3 +172,19 @@ must be added manually again.
 
 
 ## License
+
+See [LICENSE](https://bitbucket.org/robopop/silicon-coppelia/src/master/LICENSE).
+
+
+## Authors
+
+* [Johan Hoorn](https://research.vu.nl/en/persons/johan-hoorn)
+* [Thomas Baier](https://research.vu.nl/en/persons/thomas-baier)
+* [Jeroen van Maanen](https://github.com/jeroenvanmaanen)
+* [Jeroen Weseter](https://github.com/GregoryPorter)
+* [Marcel Offermans](https://www.luminis.eu/expert/marcel-offermans/)
+
+
+## References
+
+Johan Hoorn, Thomas Baier, Jeroen van Maanen, Jeroen Wester. (2021). *Silicon Coppelia and the Formalization of the Affective Process.* IEEE Transactions on Affective Computing. PP. 1-1. 10.1109/TAFFC.2020.3048587.
