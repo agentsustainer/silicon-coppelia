@@ -34,7 +34,9 @@ expected JSON input can be found in `data/input.json`.
 
 On a local machine the REST request can be sent for example using curl:
 
-`curl -H "Content-Type: application/json" --request POST -d "/path/to/data/input.json" -sS - "http://$host/api/appraise/context"`
+`curl -H "Content-Type: application/json" --request POST -d "@/absolute/path/to/data/input.json" -sS - "http://localhost:8080/api/appraise/context"`
+
+To test the REST service run the `./scripts/test-sico.sh` script.
 
 ### Ptolemy
 
